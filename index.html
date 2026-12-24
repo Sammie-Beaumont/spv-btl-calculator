@@ -1392,6 +1392,67 @@ body.mode-btl .si-finance .f:has([data-k="bridgeOn"]){display:none}
 #compsPanel #cmp_address, #compsPanel #cmp_postcode{display:none}
 #compsPanel .f:has(> .inp > #cmp_address), #compsPanel .f:has(> .inp > #cmp_postcode){display:none}
 .si-cmp-settings .f:has(#cmp_address), .si-cmp-settings .f:has(#cmp_postcode), #siCompsDlg .f:has(#cmp_address), #siCompsDlg .f:has(#cmp_postcode){display:none}
+
+/* ---------- People ---------- */
+#pane_people{max-width:1240px;margin:0 auto}
+.ppl-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.ppl-name label{font-weight:600;font-size:14px}
+.ppl-name input{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;font-size:14px;min-width:240px;background:#fff;color:var(--ink)}
+.ppl-sec{margin-top:26px}
+.ppl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--brand);padding-bottom:7px;margin-bottom:10px}
+.ppl-h h3{margin:0;font-size:16px;font-weight:700;color:var(--brand)}
+.ppl-muted{color:var(--muted);font-size:12.5px}
+.ppl-note{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.ppl-tblwrap{overflow-x:auto}
+table.ppl-tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.ppl-tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.ppl-tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.ppl-tbl td a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--gold)}
+.ppl-strong{font-weight:600}
+.ppl-actcell{white-space:nowrap;text-align:right}
+.ppl-acts{display:inline-flex;gap:12px}
+.ppl-link{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.ppl-del{color:var(--muted)}
+.ppl-gov{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;border-left:3px solid var(--gold)}
+.ppl-gov div{padding:4px 16px}
+.ppl-gov div+div{border-left:1px solid var(--line)}
+.ppl-gov dt{font-weight:700;font-size:14px;color:var(--brand)}
+.ppl-gov dd{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.ppl-filters{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.ppl-filters button{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ppl-filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.ppl-empty{padding:18px 0;color:var(--muted);font-size:14px}
+.ppl-st{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.ppl-st-active{border-color:var(--gold);color:#7a6238}
+.ppl-st-shortlisted{border-color:var(--brand);color:var(--brand)}
+.ppl-st-tbc{color:var(--muted)}
+.ppl-dlg{border:0;border-radius:10px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.ppl-dlg::backdrop{background:rgba(29,44,51,.55)}
+.ppl-dlg form{padding:20px}
+.ppl-dlg h3{margin:0 0 14px;font-size:17px}
+.ppl-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ppl-f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--brand)}
+.ppl-f input,.ppl-f select,.ppl-f textarea{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:#fff}
+.ppl-wide{grid-column:1/-1}
+.ppl-dlgbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media (max-width:760px){
+  .ppl-gov{grid-template-columns:1fr}
+  .ppl-gov div{padding:8px 14px}
+  .ppl-gov div+div{border-left:0;border-top:1px solid var(--line)}
+  .ppl-form{grid-template-columns:1fr}
+  .ppl-tblwrap{overflow:visible}
+  table.ppl-tbl thead{display:none}
+  table.ppl-tbl, table.ppl-tbl tbody, table.ppl-tbl tr, table.ppl-tbl td{display:block}
+  table.ppl-tbl tr{border-bottom:1px solid var(--line);padding:10px 0}
+  table.ppl-tbl td{border:0;padding:3px 0;display:grid;grid-template-columns:120px 1fr;gap:8px}
+  table.ppl-tbl td::before{content:attr(data-l);font-size:12px;color:var(--muted);font-weight:600;padding-top:2px}
+  table.ppl-tbl td.ppl-actcell{display:block;text-align:left;padding-top:6px}
+  table.ppl-tbl td.ppl-actcell::before{content:none}
+}
+
+body[data-tab="people"] .modebar, body[data-tab="people"] .mobile-bar{display:none}
+body[data-tab="people"] .top-actions{visibility:hidden}
+@media (max-width:760px){ table.ppl-tbl td{grid-template-columns:120px 1fr} table.ppl-tbl td > *{justify-self:start} table.ppl-tbl td{text-align:left} }
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -1409,6 +1470,7 @@ body.mode-btl .si-finance .f:has([data-k="bridgeOn"]){display:none}
       <button type="button" role="tab" id="tab_overview" data-tab="overview" aria-controls="pane_overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Overview</span></button>
       <button type="button" role="tab" id="tab_deals" data-tab="deals" aria-controls="pane_deals" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg><span>Deals</span></button>
       <button type="button" role="tab" id="tab_portfolio" data-tab="portfolio" aria-controls="pane_portfolio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg><span>Portfolio</span></button>
+      <button type="button" role="tab" id="tab_people" data-tab="people" aria-controls="pane_people" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 19c.6-3.2 2.6-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 14.3c2.4.1 4.2 1.6 4.8 4.2"/></svg><span>People</span></button>
       <button type="button" role="tab" id="tab_partners" data-tab="partners" aria-controls="pane_partners" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6 0 4.6 1.5 5.3 4.3"/></svg><span>Partners</span></button>
       <button type="button" role="tab" id="tab_areas" data-tab="areas" aria-controls="pane_areas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Areas</span></button>
       <button type="button" role="tab" id="tab_records" data-tab="records" aria-controls="pane_records" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H9l2 2h7.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/></svg><span>Records</span></button>
@@ -1550,6 +1612,8 @@ body.mode-btl .si-finance .f:has([data-k="bridgeOn"]){display:none}
     <div class="pane-head"><h2>Areas</h2></div>
     <section class="panel"><div class="pb" id="areasBody"><div class="empty areas-empty">Area data loading soon</div></div></section>
   </section>
+
+  <section class="pane" id="pane_people" role="tabpanel" aria-labelledby="tab_people" data-pane="people" hidden></section>
 
   <section class="pane" id="pane_records" role="tabpanel" aria-labelledby="tab_records" data-pane="records" hidden>
     <div class="records">
@@ -1762,7 +1826,7 @@ function compute(s, rateOverride){
   var value = brrr ? num(s.gdv) : price; // loan basis: refinance LTV is on GDV, Turnkey mortgage LTV is on price
   var gdvSet = s.gdv!=="" && s.gdv!=null && num(s.gdv)>0;
   var gdvVal = gdvSet ? num(s.gdv) : NaN;
-  var baseLoan = s.loanBasis==="amount" ? num(brrr ? s.refiLoanAmt : s.loanAmt) : value*num(brrr ? s.refiLtv : s.ltv)/100;
+  var baseLoan = (s.loanBasis==="amount" || s.loanBasis==="loan") ? num(brrr ? s.refiLoanAmt : s.loanAmt) : value*num(brrr ? s.refiLtv : s.ltv)/100;
   var loanRate = rateOverride==null ? num(brrr ? s.refiRate : s.rate) : rateOverride;
   var loanTerm = num(brrr ? s.refiTerm : s.term);
   var io = (brrr ? s.refiRepay : s.repay) !== "repay";
@@ -2183,8 +2247,8 @@ function buildForm(){
 }
 
 /* ================= tabs ================= */
-var TABS = ["overview","deals","portfolio","partners","areas","records"];
-var TOP_OF = {overview:"overview", deal:"deals", deals:"deals", results:"deals", proj:"deals", saved:"deals", pipeline:"deals", portfolio:"portfolio", partners:"partners", records:"records", areas:"areas"};
+var TABS = ["overview","deals","portfolio","people","partners","areas","records"];
+var TOP_OF = {overview:"overview", deal:"deals", deals:"deals", results:"deals", proj:"deals", saved:"deals", pipeline:"deals", portfolio:"portfolio", people:"people", partners:"partners", records:"records", areas:"areas"};
 var curTab = "overview", curSub = "summary", curView = "calc";
 var SUBS = [["summary","Summary"],["inputs","Inputs"],["returns","Returns"]];
 var SUB_ALIAS = {purchase:"inputs", finance:"inputs", running:"inputs", exit:"returns", proj:"returns", results:"summary"};
@@ -2281,7 +2345,8 @@ function condOk(expr, s, r){
   return expr.split("&&").every(function(c){
     var neg = c[0]==="!"; if(neg) c=c.slice(1);
     var v;
-    if(c.indexOf("=")>0){ var p=c.split("="); v = String(s[p[0]])===p[1]; }
+    if(c.indexOf("loanBasis=")==0){ var lbv=String(s.loanBasis); if(lbv==="loan") lbv="amount"; v = lbv===c.slice(10); }
+    else if(c.indexOf("=")>0){ var p=c.split("="); v = String(s[p[0]])===p[1]; }
     else if(c==="btl") v = s.mode!=="brrr";
     else if(c==="brrr") v = s.mode==="brrr";
     else if(c==="bridgeOn") v = r.bridgeOn;
@@ -2311,7 +2376,7 @@ function syncInputs(){
   });
   el("dealName").value = S.name;
   document.querySelectorAll("[data-unit]").forEach(function(b){ b.setAttribute("aria-pressed", String(S[b.dataset.unit]===b.dataset.v)); });
-  document.querySelectorAll("[data-tog]").forEach(function(b){ b.setAttribute("aria-pressed", String(S[b.dataset.tog]===b.dataset.v)); });
+  document.querySelectorAll("[data-tog]").forEach(function(b){ b.setAttribute("aria-pressed", String(S[b.dataset.tog]===b.dataset.v || (b.dataset.tog==="loanBasis" && b.dataset.v==="loan" && S.loanBasis==="amount"))); });
   document.querySelectorAll("[data-show]").forEach(function(e){ e.hidden = !condOk(e.dataset.show, S, r); });
   document.querySelectorAll(".company-level").forEach(function(e){ e.hidden = true; });
   el("in_sdltAuto").value = fmtIn(r.sdltAuto);
@@ -4965,6 +5030,190 @@ function renderInputsLive(){
   var rd0 = render;
   render = function(){ var x = rd0.apply(this, arguments); try{ syncSimpleInputs(); }catch(e){} return x; };
   try{ syncSimpleInputs(); }catch(e){}
+})();
+
+(function(){
+  /* ---------- People ---------- */
+  var PPL_KEY = "spvBtlCalculator.people.v1";
+  var CATS = ["Founders","Accountant","Solicitor","Broker","Letting Agent","Contractor","Insurance","Other"];
+  var STATUSES = ["Active","TBC","Shortlisted"];
+  function seedPeople(){
+    return {v:1, spvName:"", founders:[
+      {id:"founder-a", name:"Sammie Beaumont", role:"Co-Founder & Director", equity:"50% (A shares, TBC)", location:"Darlington, North East", responsibilities:"Acquisitions, deal sourcing & strategy", email:"", phone:"", notes:""},
+      {id:"founder-b", name:"Daniel Kenyon", role:"Co-Founder & Director", equity:"50% (B shares, TBC)", location:"North East", responsibilities:"Co-Founder & Director", email:"", phone:"", notes:""}
+    ], contacts:[]};
+  }
+  function cleanPerson(p, founder){
+    if(!p || typeof p!=="object") return null;
+    var o = {id: p.id ? String(p.id) : uid()};
+    ["name","role","equity","location","responsibilities","roleFirm","category","email","phone","status","notes"].forEach(function(k){ o[k] = p[k]==null ? "" : String(p[k]); });
+    if(!founder){ if(CATS.indexOf(o.category)<0) o.category = "Other"; if(STATUSES.indexOf(o.status)<0) o.status = "TBC"; }
+    return o;
+  }
+  function normalisePeople(d){
+    if(!d || typeof d!=="object") return null;
+    var o = {v:1, spvName: d.spvName==null ? "" : String(d.spvName),
+      founders: Array.isArray(d.founders) ? d.founders.map(function(p){ return cleanPerson(p, true); }).filter(Boolean) : [],
+      contacts: Array.isArray(d.contacts) ? d.contacts.map(function(p){ return cleanPerson(p, false); }).filter(Boolean) : []};
+    return o;
+  }
+  function loadPeople(){
+    try{ var raw = localStorage.getItem(PPL_KEY); if(raw){ var n = normalisePeople(JSON.parse(raw)); if(n) return n; } }catch(e){}
+    return seedPeople();
+  }
+  function savePeople(d){ try{ localStorage.setItem(PPL_KEY, JSON.stringify(d)); }catch(e){ toast("Could not save in this browser"); } }
+  var PPL = loadPeople();
+  var pplFilter = "All";
+
+  var pane = document.getElementById("pane_people");
+  function contact(p){
+    var out = [];
+    if(p.email) out.push('<a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a>');
+    if(p.phone) out.push('<a href="tel:'+esc(p.phone.replace(/\s+/g,""))+'">'+esc(p.phone)+'</a>');
+    return out.length ? out.join("<br>") : '<span class="ppl-muted">Not added</span>';
+  }
+  function dash(v){ return v ? esc(v) : '<span class="ppl-muted">&ndash;</span>'; }
+  function acts(kind, id){
+    return '<span class="ppl-acts"><button type="button" class="ppl-link" data-ppl-edit="'+kind+'" data-id="'+esc(id)+'">Edit</button><button type="button" class="ppl-link ppl-del" data-ppl-del="'+kind+'" data-id="'+esc(id)+'">Remove</button></span>';
+  }
+  function renderPeople(){
+    var h = '<div class="pane-head"><h2>People</h2><div class="pane-actions-r"><button type="button" class="btn small" id="pplAddTop">+ Add person</button></div></div>';
+    h += '<div class="ppl-name"><label for="pplSpvName">SPV name</label><input id="pplSpvName" type="text" value="'+esc(PPL.spvName)+'" placeholder="To be agreed" autocomplete="off"><span class="ppl-muted">Saved in this browser and included in backups.</span></div>';
+
+    h += '<section class="ppl-sec"><div class="ppl-h"><h3>Founders &amp; Directors</h3>'+(PPL.founders.length ? '' : '<button type="button" class="ppl-link" id="pplAddFounder">+ Add founder</button>')+'</div>';
+    if(!PPL.founders.length) h += '<p class="ppl-muted">No founders listed.</p>';
+    else {
+      h += '<div class="tbl-wrap ppl-tblwrap"><table class="ppl-tbl ppl-founders"><thead><tr><th>Name</th><th>Role</th><th>Equity</th><th>Location</th><th>Responsibilities</th><th>Contact</th><th>Notes</th><th></th></tr></thead><tbody>';
+      PPL.founders.forEach(function(f){
+        h += '<tr><td data-l="Name" class="ppl-strong">'+dash(f.name)+'</td><td data-l="Role">'+dash(f.role)+'</td><td data-l="Equity">'+dash(f.equity)+'</td><td data-l="Location">'+dash(f.location)+'</td><td data-l="Responsibilities">'+dash(f.responsibilities)+'</td><td data-l="Contact">'+contact(f)+'</td><td data-l="Notes">'+dash(f.notes)+'</td><td class="ppl-actcell">'+acts("founder", f.id)+'</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    h += '<p class="ppl-note">Sole founders with 50/50 ownership. Directors&rsquo; loans are tracked separately from share capital (TBC with accountant).</p></section>';
+
+    h += '<section class="ppl-sec"><div class="ppl-h"><h3>Governance &amp; decision tiers</h3></div><dl class="ppl-gov">'
+      + '<div><dt>Day-to-day decisions</dt><dd>Routine running of the business.</dd></div>'
+      + '<div><dt>Key decisions</dt><dd>Authority TBC.</dd></div>'
+      + '<div><dt>Reserved matters</dt><dd>Both founders required; no casting-vote override.</dd></div>'
+      + '</dl><p class="ppl-note">Voting and decision arrangements sit in the Founders&rsquo; Agreement and Articles. For reference only, not advice.</p></section>';
+
+    var rows = PPL.founders.map(function(f){ return {kind:"founder", id:f.id, name:f.name, roleFirm:f.role, category:"Founders", location:f.location, email:f.email, phone:f.phone, status:"Active", notes:f.notes, founder:true}; })
+      .concat(PPL.contacts.map(function(c){ return Object.assign({kind:"contact", founder:false}, c); }));
+    var shown = rows.filter(function(r){ return pplFilter==="All" || r.category===pplFilter; });
+    h += '<section class="ppl-sec"><div class="ppl-h"><h3>Team, advisers &amp; contacts</h3><span class="ppl-muted">'+shown.length+' of '+rows.length+'</span></div>';
+    h += '<div class="ppl-filters" role="group" aria-label="Filter by category">'+["All"].concat(CATS).map(function(c){ return '<button type="button" data-ppl-filter="'+esc(c)+'" aria-pressed="'+(pplFilter===c)+'">'+esc(c)+'</button>'; }).join("")+'</div>';
+    if(!shown.length) h += '<p class="ppl-empty">No '+(pplFilter==="All" ? "people" : esc(pplFilter.toLowerCase())+" contacts")+' yet. Use + Add person.</p>';
+    else {
+      h += '<div class="tbl-wrap ppl-tblwrap"><table class="ppl-tbl ppl-dir"><thead><tr><th>Name</th><th>Role / Firm</th><th>Category</th><th>Location / Patch</th><th>Contact</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody>';
+      shown.forEach(function(r){
+        h += '<tr><td data-l="Name" class="ppl-strong">'+dash(r.name)+'</td><td data-l="Role / Firm">'+dash(r.roleFirm)+'</td><td data-l="Category">'+esc(r.category)+'</td><td data-l="Location / Patch">'+dash(r.location)+'</td><td data-l="Contact">'+contact(r)+'</td><td data-l="Status"><span class="ppl-st ppl-st-'+esc(r.status.toLowerCase())+'">'+esc(r.status)+'</span></td><td data-l="Notes">'+dash(r.notes)+'</td><td class="ppl-actcell">'+acts(r.kind, r.id)+'</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    h += '</section>';
+    pane.innerHTML = h;
+  }
+
+  var dlg = document.createElement("dialog");
+  dlg.id = "pplDlg"; dlg.className = "ppl-dlg";
+  document.body.appendChild(dlg);
+  var editing = null;
+  function field(k, label, val, type){
+    if(type==="select"){
+      var opts = k==="category" ? CATS.filter(function(c){ return c!=="Founders"; }) : STATUSES;
+      return '<label class="ppl-f"><span>'+label+'</span><select data-pk="'+k+'">'+opts.map(function(o){ return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>'; }).join("")+'</select></label>';
+    }
+    if(type==="area") return '<label class="ppl-f ppl-wide"><span>'+label+'</span><textarea data-pk="'+k+'" rows="3">'+esc(val||"")+'</textarea></label>';
+    return '<label class="ppl-f"><span>'+label+'</span><input data-pk="'+k+'" type="'+(type||"text")+'" value="'+esc(val||"")+'"></label>';
+  }
+  function openEditor(kind, id){
+    var list = kind==="founder" ? PPL.founders : PPL.contacts;
+    var p = id ? list.filter(function(x){ return x.id===id; })[0] : null;
+    editing = {kind:kind, id:p ? p.id : null};
+    p = p || {};
+    var h = '<form method="dialog" id="pplForm"><h3>'+(p.id ? "Edit " : "Add ")+(kind==="founder" ? "founder" : "person")+'</h3><div class="ppl-form">';
+    h += field("name", "Name", p.name);
+    if(kind==="founder"){
+      h += field("role", "Role", p.role || "Co-Founder & Director") + field("equity", "Equity", p.equity) + field("location", "Location", p.location) + field("responsibilities", "Responsibilities", p.responsibilities);
+    } else {
+      h += field("roleFirm", "Role / Firm", p.roleFirm) + field("category", "Category", p.category || (pplFilter!=="All" && pplFilter!=="Founders" ? pplFilter : "Other"), "select") + field("location", "Location / Patch", p.location) ;
+    }
+    h += field("email", "Email", p.email, "email") + field("phone", "Phone", p.phone, "tel");
+    if(kind!=="founder") h += field("status", "Status", p.status || "TBC", "select");
+    h += field("notes", "Notes", p.notes, "area");
+    h += '</div><div class="ppl-dlgbtns"><button type="button" class="btn ghost small" id="pplCancel">Cancel</button><button type="submit" class="btn small" value="save">Save</button></div></form>';
+    dlg.innerHTML = h;
+    dlg.querySelector("#pplCancel").addEventListener("click", function(){ dlg.close(); });
+    dlg.querySelector("#pplForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var lst = editing.kind==="founder" ? PPL.founders : PPL.contacts;
+      var cur = editing.id ? lst.filter(function(x){ return x.id===editing.id; })[0] : null;
+      if(!cur){ cur = cleanPerson({id:uid()}, editing.kind==="founder"); lst.push(cur); }
+      dlg.querySelectorAll("[data-pk]").forEach(function(i){ cur[i.dataset.pk] = i.value.trim(); });
+      savePeople(PPL); renderPeople(); dlg.close(); toast("Saved");
+    });
+    if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+    var n = dlg.querySelector('[data-pk="name"]'); if(n) n.focus();
+  }
+  function addPerson(){
+    if(pplFilter==="Founders") openEditor("founder", null); else openEditor("contact", null);
+  }
+  pane.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if(!t) return;
+    if(t.id==="pplAddTop"){ addPerson(); return; }
+    if(t.id==="pplAddFounder"){ openEditor("founder", null); return; }
+    if(t.dataset.pplFilter){ pplFilter = t.dataset.pplFilter; renderPeople(); return; }
+    if(t.dataset.pplEdit){ openEditor(t.dataset.pplEdit, t.dataset.id); return; }
+    if(t.dataset.pplDel){
+      var kind = t.dataset.pplDel, id = t.dataset.id;
+      var lst = kind==="founder" ? PPL.founders : PPL.contacts;
+      var p = lst.filter(function(x){ return x.id===id; })[0]; if(!p) return;
+      confirmAction("Remove person", "Remove "+(p.name || "this person")+" from People?"+(kind==="founder" ? " This also removes them from Founders & Directors." : ""), "Remove").then(function(ok){
+        if(!ok) return;
+        var next = lst.filter(function(x){ return x.id!==id; });
+        if(kind==="founder") PPL.founders = next; else PPL.contacts = next;
+        savePeople(PPL); renderPeople(); toast("Removed");
+      });
+    }
+  });
+  pane.addEventListener("change", function(e){
+    if(e.target.id==="pplSpvName"){ PPL.spvName = e.target.value.trim(); savePeople(PPL); toast("Saved"); }
+  });
+
+  var st0 = setTab;
+  setTab = function(t, focus){ var x = st0.apply(this, arguments); if(curTab==="people"){ try{ renderPeople(); }catch(e){ console.warn(e); } } return x; };
+
+  /* backup export: add People to the JSON backup */
+  var db0 = downloadBlob;
+  downloadBlob = function(blob, name){
+    if(name==="spv-calculator-backup.json" && blob && typeof blob.text==="function"){
+      blob.text().then(function(txt){
+        try{ var d = JSON.parse(txt); d.people = PPL; db0(new Blob([JSON.stringify(d, null, 2)], {type:"application/json"}), name); }
+        catch(e){ db0(blob, name); }
+      }, function(){ db0(blob, name); });
+      return;
+    }
+    return db0(blob, name);
+  };
+  /* backup import: restore People when the backup has them */
+  var ib0 = importBackup;
+  importBackup = function(file){
+    if(file && typeof file.text==="function"){
+      file.text().then(function(txt){
+        var pend = null;
+        try{ var d = JSON.parse(txt); if(d && d.people) pend = normalisePeople(d.people); }catch(e){}
+        if(!pend) return;
+        var dlgc = el("confirmDlg");
+        dlgc.addEventListener("close", function(){
+          if(dlgc.returnValue==="ok"){ PPL = pend; savePeople(PPL); if(curTab==="people") renderPeople(); }
+        }, {once:true});
+      });
+    }
+    return ib0.apply(this, arguments);
+  };
+
+  renderPeople();
+  if(location.hash==="#people") setTab("people");
 })();
 
 })();
