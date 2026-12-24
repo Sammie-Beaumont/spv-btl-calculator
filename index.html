@@ -1453,6 +1453,50 @@ table.ppl-tbl td a{color:var(--brand);text-decoration:underline;text-decoration-
 body[data-tab="people"] .modebar, body[data-tab="people"] .mobile-bar{display:none}
 body[data-tab="people"] .top-actions{visibility:hidden}
 @media (max-width:760px){ table.ppl-tbl td{grid-template-columns:120px 1fr} table.ppl-tbl td > *{justify-self:start} table.ppl-tbl td{text-align:left} }
+
+/* Areas map: heat map + town hotspots */
+.heat-canvas{position:absolute;left:0;top:0;pointer-events:none}
+.hotspot{background:none;border:0}
+.hot-dot{display:block;width:9px;height:9px;margin:3.5px;border-radius:50%;border:1.5px solid #F2F4F8;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hotspot.hot-sel .hot-dot{border-color:#B08D57;box-shadow:0 0 0 3px #B08D57}
+.leaflet-tooltip.hot-lbl{background:rgba(29,44,51,.8);border:0;color:#F2F4F8;box-shadow:none;font-size:11px;font-weight:600;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.leaflet-tooltip.hot-lbl::before{display:none}
+.map-toggles{position:absolute;top:10px;right:10px;z-index:500;display:flex;gap:6px}
+.map-toggles button{background:rgba(29,44,51,.92);color:#F2F4F8;border:1px solid rgba(230,225,214,.28);border-radius:6px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.map-toggles button[aria-pressed="false"]{color:rgba(242,244,248,.6)}
+.map-toggles button[aria-pressed="true"]{border-color:#B08D57}
+.hot-note{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hot-council{font-size:12px;color:var(--muted);margin:-2px 0 6px}
+.osm-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+#mapLegend .heat-scale{display:block;width:150px;height:8px;border-radius:4px;background:linear-gradient(90deg,#C0403C,#DEA428,#2EA060)}
+#mapLegend .heat-ends{display:flex;justify-content:space-between;width:150px;font-size:10.5px;gap:4px}
+#mapLegend .heat-ends b{font-weight:500}
+body[data-tab="areas"] .mobile-bar{display:none}
+@media (max-width:639px){
+  .map-legend{position:static;margin:8px 0 0;background:transparent;color:var(--ink);padding:0;gap:4px}
+  .leaflet-tooltip.hot-lbl{font-size:10px;padding:0 3px}
+  .map-toggles{top:auto;bottom:26px;right:8px;flex-direction:column;align-items:flex-end}
+  .map-toggles button{font-size:11.5px;padding:4px 8px}
+}
+
+#areasMapWrap .map-legend{position:static;margin:8px 0 0;background:transparent;color:var(--ink);padding:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+#areasMapWrap .map-legend .lg-basis{opacity:.8;color:var(--muted)}
+#areasMapWrap .map-toggles{top:10px;bottom:auto;right:10px;flex-direction:row}
+
+#mapLegend.map-legend{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;padding:0;background:transparent;color:var(--ink);pointer-events:auto}
+#mapLegend .heat-scale{display:inline-block;width:180px;height:9px;border-radius:5px;background:linear-gradient(90deg,#C0403C,#DEA428,#2EA060);order:1}
+#mapLegend .heat-ends{display:flex;justify-content:space-between;width:180px;font-size:11.5px;color:var(--muted);order:3;flex-basis:180px}
+#mapLegend .heat-ends b{font-weight:500;white-space:nowrap}
+#mapLegend .lg-basis{order:2;font-size:12.5px;color:var(--muted);opacity:1}
+@media (max-width:639px){ #mapLegend .lg-basis{flex-basis:100%;order:4} }
+
+.town-detail{position:relative;margin:10px 0 0;padding:12px 36px 12px 14px;border:1px solid var(--line);border-left:3px solid #B08D57;border-radius:8px;background:#fff;max-width:420px}
+.town-detail .map-pop-h{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
+.town-detail dl{display:grid;grid-template-columns:auto auto;gap:3px 18px;margin:6px 0 0;font-size:13.5px;justify-content:start}
+.town-detail dt{color:var(--muted)}
+.town-detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.town-detail .map-pop-note{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+.town-detail-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -4330,7 +4374,7 @@ function areasAfterRender(){
     var tr = e.target.closest("tr[data-code]"); if(!tr) return;
     initAreaMap();
     selectArea(tr.dataset.code, true);
-    var w = document.getElementById("areasMapWrap"); if(w) w.scrollIntoView({block:"nearest", behavior:"smooth"});
+    var w = document.getElementById("areasMapWrap"); if(w && w.getBoundingClientRect().bottom < 80) w.scrollIntoView({block:"nearest", behavior:"smooth"});
   });
   document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ if(b.dataset.tab==="areas") setTimeout(initAreaMap, 60); }); });
 })();
@@ -5214,6 +5258,275 @@ function renderInputsLive(){
 
   renderPeople();
   if(location.hash==="#people") setTab("people");
+})();
+
+
+/* ================= Areas map: basemap, heat map, town hotspots, council outlines ================= */
+(function(){
+  var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_";
+  var ATTR_ESRI = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  var ATTR_BND = ' &middot; Boundaries: Office for National Statistics, OGL v3.0';
+  // Town positions: OS Open Names via postcodes.io. Each town carries its council area's ONS figures (UK HPI Oct 2026, PIPR Nov 2026); there are no town-level figures.
+  var HOTSPOTS = [
+    ["York",53.96201,-1.08367,"E06000014"],["Selby",53.78393,-1.06983,"E06000065"],["Harrogate",53.99374,-1.54309,"E06000065"],["Northallerton",54.34093,-1.43461,"E06000065"],
+    ["Darlington",54.52327,-1.55361,"E06000005"],["Stockton-on-Tees",54.56397,-1.31267,"E06000004"],["Billingham",54.60749,-1.29607,"E06000004"],["Middlesbrough",54.57643,-1.23682,"E06000002"],
+    ["Redcar",54.61783,-1.07003,"E06000003"],["Guisborough",54.53582,-1.05101,"E06000003"],["Hartlepool",54.68539,-1.21291,"E06000001"],["Bishop Auckland",54.66413,-1.67910,"E06000047"],
+    ["Newton Aycliffe",54.61846,-1.57216,"E06000047"],["Durham",54.77786,-1.58261,"E06000047"],["Chester-le-Street",54.85897,-1.57417,"E06000047"],["Peterlee",54.76077,-1.33568,"E06000047"],
+    ["Seaham",54.83665,-1.33398,"E06000047"],["Sunderland",54.90216,-1.38380,"E08000024"],["Washington",54.89890,-1.53545,"E08000024"],["South Shields",54.99819,-1.43165,"E08000023"],
+    ["Gateshead",54.95991,-1.60495,"E08000037"],["Newcastle upon Tyne",54.97801,-1.61019,"E08000021"],["Whitley Bay",55.04468,-1.44785,"E08000022"],["Tynemouth",55.01784,-1.42552,"E08000022"],
+    ["Wallsend",54.99113,-1.53364,"E08000022"],["Cramlington",55.08710,-1.58776,"E06000057"],["Blyth",55.12721,-1.50775,"E06000057"],["Ashington",55.18312,-1.56906,"E06000057"],["Morpeth",55.16749,-1.69074,"E06000057"]
+  ];
+  var hotLayer = null, heat = null, hotSel = null, hotMarkers = [];
+  function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v==null ? d : v; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  var outlinesOn = lsGet("spvBtlCalculator.areaOutlines.v1", "0") === "1";
+  var labelsPref = lsGet("spvBtlCalculator.townLabels.v1", null);
+  var labelsOn = labelsPref==null ? !(window.innerWidth < 640) : labelsPref === "1";
+
+  function pc(v){ return isNum(v) ? (v>0?"+":"") + pct(v) : "&ndash;"; }
+  function basisName(){ return areaCfg.basis==="price" ? "house price growth" : (areaCfg.basis==="rent" ? "rent growth" : "price and rent growth combined"); }
+
+  /* ---------- council polygons: outlines only unless switched on ---------- */
+  function applyOutlines(){
+    Object.keys(areaLayers).forEach(function(code){
+      var lyr = areaLayers[code];
+      if(outlinesOn){ lyr.setStyle(styleFor(code, false)); lyr.setStyle({fillOpacity:0.22, opacity:0.7}); if(areaSelCode===code) lyr.setStyle({fillOpacity:0.4, weight:3, color:"#B08D57"}); }
+      else lyr.setStyle({fillOpacity:0, opacity:0, weight:0});
+    });
+    var b = document.getElementById("outlineToggle"); if(b) b.setAttribute("aria-pressed", String(outlinesOn));
+  }
+
+  /* ---------- heat value: position on the red / amber / green scale ---------- */
+  function scaleT(v, g, a){
+    if(!isNum(v)) return null;
+    g = num(g); a = num(a);
+    var span = Math.max(Math.abs(g - a), 1);
+    if(v >= g) return Math.min(1, 0.75 + 0.25 * (v - g) / span);
+    if(v >= a) return 0.5 + 0.25 * (v - a) / Math.max(g - a, 0.01);
+    return Math.max(0, 0.5 - 0.5 * (a - v) / span);
+  }
+  function heatT(x){
+    if(!x) return null;
+    var tp = scaleT(x.price_yoy_pct, areaCfg.gPrice, areaCfg.aPrice);
+    var tr = scaleT(x.rent_yoy_pct, areaCfg.gRent, areaCfg.aRent);
+    if(areaCfg.basis==="price") return tp;
+    if(areaCfg.basis==="rent") return tr;
+    if(tp==null || tr==null) return null;
+    return (tp + tr) / 2;
+  }
+  var STOPS = [[0,[192,64,60]],[0.5,[222,164,40]],[1,[46,160,96]]];
+  function colourAt(t){
+    var a = STOPS[0], b = STOPS[STOPS.length-1];
+    for(var i=0;i<STOPS.length-1;i++){ if(t>=STOPS[i][0] && t<=STOPS[i+1][0]){ a=STOPS[i]; b=STOPS[i+1]; break; } }
+    var f = b[0]===a[0] ? 0 : (t-a[0])/(b[0]-a[0]);
+    return [0,1,2].map(function(k){ return Math.round(a[1][k] + (b[1][k]-a[1][k])*f); });
+  }
+
+  var HeatLayer = L.Layer.extend({
+    onAdd: function(map){
+      this._map = map;
+      if(!map.getPane("heatPane")){ map.createPane("heatPane"); map.getPane("heatPane").style.zIndex = 350; map.getPane("heatPane").style.pointerEvents = "none"; }
+      this._c = L.DomUtil.create("canvas", "heat-canvas");
+      map.getPane("heatPane").appendChild(this._c);
+      map.on("moveend zoomend resize viewreset", this._draw, this);
+      this._draw();
+    },
+    onRemove: function(map){
+      map.off("moveend zoomend resize viewreset", this._draw, this);
+      if(this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c);
+    },
+    redraw: function(){ if(this._map) this._draw(); },
+    _draw: function(){
+      var map = this._map, size = map.getSize(), c = this._c;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = size.x * dpr; c.height = size.y * dpr;
+      c.style.width = size.x + "px"; c.style.height = size.y + "px";
+      L.DomUtil.setPosition(c, map.containerPointToLayerPoint([0,0]));
+      var ctx = c.getContext("2d");
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,size.x,size.y);
+      var radius = Math.max(34, Math.min(120, size.x * 0.11)) * Math.pow(1.35, map.getZoom() - this._baseZoom(map));
+      radius = Math.max(26, Math.min(radius, 220));
+      // Pass 1: intensity mask
+      var mask = document.createElement("canvas"); mask.width = c.width; mask.height = c.height;
+      var mc = mask.getContext("2d"); mc.setTransform(dpr,0,0,dpr,0,0);
+      // Pass 2: colour, weighted average of nearby towns
+      var col = document.createElement("canvas"); col.width = c.width; col.height = c.height;
+      var cc = col.getContext("2d"); cc.setTransform(dpr,0,0,dpr,0,0);
+      HOTSPOTS.forEach(function(h){
+        var t = heatT(areaByCode(h[3])); if(t==null) return;
+        var p = map.latLngToContainerPoint([h[1], h[2]]);
+        var g = mc.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+        g.addColorStop(0,"rgba(0,0,0,0.85)"); g.addColorStop(0.55,"rgba(0,0,0,0.38)"); g.addColorStop(1,"rgba(0,0,0,0)");
+        mc.fillStyle = g; mc.beginPath(); mc.arc(p.x,p.y,radius,0,Math.PI*2); mc.fill();
+        var rgb = colourAt(t);
+        var g2 = cc.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+        g2.addColorStop(0,"rgba("+rgb.join(",")+",0.9)"); g2.addColorStop(0.6,"rgba("+rgb.join(",")+",0.45)"); g2.addColorStop(1,"rgba("+rgb.join(",")+",0)");
+        cc.fillStyle = g2; cc.beginPath(); cc.arc(p.x,p.y,radius,0,Math.PI*2); cc.fill();
+      });
+      cc.globalCompositeOperation = "destination-in";
+      cc.drawImage(mask, 0, 0, size.x, size.y);
+      ctx.drawImage(col, 0, 0, size.x, size.y);
+    },
+    _baseZoom: function(map){ return map._heatBase == null ? (map._heatBase = map.getZoom()) : map._heatBase; }
+  });
+
+  /* ---------- town markers and labels ---------- */
+  function townPopup(h){
+    var x = areaByCode(h[3]);
+    var rag = x ? areaRag(x) : "";
+    var council = x ? x.name : "";
+    return '<div class="map-pop hot-pop"><div class="map-pop-h"><i class="rag '+rag+'"></i>'+esc(h[0])+'</div>'+
+      '<div class="hot-council">'+esc(council)+' council area</div><dl>'+
+      '<dt>Avg house price</dt><dd>'+(x && isNum(x.avg_price)?gbp(x.avg_price):"&ndash;")+'</dd>'+
+      '<dt>Price change YoY</dt><dd>'+(x?pc(x.price_yoy_pct):"&ndash;")+'</dd>'+
+      '<dt>Avg rent / month</dt><dd>'+(x && isNum(x.avg_rent)?gbp(x.avg_rent):"&ndash;")+'</dd>'+
+      '<dt>Rent change YoY</dt><dd>'+(x?pc(x.rent_yoy_pct):"&ndash;")+'</dd>'+
+      '</dl><p class="map-pop-note">Council-level ONS figures for '+esc(council)+' (UK HPI '+esc(x&&x.price_month?monthLabel(x.price_month):"")+'; PIPR rents '+esc(x&&x.rent_month?monthLabel(x.rent_month):"")+'), not town-level figures.</p></div>';
+  }
+  function labelDir(h){
+    var n = h[0];
+    if(["Gateshead","Stockton-on-Tees","Billingham","Wallsend","Washington","Selby","Newton Aycliffe"].indexOf(n)>=0) return "left";
+    if(["Durham","Darlington","South Shields","Blyth","Middlesbrough"].indexOf(n)>=0) return "right";
+    if(["Newcastle upon Tyne","Tynemouth","Seaham","Redcar","Chester-le-Street"].indexOf(n)>=0) return "top";
+    return "bottom";
+  }
+  function shortName(n){ return n==="Newcastle upon Tyne" ? "Newcastle" : (n==="Stockton-on-Tees" ? "Stockton" : n); }
+  function drawTowns(){
+    if(!areaMap || typeof L==="undefined") return;
+    if(!hotLayer) hotLayer = L.layerGroup().addTo(areaMap);
+    hotLayer.clearLayers(); hotMarkers = [];
+    var z = areaMap.getZoom();
+    var showLabels = labelsOn;
+    HOTSPOTS.forEach(function(h){
+      var x = areaByCode(h[3]);
+      var t = heatT(x);
+      var rgb = t==null ? [138,151,156] : colourAt(t);
+      var m = L.marker([h[1], h[2]], {keyboard:true, title:h[0], riseOnHover:true,
+        icon:L.divIcon({className:"hotspot"+(hotSel===h[0]?" hot-sel":""), html:'<span class="hot-dot" style="background:rgb('+rgb.join(",")+')"></span>', iconSize:[16,16], iconAnchor:[8,8]})});
+      var d = labelDir(h);
+      if(showLabels) m.bindTooltip(esc(shortName(h[0])), {permanent:true, direction:d, className:"hot-lbl", offset: d==="left"?[-7,0]:(d==="right"?[7,0]:(d==="top"?[0,-7]:[0,7]))});
+      else m.bindTooltip(esc(h[0]), {direction:"top", className:"hot-lbl", offset:[0,-7]});
+      m.bindPopup(townPopup(h), {className:"area-popup", maxWidth:280});
+      m.on("add", function(){
+        var e = m.getElement(); if(!e || e._tapBound) return; e._tapBound = true;
+        var sx=0, sy=0, st=0;
+        e.addEventListener("touchstart", function(ev){ if(ev.touches.length===1){ sx=ev.touches[0].clientX; sy=ev.touches[0].clientY; st=Date.now(); } else st=0; }, {passive:true});
+        e.addEventListener("touchend", function(ev){
+          if(!st) return; var t = ev.changedTouches[0];
+          if(Date.now()-st < 600 && Math.abs(t.clientX-sx) < 10 && Math.abs(t.clientY-sy) < 10){
+            showDetail(h);
+            setTimeout(function(){ if(!m.isPopupOpen()){ m.openPopup(); hotSel = h[0]; hotMarkers.forEach(function(o){ var el2=o.m.getElement(); if(el2) el2.classList.toggle("hot-sel", o.h[0]===hotSel); }); areaSelCode = h[3]; markTableSelection(); } }, 30);
+          }
+          st = 0;
+        }, {passive:true});
+      });
+      m.on("click", function(){
+        hotSel = h[0];
+        hotMarkers.forEach(function(o){ var e=o.m.getElement(); if(e) e.classList.toggle("hot-sel", o.h[0]===hotSel); });
+        areaSelCode = h[3]; markTableSelection(); applyOutlines();
+        setTimeout(function(){ if(!m.isPopupOpen()) m.openPopup(); }, 0);
+        showDetail(h);
+      });
+      hotMarkers.push({h:h, m:m});
+      hotLayer.addLayer(m);
+    });
+    if(showLabels){ declutterLabels(); setTimeout(declutterLabels, 60); setTimeout(declutterLabels, 300); }
+  }
+  function declutterLabels(){
+    var placed = [];
+    var order = hotMarkers.slice().sort(function(a,b){ return b.h[1]-a.h[1]; });
+    order.forEach(function(o){
+      var tip = o.m.getTooltip(); var e = tip && tip.getElement(); if(!e) return;
+      var r = e.getBoundingClientRect();
+      var box = {l:r.left-2, r:r.right+2, t:r.top-1, b:r.bottom+1};
+      var hit = placed.some(function(q){ return !(box.r < q.l || box.l > q.r || box.b < q.t || box.t > q.b); });
+      if(hit){ e.style.setProperty('visibility','hidden','important'); e.style.setProperty('opacity','0','important'); } else { e.style.removeProperty('visibility'); e.style.removeProperty('opacity'); placed.push(box); }
+    });
+  }
+  function showDetail(h){
+    var box = document.getElementById("townDetail");
+    if(!box){ var note = document.querySelector("#areasMapWrap + #mapLegend") || document.getElementById("mapLegend"); if(!note) return; box = document.createElement("div"); box.id = "townDetail"; box.className = "town-detail"; box.hidden = true; note.parentNode.insertBefore(box, note.nextSibling); }
+    if(!h){ box.hidden = true; return; }
+    box.innerHTML = townPopup(h) + '<button type="button" class="town-detail-x" aria-label="Close">&times;</button>';
+    box.hidden = false;
+    box.querySelector(".town-detail-x").addEventListener("click", function(){ box.hidden = true; hotSel = null; hotMarkers.forEach(function(o){ var e=o.m.getElement(); if(e) e.classList.remove("hot-sel"); }); });
+  }
+  function refreshMapLayers(){
+    if(!areaMap) return;
+    if(heat) heat.redraw();
+    drawTowns();
+    applyOutlines();
+    updateLegend();
+  }
+  function updateLegend(){
+    var lg = document.getElementById("mapLegend"); if(!lg) return;
+    lg.innerHTML = '<span class="heat-scale" aria-hidden="true"></span><span class="heat-ends"><b>Below amber</b><b>In between</b><b>At or above green</b></span>'+
+      '<span class="lg-basis">Heat shaded by '+basisName()+', using each town&rsquo;s council-level ONS figures</span>';
+  }
+  function addControls(){
+    var wrap = document.getElementById("areasMapWrap"); if(!wrap || document.getElementById("outlineToggle")) return;
+    var lg0 = document.getElementById("mapLegend"); if(lg0 && lg0.parentNode===wrap) wrap.parentNode.insertBefore(lg0, wrap.nextSibling);
+    var box = document.createElement("div"); box.className = "map-toggles";
+    box.innerHTML = '<button type="button" id="labelToggle" aria-pressed="'+labelsOn+'">Town names</button>'+
+      '<button type="button" id="outlineToggle" aria-pressed="'+outlinesOn+'">Council outlines</button>';
+    wrap.appendChild(box);
+    box.querySelector("#outlineToggle").addEventListener("click", function(){ outlinesOn = !outlinesOn; lsSet("spvBtlCalculator.areaOutlines.v1", outlinesOn?"1":"0"); applyOutlines(); });
+    box.querySelector("#labelToggle").addEventListener("click", function(){ labelsOn = !labelsOn; lsSet("spvBtlCalculator.townLabels.v1", labelsOn?"1":"0"); this.setAttribute("aria-pressed", String(labelsOn)); drawTowns(); });
+    var note = document.createElement("p");
+    note.className = "hot-note";
+    note.textContent = "The heat map and town markers use the council-level ONS figures for each town's council area (UK HPI, October 2026; ONS PIPR rents, November 2026). Tap a town or a row in the list for its figures.";
+    wrap.appendChild(note);
+  }
+  function fixSize(){
+    if(!areaMap) return;
+    [0, 120, 400].forEach(function(ms){ setTimeout(function(){ if(areaMap){ areaMap.invalidateSize({pan:false}); if(heat) heat.redraw(); } }, ms); });
+  }
+  function addBasemap(){
+    if(!areaMap || areaMap._baseFixed) return;
+    areaMap._baseFixed = true;
+    var olds = [];
+    areaMap.eachLayer(function(l){ if(l instanceof L.TileLayer) olds.push(l); });
+    olds.forEach(function(l){ areaMap.removeLayer(l); });
+    var base = L.tileLayer(ESRI + "Base/MapServer/tile/{z}/{y}/{x}", {maxZoom:16, attribution: ATTR_ESRI + ATTR_BND});
+    var ref = L.tileLayer(ESRI + "Reference/MapServer/tile/{z}/{y}/{x}", {maxZoom:16});
+    var errs = 0, fellBack = false;
+    base.on("tileerror", function(){
+      errs++;
+      if(errs >= 3 && !fellBack){
+        fellBack = true;
+        areaMap.removeLayer(base); if(areaMap.hasLayer(ref)) areaMap.removeLayer(ref);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, className:"osm-dark", attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' + ATTR_BND}).addTo(areaMap);
+      }
+    });
+    base.addTo(areaMap); ref.addTo(areaMap);
+  }
+
+  var init0 = initAreaMap;
+  initAreaMap = function(){
+    var had = !!areaMap;
+    var r = init0.apply(this, arguments);
+    try{
+      if(areaMap){
+        addBasemap();
+        addControls();
+        if(!heat){ heat = new HeatLayer(); heat.addTo(areaMap); areaMap.on("zoomend moveend", function(){ drawTowns(); }); }
+        if(!had){
+          // council polygons arrive asynchronously; restyle once they are on the map
+          var tries = 0, iv = setInterval(function(){ tries++; if(Object.keys(areaLayers).length || tries>40){ clearInterval(iv); refreshMapLayers(); } }, 150);
+        }
+        refreshMapLayers();
+        fixSize();
+      }
+    }catch(e){ console.warn(e); }
+    return r;
+  };
+  var restyle0 = restyleAreas;
+  restyleAreas = function(){ var r = restyle0.apply(this, arguments); try{ refreshMapLayers(); }catch(e){} return r; };
+
+  window.addEventListener("resize", function(){ if(areaMap && curTab==="areas") fixSize(); });
+  window.addEventListener("orientationchange", function(){ if(areaMap) fixSize(); });
+  if(document.getElementById("pane_areas") && !document.getElementById("pane_areas").hidden) initAreaMap();
 })();
 
 })();
