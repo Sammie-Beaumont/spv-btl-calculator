@@ -2,405 +2,267 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%23234a3d%27/%3E%3Cpath d=%27M4 12 12 5l8 7M6.5 10.5V19h11v-8.5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
 <title>SPV BTL &amp; Turnkey Calculator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%231D2C33%27/%3E%3Cpath d=%27M4 12 12 5l8 7M6.5 10.5V19h11v-8.5%27 fill=%27none%27 stroke=%27%23B08D57%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f5f5f2; --surface:#ffffff; --surface-2:#fafaf8; --line:#e4e4de; --line-2:#d3d4cd;
-  --ink:#1b2320; --ink-2:#4d5853; --ink-3:#7a847f;
-  --accent:#234a3d; --accent-2:#2f6452; --accent-soft:#e8efeb; --accent-line:#c9d9d1;
-  --stone:#b9b3a6; --slate:#7d8a93; --sand:#d8c7a3; --clay:#a9775f;
-  --pass:#1f6a45; --pass-bg:#e6f1ea; --warn:#8a5a12; --warn-bg:#f8efdc; --fail:#9a3328; --fail-bg:#f7e6e3;
-  --radius:12px; --shadow:0 1px 2px rgba(20,30,26,.04), 0 6px 20px rgba(20,30,26,.04);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg:#F3F5F5; --surface:#FFFFFF; --ink:#1D2C33; --muted:#5F717A; --line:#D7DFE2;
+  --brand:#1D2C33; --brand-2:#2A3B43; --gold:#B08D57; --gold-2:#B8995A; --gold-soft:#F6F1E3;
+  --soft:#EAF0F1; --field:#F7F5F1; --danger:#A33A2E;
+  --pass-bg:#DFF0E5; --pass:#2B6A43; --warn-bg:#FBEFD5; --warn:#7A5410; --fail-bg:#F8E1DE; --fail:#8E2A1F;
+  --font:'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  color-scheme:only light;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-body{font-size:15px;line-height:1.45}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-.num{font-variant-numeric:tabular-nums}
-header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top-in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
-.mark svg{width:20px;height:20px}
-h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
-.brand small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:1px}
-.seg{display:inline-flex;background:#ecece7;border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;cursor:pointer;color:var(--ink-2);font-weight:550;font-size:14px;white-space:nowrap}
+.num,td,.v{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* top bar */
+.top{background:var(--brand);color:#F2F4F8;position:sticky;top:0;z-index:30}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{margin-right:auto;min-width:0}
+.brand b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.brand small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.brand i{display:block;width:28px;height:3px;background:var(--gold);margin-top:8px}
+.top-actions{display:flex;gap:6px}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.top .btn.ghost{color:#F2F4F8;border-color:rgba(255,255,255,.35)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.small{padding:5px 10px;font-size:13px}
+.modebar{max-width:1240px;margin:0 auto;padding:12px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#E6EAEC;border-radius:8px;padding:3px;gap:2px;flex:1;min-width:260px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 12px;border-radius:6px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:550;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:#b9bbb3}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:var(--accent-2)}
-.btn.small{padding:5px 9px;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-main{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
-.inputs{display:flex;flex-direction:column;gap:16px;min-width:0}
-.results{display:flex;flex-direction:column;gap:16px;min-width:0}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.deal-name{display:flex;align-items:center;gap:12px;padding:14px 18px}
-.deal-name label{color:var(--ink-3);font-size:13px;flex:none}
-.deal-name input{border:0;outline:0;font-size:18px;font-weight:600;width:100%;background:transparent;letter-spacing:-.01em}
-details.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-details.sec>summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:10px;font-weight:620;font-size:15px}
-details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary .sub{margin-left:auto;color:var(--ink-3);font-weight:500;font-size:13.5px}
-details.sec>summary .chev{width:8px;height:8px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg);transition:transform .15s;margin-top:-3px}
-details.sec[open]>summary .chev{transform:rotate(-135deg);margin-top:3px}
-.sec-body{padding:2px 18px 16px;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding-top:14px}
-.f{display:flex;flex-direction:column;gap:5px;min-width:0}
-.f.full{grid-column:1/-1}
-.f label,.f .lbl{font-size:13px;color:var(--ink-2);font-weight:520;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.f .hint{font-size:12px;color:var(--ink-3)}
-.inp{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);overflow:hidden;transition:border-color .12s, box-shadow .12s}
-.inp:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(47,100,82,.14)}
-.inp .pre,.inp .post{display:flex;align-items:center;padding:0 9px;color:var(--ink-3);font-size:13.5px;background:var(--surface-2)}
-.inp .pre{border-right:1px solid var(--line)}
-.inp .post{border-left:1px solid var(--line);white-space:nowrap}
-.inp input{border:0;outline:0;padding:8px 10px;width:100%;min-width:0;background:transparent;font-variant-numeric:tabular-nums;text-align:right}
-.inp.calc{background:var(--surface-2)}
-.inp.calc input{color:var(--ink-2)}
-.unit{display:inline-flex;border-left:1px solid var(--line)}
-.unit button{border:0;min-width:32px;background:var(--surface-2);padding:0 9px;cursor:pointer;color:var(--ink-3);font-size:13px}
-.unit button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:650}
-.mini-seg{display:inline-flex;background:#ecece7;border-radius:8px;padding:2px;gap:2px;align-self:flex-start}
-.mini-seg button{border:0;background:transparent;padding:6px 11px;border-radius:6px;cursor:pointer;color:var(--ink-2);font-size:13.5px;font-weight:540}
-.mini-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.switch{display:flex;align-items:center;justify-content:flex-start!important;gap:9px;cursor:pointer;font-size:14px;color:var(--ink);padding:7px 0}
-.switch input{appearance:none;width:34px;height:20px;border-radius:20px;background:#d5d6d0;position:relative;cursor:pointer;margin:0;flex:none;transition:background .15s}
-.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.switch input:checked{background:var(--accent)}
-.switch input:checked::after{left:16px}
-.group-title{grid-column:1/-1;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:650;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
-.group-title:first-child{border-top:0;padding-top:0;margin-top:0}
-.mode-brrr .btl-only,.mode-btl .brrr-only{display:none!important}
-/* summary */
-.summary{position:sticky;top:78px}
-.sum{padding:18px}
-.sum h2{margin:0 0 2px;font-size:13px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.sum .hero{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
-.sum .hero .k{font-size:14px;color:var(--ink-2)}
-.sum .hero .v{font-size:28px;font-weight:680;letter-spacing:-.02em}
-.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.kpi{padding:10px 0;border-bottom:1px solid var(--line)}
-.kpi .k{font-size:12.5px;color:var(--ink-3)}
-.kpi .v{font-size:18px;font-weight:640;letter-spacing:-.01em;margin-top:1px}
-.kpi .s{font-size:12px;color:var(--ink-3)}
-.neg{color:var(--fail)}
-.pos{color:var(--pass)}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:650}
+
+main{max-width:1240px;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px}
+
+/* hero summary */
+.hero{background:var(--brand);color:#F2F4F8;border-radius:12px;border-bottom:4px solid var(--gold);padding:18px 18px 16px}
+.hero .dealrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hero .dealrow label{font-size:12.5px;opacity:.7}
+.hero .dealrow input{flex:1;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;font-size:16px;font-weight:600;padding:4px 2px;border-radius:0;min-width:0}
+.hero .k{font-size:13px;opacity:.8}
+.hero .big{font-size:34px;font-weight:700;color:var(--gold-2);line-height:1.1;letter-spacing:-.01em;margin:2px 0 12px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.hero-grid .k{font-size:12px;opacity:.7}
+.hero-grid .v{font-size:18px;font-weight:700;line-height:1.2}
+.hero-grid .s{font-size:11.5px;opacity:.65}
+.hero .neg{color:#F1B3AA}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:13px}
+.hero-foot .founders{display:flex;gap:14px;flex-wrap:wrap}
+.hero-foot .founders span b{color:var(--gold-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .pill.pass{background:var(--pass-bg);color:var(--pass)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
 .pill.fail{background:var(--fail-bg);color:var(--fail)}
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.icr-line{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
-.founders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.founder{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
-.founder .n{font-size:12.5px;color:var(--ink-2);font-weight:600}
-.founder .v{font-size:17px;font-weight:650;margin-top:2px}
-.founder .s{font-size:12px;color:var(--ink-3)}
-.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:15px 18px 0}
-.card-h h3{margin:0;font-size:15px;font-weight:630}
-.card-h .sub{font-size:12.5px;color:var(--ink-3)}
-.card-b{padding:12px 18px 16px}
+
+/* sections */
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.sec[open]{border-color:#c3ccd0}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:600;font-size:15.5px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .t{flex:1;min-width:0}
+details.sec>summary .sub{font-weight:400;color:var(--muted);font-size:13px;text-align:right}
+details.sec>summary::after{content:"+";font-size:20px;color:var(--muted);width:16px;text-align:center;font-weight:400}
+details.sec[open]>summary::after{content:"\2013"}
+.sec-body{padding:0 16px 16px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.gt{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--gold);margin:6px 0 -4px;padding-top:10px;border-top:1px solid var(--line)}
+.gt.first{border-top:0;padding-top:2px;margin-top:0}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f>label,.f>.lbl{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.f .hint{font-size:12px;color:var(--muted);font-weight:400}
+.inp{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:6px;background:var(--field);overflow:hidden}
+.inp:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+.inp input{border:0;outline:0;background:transparent;padding:10px 10px;width:100%;min-width:0;text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
+.inp .pre,.inp .post{display:flex;align-items:center;padding:0 10px;color:var(--muted);font-size:13px;white-space:nowrap;background:rgba(0,0,0,.025)}
+.inp .pre{border-right:1px solid var(--line)}
+.inp .post{border-left:1px solid var(--line)}
+.inp.ro{background:#EEF1F2}
+.inp.ro input{color:var(--muted)}
+.unit{display:inline-flex;border-left:1px solid var(--line)}
+.unit button{border:0;background:transparent;min-width:36px;padding:0 10px;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600}
+.unit button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.mini{display:inline-flex;background:#E6EAEC;border-radius:6px;padding:2px;gap:2px;align-self:flex-start;max-width:100%;flex-wrap:wrap}
+.mini button{border:0;background:transparent;padding:7px 11px;border-radius:5px;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600}
+.mini button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.switch{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:10px;cursor:pointer;color:var(--ink)!important;font-weight:500!important;font-size:14.5px!important;padding:4px 0}
+.switch>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.switch input{appearance:none;width:38px;height:22px;border-radius:22px;background:#CDD4D7;position:relative;cursor:pointer;margin:0;flex:none;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--brand)}
+.switch input:checked::after{left:18px}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0;line-height:1;flex:none}
+.tip[aria-expanded="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.tipbox{grid-column:1/-1;background:var(--gold-soft);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--ink);margin-top:-4px}
+.calc-line{grid-column:1/-1;font-size:13px;color:var(--muted);background:var(--soft);border-radius:6px;padding:8px 11px}
+.calc-line b{color:var(--ink)}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+/* results */
+.results{display:grid;grid-template-columns:1fr;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 0}
+.ph h3{margin:0;font-size:15.5px;font-weight:700}
+.ph .sub{font-size:12.5px;color:var(--muted);text-align:right}
+.pb{padding:8px 16px 16px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;padding-left:0}
+th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
 th:last-child,td:last-child{padding-right:0}
-th{font-weight:600;color:var(--ink-3);font-size:12.5px}
-table.sens th{white-space:normal}
-table.sens th,table.sens td{padding-left:6px;padding-right:6px}
-tr.total td{font-weight:650;border-top:1.5px solid var(--line-2);border-bottom:0}
-tr.base td{background:var(--accent-soft)}
-.tbl-wrap{overflow-x:auto}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:700;border-top:1.5px solid var(--line)}
+tr.base td{background:var(--gold-soft)}
+.neg{color:var(--danger)}
 .legend{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .legend .li{display:flex;align-items:center;gap:8px}
 .legend .sw{width:10px;height:10px;border-radius:3px;flex:none}
-.legend .lv{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.legend .lp{color:var(--ink-3);width:42px;text-align:right;font-variant-numeric:tabular-nums}
-.donut-wrap{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
-svg text{font-family:inherit}
-.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.legend .lv{margin-left:auto;font-variant-numeric:tabular-nums}
+.legend .lp{color:var(--muted);width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.donut-wrap{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center;padding-top:6px}
+.legend{width:100%}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 6px}
 .chart-legend span{display:inline-flex;align-items:center;gap:6px}
 .chart-legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.proj-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
-.saved-list{display:flex;flex-direction:column}
-.saved-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.proj-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 8px}
+.saved-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .saved-row:last-child{border-bottom:0}
-.saved-row label{display:flex;align-items:center;gap:9px;flex:1;cursor:pointer;min-width:0}
-.saved-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
-.saved-row .meta{color:var(--ink-3);font-size:12.5px;margin-left:auto;white-space:nowrap}
-.muted{color:var(--ink-3)}
-.empty{color:var(--ink-3);font-size:13.5px;padding:6px 0}
-.compare-sec{grid-column:1/-1}
-.cmp td,.cmp th{font-size:13px}
-.cmp td:first-child{color:var(--ink-2)}
-.note{font-size:12.5px;color:var(--ink-3);margin-top:8px}
-footer{max-width:1320px;margin:0 auto;padding:4px 24px 36px;color:var(--ink-3);font-size:12.5px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.mobile-bar{display:none}
-dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.18)}
-dialog::backdrop{background:rgba(20,30,26,.35)}
-.dlg{padding:20px}
+.saved-row label{display:flex;align-items:center;gap:9px;flex:1;cursor:pointer;min-width:0;flex-direction:row;color:var(--ink);font-weight:500}
+.saved-row input{width:17px;height:17px;accent-color:var(--brand)}
+.saved-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.saved-row .meta{color:var(--muted);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 0}
+.rowbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer{max-width:1240px;margin:0 auto;padding:4px 16px 90px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+.mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--brand);color:#F2F4F8;border-top:3px solid var(--gold);padding:8px 16px calc(8px + env(safe-area-inset-bottom));gap:12px;z-index:40;justify-content:space-between}
+.mobile-bar div{display:flex;flex-direction:column}
+.mobile-bar .k{font-size:11px;opacity:.7}
+.mobile-bar .v{font-size:15.5px;font-weight:700;color:var(--gold-2)}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,20,35,.45)}
+.dlg{padding:22px}
 .dlg h3{margin:0 0 12px;font-size:16px}
-.dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-.dlg input[type=text]{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;outline:0}
-@media (max-width:1020px){
-  main{grid-template-columns:1fr;padding:16px;gap:16px}
-  .summary{position:static}
-  .results{order:-1}
-  #analytics{grid-template-columns:minmax(0,1fr)!important}
-  #analytics .panel{min-width:0}
-  .top-in{padding:12px 16px}
-  header.top{position:static}
-  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));gap:12px;z-index:30;justify-content:space-between}
-  .mobile-bar div{display:flex;flex-direction:column}
-  .mobile-bar .k{font-size:11px;color:var(--ink-3)}
-  .mobile-bar .v{font-size:15.5px;font-weight:660}
-  body{padding-bottom:64px}
-  footer{padding:4px 16px 24px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.dlg input[type=text]{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--field);outline:0;font-size:16px}
+.mode-brrr .btl-only,.mode-btl .brrr-only{display:none!important}
+[hidden]{display:none!important}
+
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .donut-wrap{grid-template-columns:170px 1fr;align-items:center;justify-items:start}
+  .hero-grid{grid-template-columns:repeat(4,1fr)}
 }
-@media (max-width:560px){
-  details.sec>summary{flex-wrap:wrap}
-  details.sec>summary .sub{margin-left:18px;width:100%}
-  #analytics td:first-child{white-space:normal}
-  #analytics th,#analytics td{padding-left:5px;padding-right:5px}
-  #analytics table{font-size:12.5px}
-  #projTable .opt,#sensTable .opt{display:none}
-  .actions .btn{white-space:nowrap}
-  .grid{grid-template-columns:1fr}
-  .top-in{gap:10px}
-  .brand{width:100%}
-  .seg{flex:1}
-  .seg button{flex:1;padding:7px 8px;font-size:13.5px}
-  .actions{width:100%}
-  .actions .btn{flex:1;justify-content:center}
-  .donut-wrap{grid-template-columns:1fr;justify-items:center}
-  .legend{width:100%}
-  h1{font-size:16px}
+@media (min-width:980px){
+  .summary-col .hero-grid{grid-template-columns:1fr 1fr}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start;padding-top:16px}
+  .inputs{grid-column:1;grid-row:1}
+  .summary-col{grid-column:2;grid-row:1}
+  .results{grid-row:2}
+  .inputs{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .summary-col{align-self:stretch}
+  .summary-col .hero{position:sticky;top:78px}
+  .results{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results .wide{grid-column:1/-1}
+  .mobile-bar{display:none}
+  footer{padding-bottom:36px}
+  .toast{bottom:24px}
+  .top-in{padding:14px 24px}
+  .modebar,main,footer{padding-left:24px;padding-right:24px}
+}
+
+#sensTable .opt{display:none}
+@media (max-width:560px){ #projTable .opt{display:none} }
+table.sens th{white-space:normal}
+table.sens th,table.sens td{padding-left:5px;padding-right:5px}
+
+@media (max-width:639px){
+  table.dl th, table.dl td, table.sens th, table.sens td{padding-left:4px;padding-right:4px;font-size:12.5px}
+  table.sens th{white-space:normal}
 }
 </style>
 </head>
 <body class="mode-btl">
 <header class="top">
   <div class="top-in">
-    <div class="brand">
-      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg></div>
-      <div><h1>SPV BTL &amp; Turnkey Calculator</h1><small>Founder A (Sammie) &amp; Founder B (Daniel) &middot; limited company deal appraisal</small></div>
-    </div>
-    <div class="seg" role="group" aria-label="Deal mode">
-      <button type="button" data-mode="btl" aria-pressed="true">BTL / Turnkey Buy</button>
-      <button type="button" data-mode="brrr" aria-pressed="false">Turnkey / BRRR</button>
-    </div>
-    <div class="actions">
-      <button class="btn" id="btnShare" type="button">Copy share link</button>
-      <button class="btn" id="btnSave" type="button">Save deal</button>
-      <button class="btn" id="btnReset" type="button">Reset</button>
+    <div class="brand"><b>SPV BTL &amp; Turnkey Calculator</b><small>Founder A (Sammie) &amp; Founder B (Daniel)</small><i></i></div>
+    <div class="top-actions">
+      <button class="btn ghost small" id="btnShare" type="button">Share link</button>
+      <button class="btn ghost small" id="btnSave" type="button">Save deal</button>
+      <button class="btn ghost small" id="btnReset" type="button">Reset</button>
     </div>
   </div>
 </header>
+<div class="modebar">
+  <div class="seg" role="group" aria-label="Deal mode">
+    <button type="button" data-mode="btl" aria-pressed="true">BTL / Turnkey Buy</button>
+    <button type="button" data-mode="brrr" aria-pressed="false">Turnkey / BRRR</button>
+  </div>
+</div>
 
 <main>
-  <div class="inputs">
-    <div class="panel deal-name">
-      <label for="dealName">Deal</label>
-      <input id="dealName" type="text" value="Untitled deal" maxlength="80" autocomplete="off">
+  <div class="summary-col" id="summaryCol">
+    <div class="hero" id="summaryPanel">
+      <div class="dealrow"><label for="dealName">Deal</label><input id="dealName" type="text" value="Untitled deal" maxlength="80" autocomplete="off"></div>
+      <div class="k" id="heroK">Total cash required</div>
+      <div class="big num" id="heroV">&ndash;</div>
+      <div class="hero-grid">
+        <div><div class="k">Monthly net cashflow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s num" id="kMonthlyPost"></div></div>
+        <div><div class="k">Annual net cashflow</div><div class="v num" id="kAnnual">&ndash;</div><div class="s num" id="kAnnualPost"></div></div>
+        <div><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
+        <div><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
+        <div><div class="k">Cash-on-cash ROI</div><div class="v num" id="kRoe">&ndash;</div><div class="s num" id="kRoeS">pre-tax</div></div>
+        <div class="refi-only"><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
+        <div class="refi-only"><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
+        <div class="refi-only"><div class="k" id="kPostRoiK">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
+        <div><div class="k" id="kLoanK">Mortgage</div><div class="v num" id="kLoan">&ndash;</div><div class="s num" id="kLoanS"></div></div>
+        <div><div class="k">Monthly mortgage payment</div><div class="v num" id="kPay">&ndash;</div><div class="s num" id="kPayS"></div></div>
+      </div>
+      <div class="hero-foot">
+        <span>Lender ICR stress test</span><span class="pill" id="icrPill">&ndash;</span>
+        <div class="founders"><span>Sammie <b class="num" id="fA">&ndash;</b></span><span>Daniel <b class="num" id="fB">&ndash;</b></span></div>
+      </div>
     </div>
-
-    <!-- PURCHASE -->
-    <details class="sec" open>
-      <summary><span class="chev"></span>Purchase &amp; SDLT <span class="sub num" id="subPurchase"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <div class="f"><label for="price">Purchase price</label><div class="inp"><span class="pre">&pound;</span><input id="price" data-k="price" inputmode="decimal"></div></div>
-        <div class="f"><label for="sdltOv">SDLT <span class="hint" id="sdltHint"></span></label><div class="inp calc"><span class="pre">&pound;</span><input id="sdltAuto" readonly tabindex="-1" aria-label="SDLT auto-calculated"></div></div>
-        <div class="f"><label class="switch" for="nonRes"><input type="checkbox" id="nonRes" data-k="nonRes">Non-UK resident company (+2% surcharge)</label></div>
-        <div class="f"><label class="switch" for="sdltOvOn"><input type="checkbox" id="sdltOvOn" data-k="sdltOvOn">Override SDLT manually</label>
-          <div class="inp" id="sdltOvWrap"><span class="pre">&pound;</span><input id="sdltOv" data-k="sdltOv" inputmode="decimal" aria-label="SDLT override amount"></div></div>
-        <div class="f"><label for="sourceFee">Turnkey / sourcing / packager fee</label>
-          <div class="inp"><input id="sourceFee" data-k="sourceFee" inputmode="decimal"><span class="unit"><button type="button" data-unit="sourceFeeUnit" data-v="gbp">&pound;</button><button type="button" data-unit="sourceFeeUnit" data-v="pct">%</button></span></div>
-          <span class="hint num" id="sourceFeeHint"></span></div>
-        <div class="f"><label for="spvSetup">SPV setup / admin allocation</label><div class="inp"><span class="pre">&pound;</span><input id="spvSetup" data-k="spvSetup" inputmode="decimal"></div></div>
-      </div></div>
-    </details>
-
-    <!-- FINANCE -->
-    <details class="sec" open>
-      <summary><span class="chev"></span><span class="btl-only">BTL mortgage</span><span class="brrr-only">Purchase funding &amp; refinance</span> <span class="sub num" id="subFinance"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <!-- BTL -->
-        <div class="f btl-only"><label for="ltv">Mortgage LTV</label><div class="inp"><input id="ltv" data-k="ltv" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f btl-only"><label for="rate">Interest rate</label><div class="inp"><input id="rate" data-k="rate" inputmode="decimal"><span class="post">% p.a.</span></div></div>
-        <div class="f btl-only"><label for="term">Mortgage term</label><div class="inp"><input id="term" data-k="term" inputmode="decimal"><span class="post">years</span></div></div>
-        <div class="f btl-only"><span class="lbl">Repayment type</span><div class="mini-seg" role="group"><button type="button" data-tog="repay" data-v="io">Interest-only</button><button type="button" data-tog="repay" data-v="repay">Repayment</button></div></div>
-
-        <!-- BRRR bridging -->
-        <div class="group-title brrr-only">Purchase funding</div>
-        <div class="f brrr-only full"><span class="lbl">How the purchase is funded</span><div class="mini-seg" role="group"><button type="button" data-tog="fund" data-v="bridge">Bridging finance</button><button type="button" data-tog="fund" data-v="cash">Cash purchase</button></div></div>
-        <div class="f brrr-only bridge-only"><label for="brLtv">Bridging LTV (of purchase price)</label><div class="inp"><input id="brLtv" data-k="brLtv" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f brrr-only bridge-only"><label for="brRate">Bridging monthly rate</label><div class="inp"><input id="brRate" data-k="brRate" inputmode="decimal"><span class="post">% / month</span></div></div>
-        <div class="f brrr-only bridge-only"><label for="brTerm">Bridging term (purchase to refinance)</label><div class="inp"><input id="brTerm" data-k="brTerm" inputmode="decimal"><span class="post">months</span></div></div>
-        <div class="f brrr-only bridge-only"><label for="brArr">Bridging arrangement fee</label><div class="inp"><input id="brArr" data-k="brArr" inputmode="decimal"><span class="post">% of loan</span></div></div>
-        <div class="f brrr-only bridge-only"><label for="brExit">Bridging exit fee</label><div class="inp"><input id="brExit" data-k="brExit" inputmode="decimal"><span class="post">% of loan</span></div></div>
-
-        <div class="group-title brrr-only">Works</div>
-        <div class="f"><label for="refurb">Refurbishment / light works</label><div class="inp"><span class="pre">&pound;</span><input id="refurb" data-k="refurb" inputmode="decimal"></div></div>
-        <div class="f"><label for="contig">Works contingency</label><div class="inp"><input id="contig" data-k="contig" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f"><label for="furnish">Furnishing &amp; white goods</label><div class="inp"><span class="pre">&pound;</span><input id="furnish" data-k="furnish" inputmode="decimal"></div></div>
-
-        <div class="group-title brrr-only">Refinance</div>
-        <div class="f brrr-only"><label for="gdv">Post-works value (GDV)</label><div class="inp"><span class="pre">&pound;</span><input id="gdv" data-k="gdv" inputmode="decimal"></div></div>
-        <div class="f brrr-only"><label for="refiLtv">Refinance LTV (of GDV)</label><div class="inp"><input id="refiLtv" data-k="refiLtv" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f brrr-only"><label for="refiRate">Refinance interest rate</label><div class="inp"><input id="refiRate" data-k="refiRate" inputmode="decimal"><span class="post">% p.a.</span></div></div>
-        <div class="f brrr-only"><label for="refiTerm">Refinance term</label><div class="inp"><input id="refiTerm" data-k="refiTerm" inputmode="decimal"><span class="post">years</span></div></div>
-        <div class="f brrr-only"><span class="lbl">Repayment type</span><div class="mini-seg" role="group"><button type="button" data-tog="refiRepay" data-v="io">Interest-only</button><button type="button" data-tog="refiRepay" data-v="repay">Repayment</button></div></div>
-      </div></div>
-    </details>
-
-    <!-- ACQUISITION COSTS -->
-    <details class="sec" open>
-      <summary><span class="chev"></span>Fees &amp; acquisition costs <span class="sub num" id="subFees"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <div class="f"><label for="legalBuy">Legal &amp; conveyancing (purchase)</label><div class="inp"><span class="pre">&pound;</span><input id="legalBuy" data-k="legalBuy" inputmode="decimal"></div></div>
-        <div class="f brrr-only"><label for="legalRefi">Legal &amp; conveyancing (refinance)</label><div class="inp"><span class="pre">&pound;</span><input id="legalRefi" data-k="legalRefi" inputmode="decimal"></div></div>
-        <div class="f"><label for="valuation">Valuation / survey</label><div class="inp"><span class="pre">&pound;</span><input id="valuation" data-k="valuation" inputmode="decimal"></div></div>
-        <div class="f brrr-only"><label for="refiVal">Refinance valuation</label><div class="inp"><span class="pre">&pound;</span><input id="refiVal" data-k="refiVal" inputmode="decimal"></div></div>
-        <div class="f"><label for="broker">Mortgage broker fee</label><div class="inp"><span class="pre">&pound;</span><input id="broker" data-k="broker" inputmode="decimal"></div></div>
-        <div class="f"><label for="prodFee"><span class="btl-only">Mortgage product / arrangement fee</span><span class="brrr-only">Refinance product fee</span></label>
-          <div class="inp"><input id="prodFee" data-k="prodFee" inputmode="decimal"><span class="unit"><button type="button" data-unit="prodFeeUnit" data-v="gbp">&pound;</button><button type="button" data-unit="prodFeeUnit" data-v="pct">%</button></span></div>
-          <span class="hint num" id="prodFeeHint"></span></div>
-        <div class="f"><span class="lbl">Product fee paid</span><div class="mini-seg" role="group"><button type="button" data-tog="prodFeePay" data-v="upfront">Upfront</button><button type="button" data-tog="prodFeePay" data-v="loan">Added to loan</button></div></div>
-      </div></div>
-    </details>
-
-    <!-- COMPLIANCE -->
-    <details class="sec">
-      <summary><span class="chev"></span>Initial compliance &amp; setup <span class="sub num" id="subSetup"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <div class="f"><label for="gas">Gas Safety (CP12)</label><div class="inp"><span class="pre">&pound;</span><input id="gas" data-k="gas" inputmode="decimal"></div></div>
-        <div class="f"><label for="eicr">EICR</label><div class="inp"><span class="pre">&pound;</span><input id="eicr" data-k="eicr" inputmode="decimal"></div></div>
-        <div class="f"><label for="epc">EPC</label><div class="inp"><span class="pre">&pound;</span><input id="epc" data-k="epc" inputmode="decimal"></div></div>
-        <div class="f"><label for="alarms">Smoke &amp; CO alarms</label><div class="inp"><span class="pre">&pound;</span><input id="alarms" data-k="alarms" inputmode="decimal"></div></div>
-        <div class="f"><label for="tenantFind">Tenant find fee</label><div class="inp"><span class="pre">&pound;</span><input id="tenantFind" data-k="tenantFind" inputmode="decimal"></div></div>
-      </div></div>
-    </details>
-
-    <!-- RUNNING -->
-    <details class="sec" open>
-      <summary><span class="chev"></span>Rent &amp; running costs <span class="sub num" id="subRun"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <div class="f"><label for="rent">Gross monthly rent</label><div class="inp"><span class="pre">&pound;</span><input id="rent" data-k="rent" inputmode="decimal"></div></div>
-        <div class="f"><label for="voidPct">Void allowance</label><div class="inp"><input id="voidPct" data-k="voidPct" inputmode="decimal"><span class="post">% of rent</span></div></div>
-        <div class="f"><label for="mgmt">Letting &amp; management fee</label><div class="inp"><input id="mgmt" data-k="mgmt" inputmode="decimal"><span class="post">% of rent</span></div></div>
-        <div class="f"><label class="switch" for="mgmtVat"><input type="checkbox" id="mgmtVat" data-k="mgmtVat">Add VAT (20%) to management fee</label></div>
-        <div class="f"><label for="maint">Maintenance / repairs reserve</label><div class="inp"><input id="maint" data-k="maint" inputmode="decimal"><span class="post">% of rent</span></div></div>
-        <div class="f"><label for="ins">Landlord building insurance</label><div class="inp"><span class="pre">&pound;</span><input id="ins" data-k="ins" inputmode="decimal"><span class="post">/ yr</span></div></div>
-        <div class="f"><label for="service">Service charge &amp; ground rent</label><div class="inp"><span class="pre">&pound;</span><input id="service" data-k="service" inputmode="decimal"><span class="post">/ yr</span></div></div>
-        <div class="f"><label for="complAnnual">Annual compliance (amortised)</label><div class="inp"><span class="pre">&pound;</span><input id="complAnnual" data-k="complAnnual" inputmode="decimal"><span class="post">/ yr</span></div></div>
-        <div class="f"><label for="accountancy">SPV accountancy / bookkeeping</label><div class="inp"><span class="pre">&pound;</span><input id="accountancy" data-k="accountancy" inputmode="decimal"><span class="post">/ yr</span></div></div>
-        <div class="f"><label for="other">Other / miscellaneous</label><div class="inp"><span class="pre">&pound;</span><input id="other" data-k="other" inputmode="decimal"><span class="post">/ mo</span></div></div>
-      </div></div>
-    </details>
-
-    <!-- SPV -->
-    <details class="sec">
-      <summary><span class="chev"></span>SPV tax, founders &amp; lender test <span class="sub num" id="subSpv"></span></summary>
-      <div class="sec-body"><div class="grid">
-        <div class="f"><label for="ctRate">Corporation Tax rate <span class="hint">19% small profits</span></label><div class="inp"><input id="ctRate" data-k="ctRate" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f"><label class="switch" for="ctMarginal"><input type="checkbox" id="ctMarginal" data-k="ctMarginal">Apply 2026/27 marginal relief bands</label></div>
-        <div class="f"><label for="splitA">Founder A (Sammie) share</label><div class="inp"><input id="splitA" data-k="splitA" inputmode="decimal"><span class="post">%</span></div></div>
-        <div class="f"><label for="splitB">Founder B (Daniel) share</label><div class="inp calc"><input id="splitB" readonly tabindex="-1"><span class="post">%</span></div></div>
-        <div class="f"><label for="stress">ICR stress rate</label><div class="inp"><input id="stress" data-k="stress" inputmode="decimal"><span class="post">% p.a.</span></div></div>
-        <div class="f"><label for="icrMin">Ltd Co minimum ICR</label><div class="inp"><input id="icrMin" data-k="icrMin" inputmode="decimal"><span class="post">%</span></div></div>
-      </div>
-      <p class="note">Corporation Tax for 2026/27: 19% on profits up to &pound;50,000, 25% above &pound;250,000, with marginal relief in between (effective 26.5% on profits in that band). Mortgage interest is treated as fully deductible for the limited company. Marginal relief uses this deal&rsquo;s profit only.</p>
-      </div>
-    </details>
   </div>
 
-  <!-- RESULTS -->
-  <aside class="results">
-    <div class="panel summary" id="summaryPanel">
-      <div class="sum">
-        <h2>Live summary</h2>
-        <div class="hero"><span class="k" id="heroK">Total cash required</span><span class="v num" id="heroV">&ndash;</span></div>
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k">Monthly net cashflow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s num" id="kMonthlyPost"></div></div>
-          <div class="kpi"><div class="k">Annual net cashflow</div><div class="v num" id="kAnnual">&ndash;</div><div class="s num" id="kAnnualPost"></div></div>
-          <div class="kpi"><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
-          <div class="kpi"><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
-          <div class="kpi"><div class="k">Cash-on-cash ROI</div><div class="v num" id="kRoe">&ndash;</div><div class="s num" id="kRoeS">pre-tax</div></div>
-          <div class="kpi brrr-only"><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
-          <div class="kpi brrr-only"><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
-          <div class="kpi brrr-only"><div class="k">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
-          <div class="kpi"><div class="k btl-only">Mortgage</div><div class="k brrr-only">Refinance loan</div><div class="v num" id="kLoan">&ndash;</div><div class="s num" id="kLoanS"></div></div>
-          <div class="kpi"><div class="k">Monthly mortgage payment</div><div class="v num" id="kPay">&ndash;</div><div class="s num" id="kPayS"></div></div>
-        </div>
-        <div class="icr-line"><span class="k" style="font-size:13.5px;color:var(--ink-2)">Lender ICR stress test</span><span class="pill" id="icrPill">&ndash;</span></div>
-        <div class="founders">
-          <div class="founder"><div class="n">Founder A &middot; Sammie</div><div class="v num" id="fA">&ndash;</div><div class="s num" id="fAs"></div></div>
-          <div class="founder"><div class="n">Founder B &middot; Daniel</div><div class="v num" id="fB">&ndash;</div><div class="s num" id="fBs"></div></div>
-        </div>
-      </div>
-    </div>
-  </aside>
+  <div class="inputs" id="inputs"></div>
 
-  <div class="inputs" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px" id="analytics">
-    <section class="panel">
-      <div class="card-h"><h3>Upfront cost breakdown</h3><span class="sub num" id="breakSub"></span></div>
-      <div class="card-b"><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donutLegend"></div></div></div>
-    </section>
-
-    <section class="panel">
-      <div class="card-h"><h3>Cash required</h3><span class="sub" id="cashSub"></span></div>
-      <div class="card-b tbl-wrap"><table id="cashTable"></table></div>
-    </section>
-
-    <section class="panel">
-      <div class="card-h"><h3>Directors&rsquo; loan split</h3><span class="sub" id="dlSub"></span></div>
-      <div class="card-b tbl-wrap"><table id="dlTable"></table><p class="note">Payback is the director&rsquo;s loan divided by that founder&rsquo;s share of the SPV&rsquo;s annual post-Corporation Tax cashflow, before any dividends or other use of funds.</p></div>
-    </section>
-
-    <section class="panel">
-      <div class="card-h"><h3>Lender ICR stress test</h3><span class="pill" id="icrPill2">&ndash;</span></div>
-      <div class="card-b tbl-wrap"><table id="icrTable"></table><p class="note">ICR = annual rent &divide; stressed annual interest. Pass at or above the minimum; borderline within 5 percentage points below it.</p></div>
-    </section>
-
-    <section class="panel">
-      <div class="card-h"><h3>Interest rate sensitivity</h3><span class="sub">monthly net cashflow</span></div>
-      <div class="card-b tbl-wrap"><table id="sensTable" class="sens"></table></div>
-    </section>
-
-    <section class="panel">
-      <div class="card-h"><h3>Monthly cashflow breakdown</h3><span class="sub" id="cfSub"></span></div>
-      <div class="card-b tbl-wrap"><table id="cfTable"></table></div>
-    </section>
-
-    <section class="panel" style="grid-column:1/-1">
-      <div class="card-h"><h3>10-year projection</h3><span class="sub">cumulative net cashflow and equity</span></div>
-      <div class="card-b">
+  <div class="results" id="results">
+    <section class="panel"><div class="ph"><h3>Upfront cost breakdown</h3><span class="sub num" id="breakSub"></span></div><div class="pb"><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donutLegend"></div></div></div></section>
+    <section class="panel"><div class="ph"><h3>Cash required</h3><span class="sub" id="cashSub"></span></div><div class="pb tbl-wrap"><table id="cashTable"></table></div></section>
+    <section class="panel"><div class="ph"><h3>Directors&rsquo; loan split</h3><span class="sub" id="dlSub"></span></div><div class="pb tbl-wrap"><table id="dlTable" class="dl"></table><p class="note">Payback is each director&rsquo;s loan divided by that founder&rsquo;s share of the SPV&rsquo;s annual post-Corporation Tax cashflow.</p></div></section>
+    <section class="panel"><div class="ph"><h3>Lender ICR stress test</h3><span class="pill" id="icrPill2">&ndash;</span></div><div class="pb tbl-wrap"><table id="icrTable"></table><p class="note">ICR = annual rent &divide; stressed annual interest. Pass at or above the minimum; borderline within 5 percentage points below it.</p></div></section>
+    <section class="panel"><div class="ph"><h3>Interest rate sensitivity</h3><span class="sub">monthly net cashflow</span></div><div class="pb tbl-wrap"><table id="sensTable" class="sens"></table></div></section>
+    <section class="panel"><div class="ph"><h3>Monthly cashflow breakdown</h3><span class="sub" id="cfSub"></span></div><div class="pb tbl-wrap"><table id="cfTable"></table></div></section>
+    <section class="panel wide"><div class="ph"><h3>Extraction estimate</h3><span class="sub">after directors&rsquo; loans are repaid</span></div><div class="pb tbl-wrap"><table id="divTable"></table><p class="note" id="divNote"></p></div></section>
+    <section class="panel wide"><div class="ph"><h3>Exit estimate</h3><span class="sub" id="exitSub"></span></div><div class="pb tbl-wrap"><table id="exitTable"></table><p class="note">Estimate only. Sale price grows from the starting value at the annual capital growth rate unless overridden. Gain for Corporation Tax = sale price &minus; selling costs &minus; purchase price &minus; SDLT &minus; Land Registry &minus; purchase legals &minus; works. Taxed at the Corporation Tax setting, assuming the gain is the company&rsquo;s only profit that year.</p></div></section>
+    <section class="panel wide">
+      <div class="ph"><h3>10-year projection</h3><span class="sub">cumulative net cashflow and equity</span></div>
+      <div class="pb">
         <div class="proj-inputs">
           <div class="f"><label for="capGrowth">Annual capital growth</label><div class="inp"><input id="capGrowth" data-k="capGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
           <div class="f"><label for="rentGrowth">Annual rent growth</label><div class="inp"><input id="rentGrowth" data-k="rentGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
         </div>
-        <div class="chart-legend"><span><i style="background:#234a3d"></i>Cumulative net cashflow (post-tax)</span><span><i style="background:#a9775f"></i>Equity (value less loan)</span><span><i style="background:#7d8a93"></i>Equity + cumulative cashflow</span></div>
+        <div class="chart-legend"><span><i style="background:#1D2C33"></i>Cumulative net cashflow (post-tax)</span><span><i style="background:#B08D57"></i>Equity (value less loan)</span><span><i style="background:#5F717A"></i>Equity + cumulative cashflow</span></div>
         <div id="projChart"></div>
         <div class="tbl-wrap" style="margin-top:8px"><table id="projTable"></table></div>
       </div>
     </section>
-
-    <section class="panel compare-sec" id="savedSection">
-      <div class="card-h"><h3>Saved deals &amp; comparison</h3><span class="sub">stored in this browser only</span></div>
-      <div class="card-b">
-        <div class="saved-list" id="savedList"></div>
-        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-          <button class="btn small" id="btnCompare" type="button">Compare selected</button>
-          <button class="btn small" id="btnCsv" type="button">Export comparison (CSV)</button>
-        </div>
+    <section class="panel wide" id="savedSection">
+      <div class="ph"><h3>Saved deals &amp; comparison</h3><span class="sub">stored in this browser only</span></div>
+      <div class="pb">
+        <div id="savedList"></div>
+        <div class="rowbtns"><button class="btn ghost small" id="btnCompare" type="button">Compare selected</button><button class="btn ghost small" id="btnCsv" type="button">Export comparison (CSV)</button></div>
         <div class="tbl-wrap" id="compareWrap" style="margin-top:12px" hidden><table class="cmp" id="compareTable"></table></div>
       </div>
     </section>
@@ -411,12 +273,11 @@ dialog::backdrop{background:rgba(20,30,26,.35)}
 
 <div class="mobile-bar" aria-hidden="true"><div><span class="k" id="mbK">Total cash required</span><span class="v num" id="mbCash">&ndash;</span></div><div><span class="k">Monthly net (pre-tax)</span><span class="v num" id="mbMonthly">&ndash;</span></div><div><span class="k">Cash-on-cash</span><span class="v num" id="mbRoe">&ndash;</span></div></div>
 <div class="toast" id="toast" role="status"></div>
-
 <dialog id="saveDlg">
   <form method="dialog" class="dlg">
     <h3>Save deal</h3>
     <input type="text" id="saveName" maxlength="80" aria-label="Deal name">
-    <div class="row"><button class="btn" value="cancel" type="submit">Cancel</button><button class="btn primary" value="save" type="submit">Save</button></div>
+    <div class="row"><button class="btn ghost" value="cancel" type="submit">Cancel</button><button class="btn" value="save" type="submit">Save</button></div>
   </form>
 </dialog>
 
@@ -424,58 +285,88 @@ dialog::backdrop{background:rgba(20,30,26,.35)}
 (function(){
 "use strict";
 
-/* ---------- defaults ---------- */
+/* ================= defaults ================= */
 var DEFAULTS = {
   mode:"btl", name:"Untitled deal",
   price:150000, nonRes:false, sdltOvOn:false, sdltOv:0,
   sourceFee:3000, sourceFeeUnit:"gbp", spvSetup:0,
-  ltv:75, rate:5.0, term:25, repay:"io",
-  fund:"bridge", brLtv:75, brRate:0.75, brTerm:9, brArr:2, brExit:1,
-  refurb:0, contig:10, furnish:2500,
-  gdv:190000, refiLtv:75, refiRate:5.0, refiTerm:25, refiRepay:"io",
-  legalBuy:1800, legalRefi:1200, valuation:450, refiVal:350, broker:500,
+  lrOvOn:false, lrOv:0,
+  // purchase finance: bridge (either mode)
+  bridgeOn:false, bridgeOnSet:false,
+  brBasis:"ltv", brLtv:75, brLoan:112500, brRate:0.75, brTerm:9, brIntType:"rolled",
+  brArr:2, brExit:1, brBroker:0, brVal:0, brLegal:0, brFeesAdded:false,
+  // mortgage (BTL mortgage, or refinance mortgage in BRRR / BTL with bridge)
+  loanBasis:"ltv", ltv:75, loanAmt:112500, rate:5.0, term:25, repay:"io",
+  refiLtv:75, refiLoanAmt:142500, refiRate:5.0, refiTerm:25, refiRepay:"io",
   prodFee:2, prodFeeUnit:"pct", prodFeePay:"upfront",
+  fixedYears:5, ercPct:0,
+  broker:500, valuation:450,
+  gdv:190000,
+  legalBuy:1800, legalRefi:1200, refiVal:350,
+  refurb:0, contig:10, furnish:2500,
+  holdOn:false, holdMonths:6, councilTaxMo:0, utilitiesMo:0, vacantInsMo:0,
   gas:100, eicr:180, epc:90, alarms:80, tenantFind:0,
   rent:850, voidPct:5, mgmt:10, mgmtVat:true, maint:5,
   ins:300, service:0, complAnnual:250, accountancy:300, other:0,
+  licOn:false, licFee:0, licYears:5,
+  rgiOn:false, rgiAnnual:0,
+  coOn:true, csFee:50, bankYr:0,
   ctRate:19, ctMarginal:false, splitA:50, stress:5.5, icrMin:125,
+  divOn:true, payout:100, divAllow:500, divBandA:"higher", divBandB:"higher", divRateA:35.75, divRateB:35.75,
+  exitYear:10, saleOvOn:false, salePrice:0, saleAgentPct:1.5, saleAgentVat:true, saleLegal:1200,
   capGrowth:3, rentGrowth:2
 };
-var BOOLS = ["nonRes","sdltOvOn","mgmtVat","ctMarginal"];
-var STRINGS = ["mode","name","sourceFeeUnit","prodFeeUnit","repay","fund","refiRepay","prodFeePay"];
+var BOOLS = ["nonRes","sdltOvOn","lrOvOn","bridgeOn","bridgeOnSet","brFeesAdded","mgmtVat","holdOn","licOn","rgiOn","coOn","ctMarginal","divOn","saleOvOn","saleAgentVat"];
+var STRINGS = ["mode","name","sourceFeeUnit","prodFeeUnit","repay","refiRepay","prodFeePay","brBasis","brIntType","loanBasis","divBandA","divBandB"];
+// short keys for share links; v1 keys kept identical so older links still open
 var SHORT = {mode:"m",name:"n",price:"p",nonRes:"nr",sdltOvOn:"so",sdltOv:"sv",sourceFee:"sf",sourceFeeUnit:"su",spvSetup:"ss",
- ltv:"l",rate:"r",term:"t",repay:"rp",fund:"fd",brLtv:"bl",brRate:"br",brTerm:"bt",brArr:"ba",brExit:"bx",
+ ltv:"l",rate:"r",term:"t",repay:"rp",brLtv:"bl",brRate:"br",brTerm:"bt",brArr:"ba",brExit:"bx",
  refurb:"rf",contig:"cg",furnish:"fn",gdv:"g",refiLtv:"rl",refiRate:"rr",refiTerm:"rt",refiRepay:"rrp",
  legalBuy:"lb",legalRefi:"lr",valuation:"vl",refiVal:"rv",broker:"bk",prodFee:"pf",prodFeeUnit:"pu",prodFeePay:"pp",
  gas:"gs",eicr:"ei",epc:"ep",alarms:"al",tenantFind:"tf",rent:"rn",voidPct:"vd",mgmt:"mg",mgmtVat:"mv",maint:"mt",
  ins:"in",service:"sc",complAnnual:"ca",accountancy:"ac",other:"ot",ctRate:"ct",ctMarginal:"cm",splitA:"sa",stress:"st",icrMin:"ic",
- capGrowth:"cgr",rentGrowth:"rgr"};
+ capGrowth:"cgr",rentGrowth:"rgr",
+ lrOvOn:"lo",lrOv:"lv",bridgeOn:"bo",bridgeOnSet:"bos",brBasis:"bb",brLoan:"bln",brIntType:"bit",brBroker:"bbk",brVal:"bvl",brLegal:"blg",brFeesAdded:"bfa",
+ loanBasis:"lbs",loanAmt:"la",refiLoanAmt:"rla",fixedYears:"fy",ercPct:"erc",
+ holdOn:"ho",holdMonths:"hm",councilTaxMo:"ctx",utilitiesMo:"ut",vacantInsMo:"vi",
+ licOn:"lco",licFee:"lcf",licYears:"lcy",rgiOn:"rgo",rgiAnnual:"rga",coOn:"coo",csFee:"csf",bankYr:"bky",
+ divOn:"dvo",payout:"dpo",divAllow:"dva",divBandA:"dba",divBandB:"dbb",divRateA:"dra",divRateB:"drb",
+ exitYear:"xy",saleOvOn:"xso",salePrice:"xsp",saleAgentPct:"xag",saleAgentVat:"xav",saleLegal:"xlg"};
 var STORE_KEY = "spvBtlCalculator.deals.v1";
 var S = Object.assign({}, DEFAULTS);
 
-/* ---------- helpers ---------- */
+/* ================= helpers ================= */
 function num(v){ if(typeof v==="number") return isFinite(v)?v:0; var n=parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,"")); return isFinite(n)?n:0; }
 function gbp(v,dp){ if(!isFinite(v)) return "–"; dp = dp||0; var s=Math.abs(v).toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp}); return (v<0 && Math.round(Math.abs(v)*Math.pow(10,dp))>0 ? "−£" : "£")+s; }
 function pct(v,dp){ if(!isFinite(v)) return "–"; return v.toLocaleString("en-GB",{minimumFractionDigits:dp==null?1:dp,maximumFractionDigits:dp==null?1:dp})+"%"; }
 function fmtIn(v){ return Number(v).toLocaleString("en-GB",{maximumFractionDigits:4}); }
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function years(v){ return isFinite(v) ? v.toLocaleString("en-GB",{maximumFractionDigits:1})+" yrs" : "Not repaid from cashflow"; }
 
-/* ---------- tax ---------- */
-// England & NI higher rates for additional dwellings (incl. companies), from 1 April 2025
+/* ================= tax ================= */
 var SDLT_BANDS = [[125000,0.05],[250000,0.07],[925000,0.10],[1500000,0.15],[Infinity,0.17]];
 function sdlt(price, nonRes){
   price = Math.max(0, price);
-  if(price < 40000) return 0; // higher rates do not apply below £40,000
+  if(price < 40000) return 0;
   var tax=0, lower=0, extra = nonRes ? 0.02 : 0;
   for(var i=0;i<SDLT_BANDS.length;i++){
     var upper=SDLT_BANDS[i][0];
     if(price>lower){ tax += (Math.min(price,upper)-lower)*(SDLT_BANDS[i][1]+extra); }
     lower=upper;
   }
-  return Math.floor(tax); // SDLT is rounded down to the nearest pound
+  return Math.floor(tax);
 }
-// Corporation Tax FY2026/27 with marginal relief (no associated companies assumed)
+// HM Land Registry Scale 1, transfer of whole of a registered title via portal / Business Gateway
+function landReg(price){
+  if(price<=0) return 0;
+  if(price<=80000) return 20;
+  if(price<=100000) return 40;
+  if(price<=200000) return 100;
+  if(price<=500000) return 150;
+  if(price<=1000000) return 295;
+  return 500;
+}
 function corpTax(profit, s){
   if(profit<=0) return 0;
   if(!s.ctMarginal) return profit*num(s.ctRate)/100;
@@ -490,7 +381,6 @@ function monthlyPayment(loan, annualRate, years, io){
   if(r===0) return loan/n;
   return loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
 }
-// simulate amortisation for given months; returns interest paid and balance
 function amortise(loan, annualRate, years, io, months){
   var r=annualRate/100/12, bal=loan, interest=0, capital=0;
   var pay = monthlyPayment(loan, annualRate, years, io);
@@ -501,70 +391,120 @@ function amortise(loan, annualRate, years, io, months){
   }
   return {interest:interest, capital:capital, balance:Math.max(0,bal), payment:pay};
 }
+function bridgeOnFor(s){
+  if(s.bridgeOnSet) return !!s.bridgeOn;
+  if(s.fund) return s.mode==="brrr" && s.fund==="bridge"; // v1 links
+  return s.mode==="brrr";
+}
+function divRate(s, who){
+  var band = s["divBand"+who];
+  if(band==="basic") return 10.75;
+  if(band==="higher") return 35.75;
+  if(band==="additional") return 39.35;
+  return num(s["divRate"+who]);
+}
 
-/* ---------- core model ---------- */
+/* ================= core model ================= */
 function compute(s, rateOverride){
   var brrr = s.mode==="brrr";
+  var bridgeOn = bridgeOnFor(s);
+  var refi = brrr || bridgeOn; // mortgage replaces a bridge, so refinance costs apply
   var price = num(s.price);
   var sdltAuto = sdlt(price, !!s.nonRes);
   var sdltAmt = s.sdltOvOn ? num(s.sdltOv) : sdltAuto;
+  var lrAuto = landReg(price);
+  var lr = s.lrOvOn ? num(s.lrOv) : lrAuto;
   var sourcing = s.sourceFeeUnit==="pct" ? price*num(s.sourceFee)/100 : num(s.sourceFee);
   var refurb = num(s.refurb), contig = refurb*num(s.contig)/100, furnish = num(s.furnish);
   var setup = num(s.gas)+num(s.eicr)+num(s.epc)+num(s.alarms)+num(s.tenantFind);
+  var holdMonths = Math.max(0, num(s.holdMonths));
+  var holding = s.holdOn ? (num(s.councilTaxMo)+num(s.utilitiesMo)+num(s.vacantInsMo))*holdMonths : 0;
+  var licence = s.licOn ? num(s.licFee) : 0;
 
-  // finance
-  var baseLoan, loanRate, loanTerm, io, value;
-  if(!brrr){
-    baseLoan = price*num(s.ltv)/100;
-    loanRate = rateOverride==null ? num(s.rate) : rateOverride;
-    loanTerm = num(s.term); io = s.repay!=="repay"; value = price;
-  } else {
-    baseLoan = num(s.gdv)*num(s.refiLtv)/100;
-    loanRate = rateOverride==null ? num(s.refiRate) : rateOverride;
-    loanTerm = num(s.refiTerm); io = s.refiRepay!=="repay"; value = num(s.gdv);
-  }
+  // mortgage
+  var value = brrr ? num(s.gdv) : price;
+  var baseLoan = s.loanBasis==="amount" ? num(brrr ? s.refiLoanAmt : s.loanAmt) : value*num(brrr ? s.refiLtv : s.ltv)/100;
+  var loanRate = rateOverride==null ? num(brrr ? s.refiRate : s.rate) : rateOverride;
+  var loanTerm = num(brrr ? s.refiTerm : s.term);
+  var io = (brrr ? s.refiRepay : s.repay) !== "repay";
   var prodFee = s.prodFeeUnit==="pct" ? baseLoan*num(s.prodFee)/100 : num(s.prodFee);
   var feeAdded = s.prodFeePay==="loan";
   var loan = baseLoan + (feeAdded ? prodFee : 0);
   var prodFeeUpfront = feeAdded ? 0 : prodFee;
+  var mortLtv = value>0 ? baseLoan/value*100 : NaN;
 
   // bridging
-  var bridge = 0, brArr=0, brInt=0, brExit=0;
-  if(brrr && s.fund==="bridge"){
-    bridge = price*num(s.brLtv)/100;
-    brArr = bridge*num(s.brArr)/100;
-    brInt = bridge*num(s.brRate)/100*num(s.brTerm);
-    brExit = bridge*num(s.brExit)/100;
+  var G=0, brGross=0, brInt=0, brArr=0, brExitFee=0, brFees=0, brNet=0, brRedeem=0, brMonthlyServiced=0;
+  var brBroker=0, brVal=0, brLegal=0;
+  if(bridgeOn){
+    G = s.brBasis==="loan" ? num(s.brLoan) : price*num(s.brLtv)/100;
+    var mRate = num(s.brRate)/100, months = Math.max(0, num(s.brTerm));
+    brInt = s.brIntType==="rolled" ? G*(Math.pow(1+mRate, months)-1) : G*mRate*months;
+    brArr = G*num(s.brArr)/100; brExitFee = G*num(s.brExit)/100;
+    brBroker = num(s.brBroker); brVal = num(s.brVal); brLegal = num(s.brLegal);
+    brFees = brArr + brExitFee + brBroker + brVal + brLegal;
+    var added = !!s.brFeesAdded;
+    brGross = G + (added ? brFees : 0) + (s.brIntType==="rolled" ? brInt : 0);
+    brNet = G - (added ? brFees : 0) - (s.brIntType==="retained" ? brInt : 0);
+    brRedeem = G + (added ? brFees : 0) + (s.brIntType==="rolled" ? brInt : 0) + (added ? 0 : brExitFee);
+    brMonthlyServiced = s.brIntType==="serviced" ? G*mRate : 0;
   }
+  var brServicedTotal = bridgeOn && s.brIntType==="serviced" ? brInt : 0;
+  var brRetained = bridgeOn && s.brIntType==="retained" ? brInt : 0;
+  var brRolled = bridgeOn && s.brIntType==="rolled" ? brInt : 0;
 
   var items = [];
   function add(label, group, amount){ if(amount) items.push({label:label, group:group, amount:amount}); }
   items.push({label:"Purchase price", group:"Purchase", amount:price});
   add("SDLT","SDLT",sdltAmt);
+  add("Land Registry fee","Fees",lr);
   add("Turnkey / sourcing fee","Fees",sourcing);
   add("Legal & conveyancing (purchase)","Fees",num(s.legalBuy));
-  if(brrr) add("Legal & conveyancing (refinance)","Fees",num(s.legalRefi));
-  add("Valuation / survey","Fees",num(s.valuation));
-  if(brrr) add("Refinance valuation","Fees",num(s.refiVal));
+  if(refi) add("Legal & conveyancing (refinance)","Fees",num(s.legalRefi));
+  add(refi ? "Mortgage valuation (refinance)" : "Valuation / survey","Fees",num(s.valuation));
+  if(brrr && refi) add("Refinance valuation (extra)","Fees",num(s.refiVal));
   add("Mortgage broker fee","Fees",num(s.broker));
-  add(brrr ? "Refinance product fee (upfront)" : "Mortgage product fee (upfront)","Fees",prodFeeUpfront);
+  add(refi ? "Mortgage product fee (upfront)" : "Mortgage product fee (upfront)","Fees",prodFeeUpfront);
   add("Refurbishment / works","Works & furnishing",refurb);
   add("Works contingency","Works & furnishing",contig);
   add("Furnishing & white goods","Works & furnishing",furnish);
   add("Initial compliance & setup","Compliance & setup",setup);
+  add("Licensing fee","Compliance & setup",licence);
   add("SPV setup / admin","Compliance & setup",num(s.spvSetup));
-  add("Bridging arrangement fee","Bridging costs",brArr);
-  add("Bridging interest","Bridging costs",brInt);
-  add("Bridging exit fee","Bridging costs",brExit);
+  if(s.holdOn){
+    add("Council tax while empty","Holding costs",num(s.councilTaxMo)*holdMonths);
+    add("Utilities while empty","Holding costs",num(s.utilitiesMo)*holdMonths);
+    add("Vacant property insurance","Holding costs",num(s.vacantInsMo)*holdMonths);
+  }
+  if(bridgeOn && !s.brFeesAdded){
+    add("Bridging arrangement fee","Bridging costs",brArr);
+    add("Bridging exit fee","Bridging costs",brExitFee);
+    add("Bridging broker fee","Bridging costs",brBroker);
+    add("Bridging valuation","Bridging costs",brVal);
+    add("Bridging legal fees","Bridging costs",brLegal);
+  }
+  add("Bridging retained interest","Bridging costs",brRetained);
+  add("Bridging serviced interest","Bridging costs",brServicedTotal);
 
   var grossCost = items.reduce(function(a,b){return a+b.amount;},0);
-  var funding = brrr ? bridge : baseLoan;            // debt drawn that reduces cash needed
-  var totalCashIn = grossCost - funding;            // cash put in before any refinance
-  var refiAdvance = brrr ? baseLoan : 0;
-  var releaseNet = brrr ? refiAdvance - bridge : 0;  // cash returned at refinance (can be negative)
-  var cashLeftIn = brrr ? totalCashIn - releaseNet : totalCashIn;
-  var cashRequired = brrr ? totalCashIn : totalCashIn; // peak cash required
-  var capitalBase = brrr ? cashLeftIn : totalCashIn;  // denominator for returns
+  var funding, totalCashIn, releaseNet, cashLeftIn;
+  if(bridgeOn){
+    funding = brNet;
+    totalCashIn = grossCost - brNet;           // peak cash in before the mortgage
+    releaseNet = baseLoan - brRedeem;          // cash back when the mortgage repays the bridge
+    cashLeftIn = totalCashIn - releaseNet;
+  } else if(brrr){
+    funding = 0;
+    totalCashIn = grossCost;
+    releaseNet = baseLoan;
+    cashLeftIn = totalCashIn - releaseNet;
+  } else {
+    funding = baseLoan;
+    totalCashIn = grossCost - baseLoan;
+    releaseNet = 0;
+    cashLeftIn = totalCashIn;
+  }
+  var capitalBase = refi ? cashLeftIn : totalCashIn;
 
   // running
   var rent = num(s.rent);
@@ -572,14 +512,15 @@ function compute(s, rateOverride){
   var collected = rent - voidLoss;
   var mgmt = collected*num(s.mgmt)/100*(s.mgmtVat ? 1.2 : 1);
   var maint = rent*num(s.maint)/100;
-  var fixed = (num(s.ins)+num(s.service)+num(s.complAnnual)+num(s.accountancy))/12 + num(s.other);
+  var licAnnual = s.licOn && num(s.licYears)>0 ? num(s.licFee)/num(s.licYears) : 0;
+  var rgi = s.rgiOn ? num(s.rgiAnnual) : 0;
+  var company = s.coOn ? num(s.csFee)+num(s.bankYr) : 0;
+  var fixedAnnual = num(s.ins)+num(s.service)+num(s.complAnnual)+num(s.accountancy)+rgi+company;
+  var fixed = fixedAnnual/12 + num(s.other);
   var am = amortise(loan, loanRate, loanTerm, io, 1);
   var mortPay = am.payment;
-  var opex = voidLoss + mgmt + maint + fixed;
   var netMonthly = collected - mgmt - maint - fixed - mortPay;
   var netAnnual = netMonthly*12;
-
-  // tax: first-year interest deductible; voids treated as reducing rent
   var yr = amortise(loan, loanRate, loanTerm, io, 12);
   var annualInterest = yr.interest;
   var taxable = (collected - mgmt - maint - fixed)*12 - annualInterest;
@@ -589,22 +530,31 @@ function compute(s, rateOverride){
 
   var grossYield = price>0 ? rent*12/price*100 : NaN;
   var noi = (collected - mgmt - maint - fixed)*12;
-  var totalCost = grossCost;
-  var netYield = totalCost>0 ? noi/totalCost*100 : NaN;
-  var netYieldPrice = price>0 ? noi/price*100 : NaN;
+  var netYield = grossCost>0 ? noi/grossCost*100 : NaN;
   var coc = capitalBase>0 ? netAnnual/capitalBase*100 : NaN;
   var cocPost = capitalBase>0 ? postAnnual/capitalBase*100 : NaN;
-  var postRoi = brrr ? (cashLeftIn>0 ? postAnnual/cashLeftIn*100 : NaN) : NaN;
+  var postRoi = refi ? (cashLeftIn>0 ? postAnnual/cashLeftIn*100 : NaN) : NaN;
 
   // founders
   var splitA = Math.min(100, Math.max(0, num(s.splitA))), splitB = 100-splitA;
-  var dlBase = brrr ? cashLeftIn : totalCashIn;
-  function payback(dl){ var share; return dl; }
+  var dlBase = capitalBase;
   var dlA = dlBase*splitA/100, dlB = dlBase*splitB/100;
   var pbA = postAnnual>0 && splitA>0 ? dlA/(postAnnual*splitA/100) : (dlA<=0 ? 0 : NaN);
   var pbB = postAnnual>0 && splitB>0 ? dlB/(postAnnual*splitB/100) : (dlB<=0 ? 0 : NaN);
 
-  // ICR (uses gross rent, interest-only stressed)
+  // extraction estimate (steady year, after directors' loans repaid)
+  var payout = Math.min(100, Math.max(0, num(s.payout)))/100;
+  var distrib = Math.max(0, postAnnual)*payout;
+  function founderDiv(share, who){
+    var gross = distrib*share/100;
+    var allow = Math.min(gross, Math.max(0, num(s.divAllow)));
+    var rate = divRate(s, who);
+    var tax = Math.max(0, gross-allow)*rate/100;
+    return {gross:gross, allow:allow, rate:rate, tax:tax, net:gross-tax};
+  }
+  var dvA = founderDiv(splitA, "A"), dvB = founderDiv(splitB, "B");
+
+  // ICR
   var stress = num(s.stress), icrMin = num(s.icrMin);
   var stressedInterest = loan*stress/100;
   var icr = stressedInterest>0 ? rent*12/stressedInterest*100 : Infinity;
@@ -612,16 +562,17 @@ function compute(s, rateOverride){
   var icrStatus = icr >= icrMin ? "pass" : (icr >= icrMin-5 ? "warn" : "fail");
 
   return {
-    brrr:brrr, price:price, sdltAuto:sdltAuto, sdlt:sdltAmt, sourcing:sourcing, items:items, grossCost:grossCost,
-    baseLoan:baseLoan, loan:loan, loanRate:loanRate, loanTerm:loanTerm, io:io, prodFee:prodFee, feeAdded:feeAdded, prodFeeUpfront:prodFeeUpfront,
-    bridge:bridge, brArr:brArr, brInt:brInt, brExit:brExit, funding:funding, totalCashIn:totalCashIn, refiAdvance:refiAdvance,
-    releaseNet:releaseNet, cashLeftIn:cashLeftIn, cashRequired:cashRequired, capitalBase:capitalBase, value:value,
+    brrr:brrr, bridgeOn:bridgeOn, refi:refi, price:price, sdltAuto:sdltAuto, sdlt:sdltAmt, lrAuto:lrAuto, lr:lr, sourcing:sourcing, items:items, grossCost:grossCost,
+    holding:holding, licence:licence, licAnnual:licAnnual, rgi:rgi, company:company,
+    baseLoan:baseLoan, loan:loan, loanRate:loanRate, loanTerm:loanTerm, io:io, prodFee:prodFee, feeAdded:feeAdded, prodFeeUpfront:prodFeeUpfront, mortLtv:mortLtv, value:value,
+    G:G, brGross:brGross, brInt:brInt, brArr:brArr, brExitFee:brExitFee, brFees:brFees, brNet:brNet, brRedeem:brRedeem, brMonthlyServiced:brMonthlyServiced,
+    funding:funding, totalCashIn:totalCashIn, releaseNet:releaseNet, cashLeftIn:cashLeftIn, capitalBase:capitalBase,
     rent:rent, voidLoss:voidLoss, collected:collected, mgmt:mgmt, maint:maint, fixed:fixed, mortPay:mortPay,
     netMonthly:netMonthly, netAnnual:netAnnual, annualInterest:annualInterest, taxable:taxable, ct:ct, postAnnual:postAnnual, postMonthly:postMonthly,
-    grossYield:grossYield, netYield:netYield, netYieldPrice:netYieldPrice, coc:coc, cocPost:cocPost, postRoi:postRoi,
+    grossYield:grossYield, netYield:netYield, coc:coc, cocPost:cocPost, postRoi:postRoi,
     splitA:splitA, splitB:splitB, dlBase:dlBase, dlA:dlA, dlB:dlB, pbA:pbA, pbB:pbB,
-    icr:icr, maxLoan:maxLoan, icrStatus:icrStatus, stressedInterest:stressedInterest,
-    year1Capital:yr.capital, year1Balance:yr.balance
+    distrib:distrib, dvA:dvA, dvB:dvB,
+    icr:icr, maxLoan:maxLoan, icrStatus:icrStatus, stressedInterest:stressedInterest
   };
 }
 
@@ -636,21 +587,20 @@ function projection(s, r){
   for(var y=1;y<=10;y++){
     var f = Math.pow(1+rg, y-1);
     var collected = r.collected*f, mgmt = r.mgmt*f, maint = r.maint*f;
-    var interest=0, capital=0, paid=0;
+    var interest=0, paid=0;
     for(var m=0;m<12;m++){
       monthIdx++;
       if(bal>0.005 && monthIdx<=totalMonths){
         var i = bal*monthlyRate; interest+=i;
         var c = r.io ? 0 : Math.min(bal, pay-i);
-        bal -= c; capital += c; paid += i + c;
-      } else if(bal>0.005 && r.io && monthIdx>totalMonths){ // term ended: assume interest-only continues
+        bal -= c; paid += i + c;
+      } else if(bal>0.005 && r.io && monthIdx>totalMonths){
         var i2 = bal*monthlyRate; interest+=i2; paid += i2;
       }
     }
     var pre = (collected - mgmt - maint - r.fixed)*12 - paid;
     var taxable = (collected - mgmt - maint - r.fixed)*12 - interest;
-    var ct = corpTax(taxable, s);
-    var post = pre - ct;
+    var post = pre - corpTax(taxable, s);
     cum += post;
     value = value*(1+cg);
     rows.push({year:y, rent:r.rent*12*f, net:post, cum:cum, value:value, loan:bal, equity:value-bal});
@@ -658,44 +608,258 @@ function projection(s, r){
   return rows;
 }
 
-/* ---------- state <-> UI ---------- */
+function exitCalc(s, r){
+  var Y = Math.max(1, Math.round(num(s.exitYear)));
+  var startVal = r.value;
+  var sale = s.saleOvOn ? num(s.salePrice) : startVal*Math.pow(1+num(s.capGrowth)/100, Y);
+  var agent = sale*num(s.saleAgentPct)/100*(s.saleAgentVat ? 1.2 : 1);
+  var legal = num(s.saleLegal);
+  var bal = amortise(r.loan, r.loanRate, r.loanTerm, r.io, Y*12).balance;
+  if(r.io) bal = r.loan;
+  var ercApplies = num(s.ercPct)>0 && Y <= num(s.fixedYears);
+  var erc = ercApplies ? bal*num(s.ercPct)/100 : 0;
+  var base = r.price + r.sdlt + r.lr + num(s.legalBuy) + num(s.refurb) + num(s.refurb)*num(s.contig)/100;
+  var gain = sale - agent - legal - base;
+  var ct = corpTax(gain, s);
+  var net = sale - agent - legal - erc - bal - ct;
+  var dlaOut = Math.max(0, r.dlBase);
+  var afterDla = net - dlaOut;
+  return {Y:Y, sale:sale, agent:agent, legal:legal, bal:bal, erc:erc, ercApplies:ercApplies, base:base, gain:gain, ct:ct, net:net, dlaOut:dlaOut, afterDla:afterDla,
+    aShare:afterDla*r.splitA/100, bShare:afterDla*r.splitB/100};
+}
+
+/* ================= form schema ================= */
+var TIPS = {
+  sdlt:"Auto-calculated at the England & NI higher rates for limited companies buying dwellings: 5% up to £125,000, 7% to £250,000, 10% to £925,000, 15% to £1.5m, 17% above. Nothing below £40,000.",
+  lr:"HM Land Registry Scale 1 fee for registering a transfer of the whole of a registered title through the portal or Business Gateway: £20 up to £80,000, £40 to £100,000, £100 to £200,000, £150 to £500,000, £295 to £1m, £500 above. Postal applications cost more. Editable override available.",
+  bridge:"Bridging can fund the purchase in either mode. The mortgage then repays the bridge. Retained interest is deducted from the advance at the start; serviced interest is paid monthly in cash; rolled-up interest is added to the loan and repaid at the end (compounded monthly).",
+  mort:"Set the loan by LTV or enter the gross loan. In BRRR mode, or whenever bridging is on, this is the mortgage that repays the bridge.",
+  erc:"Early repayment charge if the mortgage is repaid during the fixed period, used in the exit estimate. Enter the lender's charge; 0 means none.",
+  hold:"Costs while the property is empty during works: monthly amount × months empty. Off by default; enter your own figures.",
+  lic:"Selective or additional licensing fee, paid upfront and shown spread over the licence term as an annual running cost (memo only, not deducted twice).",
+  co:"Company running costs allocated to this property. The Companies House confirmation statement fee is £50 online (gov.uk). Bank charges default to £0.",
+  div:"Estimate only, not tax advice. Assumes the SPV distributes a share of post-Corporation Tax cashflow as dividends once directors' loans are repaid, split by founder share. Dividend tax 2026/27: £500 allowance, 10.75% basic, 35.75% higher, 39.35% additional rate. Each founder's actual rate depends on their other income.",
+  exit:"Estimate only. Choose the sale year and either let the sale price grow from the starting value or override it.",
+  icr:"Lender test: annual rent must cover the stressed interest by at least the minimum ICR."
+};
+function tip(id){ return '<button type="button" class="tip" data-tip="'+id+'" aria-expanded="false" aria-label="More information">i</button>'; }
+function tipbox(id){ return '<div class="tipbox" data-tipbox="'+id+'" hidden>'+esc(TIPS[id])+'</div>'; }
+
+function fieldHtml(f){
+  var k = f.k;
+  var show = f.show ? ' data-show="'+f.show+'"' : "";
+  var label = (f.labelHtml || esc(f.label)) + (f.tip ? " " + tip(f.tip) : "");
+  var h = '<div class="f'+(f.full?" full":"")+'"'+show+'>';
+  if(f.type==="switch"){
+    h += '<label class="switch" for="in_'+k+'"><input type="checkbox" id="in_'+k+'" data-k="'+k+'"><span>'+label+'</span></label>';
+    h += '</div>';
+    if(f.tip) h += tipbox(f.tip);
+    return h;
+  }
+  h += '<label for="in_'+k+'">'+label+'</label>';
+  if(f.type==="seg"){
+    h += '<div class="mini" role="group">'+f.opts.map(function(o){ return '<button type="button" data-tog="'+k+'" data-v="'+o[0]+'">'+esc(o[1])+'</button>'; }).join("")+'</div>';
+  } else if(f.type==="ro"){
+    h += '<div class="inp ro">'+(f.pre?'<span class="pre">'+f.pre+'</span>':'')+'<input id="in_'+k+'" readonly tabindex="-1">'+(f.post?'<span class="post">'+f.post+'</span>':'')+'</div>';
+  } else {
+    h += '<div class="inp">'+(f.pre?'<span class="pre">'+f.pre+'</span>':'')+'<input id="in_'+k+'" data-k="'+k+'" inputmode="decimal">';
+    if(f.unit) h += '<span class="unit"><button type="button" data-unit="'+f.unit+'" data-v="gbp">£</button><button type="button" data-unit="'+f.unit+'" data-v="pct">%</button></span>';
+    else if(f.post) h += '<span class="post">'+f.post+'</span>';
+    h += '</div>';
+  }
+  if(f.hintId) h += '<span class="hint num" id="'+f.hintId+'"></span>';
+  h += '</div>';
+  if(f.tip) h += tipbox(f.tip);
+  return h;
+}
+
+var SECTIONS = [
+  {id:"purchase", title:"Purchase &amp; SDLT", open:true, sub:"subPurchase", fields:[
+    {k:"price", label:"Purchase price", pre:"£"},
+    {k:"sdltAuto", label:"SDLT", type:"ro", pre:"£", tip:"sdlt", hintId:"sdltHint"},
+    {k:"nonRes", label:"Non-UK resident company (+2% surcharge)", type:"switch"},
+    {k:"sdltOvOn", label:"Override SDLT manually", type:"switch"},
+    {k:"sdltOv", label:"SDLT override amount", pre:"£", show:"sdltOvOn"},
+    {k:"lrAuto", label:"Land Registry fee", type:"ro", pre:"£", tip:"lr", hintId:"lrHint"},
+    {k:"lrOvOn", label:"Override Land Registry fee", type:"switch"},
+    {k:"lrOv", label:"Land Registry fee override", pre:"£", show:"lrOvOn"},
+    {k:"sourceFee", label:"Turnkey / sourcing / packager fee", unit:"sourceFeeUnit", hintId:"sourceFeeHint"},
+    {k:"spvSetup", label:"SPV setup / admin allocation", pre:"£"}
+  ]},
+  {id:"bridge", title:"Bridging finance", open:true, sub:"subBridge", fields:[
+    {k:"bridgeOn", label:"Use bridging finance for the purchase", type:"switch", tip:"bridge"},
+    {k:"brBasis", label:"Bridge size set by", type:"seg", opts:[["ltv","LTV"],["loan","Gross loan"]], show:"bridgeOn"},
+    {k:"brLtv", label:"Bridging LTV (of purchase price)", post:"%", show:"bridgeOn&&brBasis=ltv"},
+    {k:"brLoan", label:"Bridging gross loan", pre:"£", show:"bridgeOn&&brBasis=loan"},
+    {k:"brRate", label:"Bridging monthly rate", post:"% / month", show:"bridgeOn"},
+    {k:"brTerm", label:"Bridging term (until mortgage)", post:"months", show:"bridgeOn"},
+    {k:"brIntType", label:"Interest type", type:"seg", opts:[["retained","Retained"],["serviced","Serviced"],["rolled","Rolled-up"]], show:"bridgeOn", full:true},
+    {k:"brArr", label:"Arrangement fee", post:"% of loan", show:"bridgeOn"},
+    {k:"brExit", label:"Exit fee", post:"% of loan", show:"bridgeOn"},
+    {k:"brBroker", label:"Bridging broker fee", pre:"£", show:"bridgeOn"},
+    {k:"brVal", label:"Bridging valuation", pre:"£", show:"bridgeOn"},
+    {k:"brLegal", label:"Bridging legal fees", pre:"£", show:"bridgeOn"},
+    {k:"brFeesAdded", label:"Bridging fees added to the loan", type:"switch", show:"bridgeOn"}
+  ], line:"bridgeLine"},
+  {id:"mort", title:"Mortgage", open:true, sub:"subMort", fields:[
+    {k:"gdv", label:"Post-works value (GDV)", pre:"£", show:"brrr"},
+    {k:"loanBasis", label:"Loan set by", type:"seg", opts:[["ltv","LTV"],["loan","Gross loan"]], tip:"mort"},
+    {k:"ltv", labelHtml:'Mortgage LTV <span class="hint btl-only">(of purchase price)</span><span class="hint brrr-only">(of GDV)</span>', post:"%", show:"loanBasis=ltv&&btl"},
+    {k:"refiLtv", label:"Refinance LTV (of GDV)", post:"%", show:"loanBasis=ltv&&brrr"},
+    {k:"loanAmt", label:"Gross loan", pre:"£", show:"loanBasis=amount&&btl"},
+    {k:"refiLoanAmt", label:"Gross refinance loan", pre:"£", show:"loanBasis=amount&&brrr"},
+    {k:"rate", label:"Interest rate", post:"% p.a.", show:"btl"},
+    {k:"refiRate", label:"Refinance interest rate", post:"% p.a.", show:"brrr"},
+    {k:"term", label:"Mortgage term", post:"years", show:"btl"},
+    {k:"refiTerm", label:"Refinance term", post:"years", show:"brrr"},
+    {k:"repay", label:"Repayment type", type:"seg", opts:[["io","Interest-only"],["repay","Repayment"]], show:"btl"},
+    {k:"refiRepay", label:"Repayment type", type:"seg", opts:[["io","Interest-only"],["repay","Repayment"]], show:"brrr"},
+    {k:"prodFee", label:"Product / arrangement fee", unit:"prodFeeUnit", hintId:"prodFeeHint"},
+    {k:"prodFeePay", label:"Product fee paid", type:"seg", opts:[["upfront","Upfront"],["loan","Added to loan"]]},
+    {k:"broker", label:"Mortgage broker fee", pre:"£"},
+    {k:"valuation", labelHtml:'Valuation / survey <span class="hint refi-only">(refinance)</span>', pre:"£"},
+    {k:"refiVal", label:"Refinance valuation (extra)", pre:"£", show:"brrr"},
+    {k:"fixedYears", label:"Fixed-rate period", post:"years", tip:"erc"},
+    {k:"ercPct", label:"Early repayment charge (during fixed period)", post:"% of balance"},
+    {k:"stress", label:"ICR stress rate", post:"% p.a.", tip:"icr"},
+    {k:"icrMin", label:"Ltd Co minimum ICR", post:"%"}
+  ], line:"mortLine"},
+  {id:"works", title:"Works &amp; holding costs", open:true, sub:"subWorks", fields:[
+    {k:"refurb", label:"Refurbishment / light works", pre:"£"},
+    {k:"contig", label:"Works contingency", post:"%"},
+    {k:"furnish", label:"Furnishing & white goods", pre:"£"},
+    {k:"holdOn", label:"Include holding costs while empty", type:"switch", tip:"hold"},
+    {k:"holdMonths", label:"Months empty", post:"months", show:"holdOn"},
+    {k:"councilTaxMo", label:"Council tax while empty", pre:"£", post:"/ month", show:"holdOn"},
+    {k:"utilitiesMo", label:"Utilities while empty", pre:"£", post:"/ month", show:"holdOn"},
+    {k:"vacantInsMo", label:"Vacant property insurance", pre:"£", post:"/ month", show:"holdOn"}
+  ]},
+  {id:"fees", title:"Legal fees &amp; compliance", open:false, sub:"subFees", fields:[
+    {k:"legalBuy", label:"Legal & conveyancing (purchase)", pre:"£"},
+    {k:"legalRefi", label:"Legal & conveyancing (refinance)", pre:"£", show:"refi"},
+    {k:"gas", label:"Gas Safety (CP12)", pre:"£"},
+    {k:"eicr", label:"EICR", pre:"£"},
+    {k:"epc", label:"EPC", pre:"£"},
+    {k:"alarms", label:"Smoke & CO alarms", pre:"£"},
+    {k:"tenantFind", label:"Tenant find fee", pre:"£"},
+    {k:"licOn", label:"Include licensing fee (selective / additional)", type:"switch", tip:"lic"},
+    {k:"licFee", label:"Licence fee", pre:"£", show:"licOn"},
+    {k:"licYears", label:"Licence term", post:"years", show:"licOn"}
+  ]},
+  {id:"running", title:"Rent &amp; running costs", open:true, sub:"subRun", fields:[
+    {k:"rent", label:"Gross monthly rent", pre:"£"},
+    {k:"voidPct", label:"Void allowance", post:"% of rent"},
+    {k:"mgmt", label:"Letting & management fee", post:"% of rent"},
+    {k:"mgmtVat", label:"Add VAT (20%) to management fee", type:"switch"},
+    {k:"maint", label:"Maintenance / repairs reserve", post:"% of rent"},
+    {k:"ins", label:"Landlord building insurance", pre:"£", post:"/ yr"},
+    {k:"service", label:"Service charge & ground rent", pre:"£", post:"/ yr"},
+    {k:"complAnnual", label:"Annual compliance (amortised)", pre:"£", post:"/ yr"},
+    {k:"accountancy", label:"SPV accountancy / bookkeeping", pre:"£", post:"/ yr"},
+    {k:"other", label:"Other / miscellaneous", pre:"£", post:"/ mo"},
+    {k:"rgiOn", label:"Include rent guarantee insurance", type:"switch"},
+    {k:"rgiAnnual", label:"Rent guarantee insurance", pre:"£", post:"/ yr", show:"rgiOn"},
+    {k:"coOn", label:"Include company running costs", type:"switch", tip:"co"},
+    {k:"csFee", label:"Companies House confirmation statement", pre:"£", post:"/ yr", show:"coOn"},
+    {k:"bankYr", label:"Business bank charges", pre:"£", post:"/ yr", show:"coOn"}
+  ]},
+  {id:"spv", title:"SPV tax &amp; founders", open:false, sub:"subSpv", fields:[
+    {k:"ctRate", label:"Corporation Tax rate", post:"%"},
+    {k:"ctMarginal", label:"Apply 2026/27 marginal relief bands", type:"switch"},
+    {k:"splitA", label:"Founder A (Sammie) share", post:"%"},
+    {k:"splitB", label:"Founder B (Daniel) share", type:"ro", post:"%"}
+  ], note:"Corporation Tax for 2026/27: 19% on profits up to £50,000, 25% above £250,000, with marginal relief in between. Mortgage interest is treated as fully deductible for the limited company."},
+  {id:"extract", title:"Extraction (dividends)", open:false, sub:"subDiv", fields:[
+    {k:"divOn", label:"Estimate dividend tax after directors' loans are repaid", type:"switch", tip:"div"},
+    {k:"payout", label:"Share of post-tax cashflow paid out", post:"%", show:"divOn"},
+    {k:"divAllow", label:"Dividend allowance (each founder)", pre:"£", post:"/ yr", show:"divOn"},
+    {k:"divBandA", label:"Sammie's dividend tax band", type:"seg", opts:[["basic","Basic"],["higher","Higher"],["additional","Additional"],["custom","Custom"]], show:"divOn"},
+    {k:"divRateA", label:"Sammie's dividend tax rate", post:"%", show:"divOn&&divBandA=custom"},
+    {k:"divBandB", label:"Daniel's dividend tax band", type:"seg", opts:[["basic","Basic"],["higher","Higher"],["additional","Additional"],["custom","Custom"]], show:"divOn"},
+    {k:"divRateB", label:"Daniel's dividend tax rate", post:"%", show:"divOn&&divBandB=custom"}
+  ]},
+  {id:"exit", title:"Exit / sale", open:false, sub:"subExit", fields:[
+    {k:"exitYear", label:"Sale year", post:"years", tip:"exit"},
+    {k:"saleOvOn", label:"Override sale price", type:"switch"},
+    {k:"salePrice", label:"Sale price", pre:"£", show:"saleOvOn"},
+    {k:"saleAgentPct", label:"Selling agent fee", post:"% of sale price"},
+    {k:"saleAgentVat", label:"Add VAT (20%) to agent fee", type:"switch"},
+    {k:"saleLegal", label:"Legal fees on sale", pre:"£"}
+  ], note:"Early repayment charge and fixed period are set in the Mortgage section. Capital growth is set under the 10-year projection."}
+];
+
+function buildForm(){
+  el("inputs").innerHTML = SECTIONS.map(function(sec){
+    return '<details class="sec" id="sec_'+sec.id+'"'+(sec.open?" open":"")+'><summary><span class="t">'+sec.title+'</span><span class="sub num" id="'+sec.sub+'"></span></summary><div class="sec-body"><div class="grid">'+
+      sec.fields.map(fieldHtml).join("") +
+      (sec.line ? '<div class="calc-line" id="'+sec.line+'"></div>' : "") +
+      '</div>' + (sec.note ? '<p class="note">'+esc(sec.note)+'</p>' : "") + '</div></details>';
+  }).join("");
+}
+
+function condOk(expr, s, r){
+  return expr.split("&&").every(function(c){
+    var neg = c[0]==="!"; if(neg) c=c.slice(1);
+    var v;
+    if(c.indexOf("=")>0){ var p=c.split("="); v = String(s[p[0]])===p[1]; }
+    else if(c==="btl") v = s.mode!=="brrr";
+    else if(c==="brrr") v = s.mode==="brrr";
+    else if(c==="bridgeOn") v = r.bridgeOn;
+    else if(c==="refi") v = r.refi;
+    else v = !!s[c];
+    return neg ? !v : v;
+  });
+}
+
+/* ================= state <-> UI ================= */
 function syncInputs(){
+  var r = compute(S);
   document.body.classList.toggle("mode-brrr", S.mode==="brrr");
   document.body.classList.toggle("mode-btl", S.mode!=="brrr");
-  document.body.classList.toggle("fund-cash", S.fund==="cash");
+  document.querySelectorAll(".refi-only").forEach(function(e){ e.hidden = !r.refi; });
   document.querySelectorAll("[data-mode]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.mode===S.mode)); });
   document.querySelectorAll("[data-k]").forEach(function(inp){
     var k=inp.dataset.k;
-    if(inp.type==="checkbox"){ inp.checked=!!S[k]; return; }
+    if(inp.type==="checkbox"){
+      inp.checked = k==="bridgeOn" ? r.bridgeOn : !!S[k];
+      return;
+    }
     if(document.activeElement===inp) return;
     inp.value = fmtIn(S[k]);
   });
   el("dealName").value = S.name;
   document.querySelectorAll("[data-unit]").forEach(function(b){ b.setAttribute("aria-pressed", String(S[b.dataset.unit]===b.dataset.v)); });
   document.querySelectorAll("[data-tog]").forEach(function(b){ b.setAttribute("aria-pressed", String(S[b.dataset.tog]===b.dataset.v)); });
-      el("sdltOvWrap").style.display = S.sdltOvOn ? "flex" : "none";
-  document.querySelectorAll(".bridge-only").forEach(function(e){ e.style.display = S.fund==="cash" ? "none" : ""; });
-  el("splitB").value = fmtIn(100-Math.min(100,Math.max(0,num(S.splitA))));
+  document.querySelectorAll("[data-show]").forEach(function(e){ e.hidden = !condOk(e.dataset.show, S, r); });
+  el("in_sdltAuto").value = fmtIn(r.sdltAuto);
+  el("in_lrAuto").value = fmtIn(r.lrAuto);
+  el("in_splitB").value = fmtIn(100-Math.min(100,Math.max(0,num(S.splitA))));
 }
 
-function row(cells, cls){ return "<tr"+(cls?' class="'+cls+'"':"")+">"+cells.map(function(c,i){return i===0?"<td>"+c+"</td>":"<td>"+c+"</td>";}).join("")+"</tr>"; }
+/* ================= rendering ================= */
+function row(cells, cls){ return "<tr"+(cls?' class="'+cls+'"':"")+">"+cells.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>"; }
 function head(cells){ return "<thead><tr>"+cells.map(function(c){return "<th>"+c+"</th>";}).join("")+"</tr></thead>"; }
-function years(v){ return isFinite(v) ? v.toLocaleString("en-GB",{maximumFractionDigits:1})+" yrs" : "Not repaid from cashflow"; }
 
 function render(){
   var r = compute(S);
-  var brrr = r.brrr;
-  el("sdltAuto").value = fmtIn(r.sdltAuto);
+  var brrr = r.brrr, refi = r.refi;
   el("sdltHint").textContent = S.sdltOvOn ? "overridden: "+gbp(r.sdlt) : (S.nonRes ? "Ltd Co + 2%" : "Ltd Co higher rates");
+  el("lrHint").textContent = S.lrOvOn ? "overridden: "+gbp(r.lr) : "portal fee, auto";
   el("sourceFeeHint").textContent = S.sourceFeeUnit==="pct" ? "= "+gbp(r.sourcing) : "";
   el("prodFeeHint").textContent = (S.prodFeeUnit==="pct" ? "= "+gbp(r.prodFee)+" · " : "") + (r.feeAdded ? "added to loan" : "paid upfront");
   el("subPurchase").textContent = gbp(r.price) + " · SDLT " + gbp(r.sdlt);
-  el("subFinance").textContent = brrr ? (S.fund==="bridge" ? "Bridge "+gbp(r.bridge) : "Cash purchase") + " · refi " + gbp(r.baseLoan) : gbp(r.baseLoan)+" at "+pct(num(S.rate),2).replace(".00","")+", "+(r.io?"interest-only":"repayment");
+  el("subBridge").textContent = r.bridgeOn ? gbp(r.G) + " · " + ({retained:"retained",serviced:"serviced",rolled:"rolled-up"}[S.brIntType]||"") : "off";
+  el("subMort").textContent = gbp(r.baseLoan) + " · " + pct(r.loanRate,2).replace(/\.00$/,"") + " · " + (r.io?"interest-only":"repayment");
   el("subRun").textContent = gbp(r.rent)+"/mo · net "+gbp(r.netMonthly)+"/mo";
+  el("subWorks").textContent = (num(S.refurb)+num(S.furnish) || r.holding) ? gbp(num(S.refurb)*(1+num(S.contig)/100)+num(S.furnish)+r.holding) : "";
+  if(r.bridgeOn){
+    el("bridgeLine").innerHTML = "Gross bridge <b>"+gbp(r.G)+"</b> · interest <b>"+gbp(r.brInt)+"</b> ("+({retained:"retained",serviced:"serviced",rolled:"rolled-up"}[S.brIntType])+") · fees <b>"+gbp(r.brFees)+"</b>"+(S.brFeesAdded?" (added to loan)":"")+" · net advance <b>"+gbp(r.brNet)+"</b> · repaid at refinance <b>"+gbp(r.brRedeem)+"</b>"+(r.brMonthlyServiced?" · monthly serviced interest <b>"+gbp(r.brMonthlyServiced)+"</b>":"");
+    el("bridgeLine").hidden = false;
+  } else el("bridgeLine").hidden = true;
+  el("mortLine").innerHTML = "Loan <b>"+gbp(r.baseLoan)+"</b>"+(isFinite(r.mortLtv)?" ("+pct(r.mortLtv)+" of "+(brrr?"GDV":"price")+")":"")+(r.feeAdded&&r.prodFee?" + product fee = <b>"+gbp(r.loan)+"</b>":"")+" · monthly payment <b>"+gbp(r.mortPay,2)+"</b>";
 
-  // summary
-  el("heroK").textContent = brrr ? "Peak cash required" : "Total cash required";
-  el("heroV").textContent = gbp(r.cashRequired);
+  el("heroK").textContent = refi ? (r.bridgeOn ? "Peak cash required (before mortgage)" : "Cash put in before refinance") : "Total cash required";
+  el("heroV").textContent = gbp(r.totalCashIn);
   el("kMonthly").textContent = gbp(r.netMonthly); el("kMonthly").className = "v num"+(r.netMonthly<0?" neg":"");
   el("kMonthlyPost").textContent = gbp(r.postMonthly)+" post-Corp Tax";
   el("kAnnual").textContent = gbp(r.netAnnual); el("kAnnual").className = "v num"+(r.netAnnual<0?" neg":"");
@@ -703,98 +867,100 @@ function render(){
   el("kGross").textContent = pct(r.grossYield);
   el("kNet").textContent = pct(r.netYield);
   el("kRoe").textContent = isFinite(r.coc) ? pct(r.coc) : (r.capitalBase<=0 ? "No cash left in" : "–");
-  el("kRoeS").textContent = "pre-tax" + (isFinite(r.cocPost) ? " · "+pct(r.cocPost)+" post-tax" : "") + (brrr ? " · on money left in" : "");
-  if(brrr){
+  el("kRoeS").textContent = "pre-tax" + (isFinite(r.cocPost) ? " · "+pct(r.cocPost)+" post-tax" : "") + (refi ? " · on money left in" : "");
+  if(refi){
     el("kLeft").textContent = gbp(r.cashLeftIn);
     el("kLeftS").textContent = "of "+gbp(r.totalCashIn)+" put in";
     el("kRecycled").textContent = gbp(r.releaseNet);
     el("kRecycledS").textContent = r.totalCashIn>0 ? pct(r.releaseNet/r.totalCashIn*100)+" of cash put in" : "";
     el("kPostRoi").textContent = isFinite(r.postRoi) ? pct(r.postRoi) : (r.cashLeftIn<=0 ? "All capital recycled" : "–");
+    el("kPostRoiK").textContent = brrr ? "Post-refinance ROI" : "ROI on money left in";
   }
+  el("kLoanK").textContent = refi ? (brrr ? "Refinance loan" : "Mortgage (after bridge)") : "Mortgage";
   el("kLoan").textContent = gbp(r.loan);
   el("kLoanS").textContent = (r.feeAdded && r.prodFee ? "incl. "+gbp(r.prodFee)+" fee · " : "") + pct(r.loanRate,2).replace(/\.00$/,"") + ", " + (r.io?"interest-only":"repayment");
   el("kPay").textContent = gbp(r.mortPay,2);
   el("kPayS").textContent = r.io ? "interest-only" : "capital & interest";
   var pillTxt = {pass:"Pass",warn:"Borderline",fail:"Fail"}[r.icrStatus] + (isFinite(r.icr) ? " · ICR "+pct(r.icr,0) : "");
   [el("icrPill"), el("icrPill2")].forEach(function(p){ p.className="pill "+r.icrStatus; p.textContent=pillTxt; });
-  el("fA").textContent = gbp(r.dlA); el("fAs").textContent = pct(r.splitA,0)+" · payback "+years(r.pbA);
-  el("fB").textContent = gbp(r.dlB); el("fBs").textContent = pct(r.splitB,0)+" · payback "+years(r.pbB);
-  el("mbK").textContent = brrr ? "Peak cash required" : "Total cash required";
-  el("mbCash").textContent = gbp(r.cashRequired);
+  el("fA").textContent = gbp(r.dlA); el("fB").textContent = gbp(r.dlB);
+  el("mbK").textContent = refi ? "Peak cash required" : "Total cash required";
+  el("mbCash").textContent = gbp(r.totalCashIn);
   el("mbMonthly").textContent = gbp(r.netMonthly);
   el("mbRoe").textContent = isFinite(r.coc) ? pct(r.coc) : "–";
 
-  renderDonut(r);
-  renderCash(r);
-  renderDL(r);
-  renderICR(r);
-  renderSens();
-  renderCF(r);
-  renderProj(r);
+  renderDonut(r); renderCash(r); renderDL(r); renderICR(r); renderSens(); renderCF(r); renderDiv(r); renderExit(r); renderProj(r);
   window.__lastResult = r;
 }
 
-var GROUP_COLORS = {"Purchase":"#234a3d","SDLT":"#4f7b6a","Fees":"#7d8a93","Works & furnishing":"#d8c7a3","Compliance & setup":"#b9b3a6","Bridging costs":"#a9775f","Deposit":"#234a3d"};
+var GROUP_COLORS = {"Deposit":"#1D2C33","Purchase deposit":"#1D2C33","Purchase price (cash)":"#1D2C33","SDLT":"#2A3B43","Fees":"#5F717A","Works & furnishing":"#B08D57","Compliance & setup":"#B8995A","Holding costs":"#8C9BA3","Bridging costs":"#4A443E"};
 function renderDonut(r){
-  // show what the cash/total is made of: for BTL deposit = price - loan
   var groups={}, order=[];
   r.items.forEach(function(it){
     var g = it.group, amt = it.amount;
-    if(g==="Purchase"){ amt = it.amount - r.funding; g = r.brrr ? (S.fund==="bridge" ? "Purchase deposit" : "Purchase price (cash)") : "Deposit"; }
+    if(g==="Purchase"){ amt = it.amount - r.funding; g = r.bridgeOn ? "Purchase deposit" : (r.brrr ? "Purchase price (cash)" : "Deposit"); }
     if(amt<=0) return;
     if(!(g in groups)){ groups[g]=0; order.push(g); }
     groups[g]+=amt;
   });
-  var colors = Object.assign({}, GROUP_COLORS, {"Purchase deposit":"#234a3d","Purchase price (cash)":"#234a3d"});
   var total = order.reduce(function(a,g){return a+groups[g];},0);
   var size=170, cx=85, cy=85, R=76, rIn=52, a0=-Math.PI/2, paths="";
   order.forEach(function(g){
     var frac = total>0 ? groups[g]/total : 0;
     var a1 = a0 + frac*Math.PI*2;
-    if(frac>=0.9999){ paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+((R+rIn)/2)+'" fill="none" stroke="'+colors[g]+'" stroke-width="'+(R-rIn)+'"/>'; }
+    var col = GROUP_COLORS[g] || "#5F717A";
+    if(frac>=0.9999){ paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+((R+rIn)/2)+'" fill="none" stroke="'+col+'" stroke-width="'+(R-rIn)+'"/>'; }
     else if(frac>0){
       var large = frac>0.5 ? 1 : 0;
       var p = function(rad,a){ return (cx+rad*Math.cos(a)).toFixed(2)+" "+(cy+rad*Math.sin(a)).toFixed(2); };
-      paths += '<path d="M '+p(R,a0)+' A '+R+' '+R+' 0 '+large+' 1 '+p(R,a1)+' L '+p(rIn,a1)+' A '+rIn+' '+rIn+' 0 '+large+' 0 '+p(rIn,a0)+' Z" fill="'+colors[g]+'" stroke="#fff" stroke-width="1.5"><title>'+esc(g)+": "+gbp(groups[g])+'</title></path>';
+      paths += '<path d="M '+p(R,a0)+' A '+R+' '+R+' 0 '+large+' 1 '+p(R,a1)+' L '+p(rIn,a1)+' A '+rIn+' '+rIn+' 0 '+large+' 0 '+p(rIn,a0)+' Z" fill="'+col+'" stroke="#fff" stroke-width="1.5"><title>'+esc(g)+": "+gbp(groups[g])+'</title></path>';
     }
     a0 = a1;
   });
-  var centreLabel = r.brrr ? "Cash put in" : "Cash required";
+  var centreLabel = r.refi ? "Cash put in" : "Cash required";
   el("donut").innerHTML = '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img" aria-label="Upfront cost breakdown">'+paths+
-    '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="10.5" fill="#7a847f">'+centreLabel+'</text>'+
-    '<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="15" font-weight="650" fill="#1b2320">'+gbp(total)+'</text></svg>';
+    '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="10.5" fill="#5F717A">'+centreLabel+'</text>'+
+    '<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#1D2C33">'+gbp(total)+'</text></svg>';
   el("donutLegend").innerHTML = order.map(function(g){
-    return '<div class="li"><span class="sw" style="background:'+colors[g]+'"></span><span>'+esc(g)+'</span><span class="lv">'+gbp(groups[g])+'</span><span class="lp">'+pct(total>0?groups[g]/total*100:0,0)+'</span></div>';
+    return '<div class="li"><span class="sw" style="background:'+(GROUP_COLORS[g]||"#5F717A")+'"></span><span>'+esc(g)+'</span><span class="lv">'+gbp(groups[g])+'</span><span class="lp">'+pct(total>0?groups[g]/total*100:0,0)+'</span></div>';
   }).join("");
-  el("breakSub").textContent = r.brrr ? "cash funded, before refinance" : "";
+  el("breakSub").textContent = r.refi ? "cash funded, before mortgage" : "";
 }
 
+function minus(v){ return "−"+gbp(v).replace("−",""); }
 function renderCash(r){
   var h = head(["Item","Amount"]), b="";
   r.items.forEach(function(it){ b += row([esc(it.label), gbp(it.amount)]); });
   b += row(["Total project cost", gbp(r.grossCost)], "total");
-  if(!r.brrr){
-    b += row(["Less mortgage advance", "−"+gbp(r.baseLoan).replace("−","")]);
+  if(!r.refi){
+    b += row(["Less mortgage advance", minus(r.baseLoan)]);
     b += row(["Total cash required", gbp(r.totalCashIn)], "total");
     el("cashSub").textContent = "";
+  } else if(r.bridgeOn){
+    b += row(["Less net bridging advance", minus(r.brNet)]);
+    b += row(["Cash put in before mortgage", gbp(r.totalCashIn)], "total");
+    b += row(["Mortgage advance", gbp(r.baseLoan)]);
+    b += row(["Less bridge repaid (incl. rolled-up interest / added fees)", minus(r.brRedeem)]);
+    b += row(["Capital recycled", gbp(r.releaseNet)]);
+    b += row(["Money left in", gbp(r.cashLeftIn)], "total");
+    el("cashSub").textContent = "bridging then mortgage";
   } else {
-    if(r.bridge>0) b += row(["Less bridging advance", "−"+gbp(r.bridge)]);
     b += row(["Cash put in before refinance", gbp(r.totalCashIn)], "total");
-    b += row(["Refinance advance", gbp(r.refiAdvance)]);
-    if(r.bridge>0) b += row(["Less bridging loan repaid", "−"+gbp(r.bridge)]);
+    b += row(["Refinance advance", gbp(r.baseLoan)]);
     b += row(["Capital recycled at refinance", gbp(r.releaseNet)]);
     b += row(["Money left in", gbp(r.cashLeftIn)], "total");
-    el("cashSub").textContent = S.fund==="bridge" ? "bridging then refinance" : "cash purchase then refinance";
+    el("cashSub").textContent = "cash purchase then refinance";
   }
   if(r.feeAdded && r.prodFee) b += row(["Product fee added to loan (not in cash)", gbp(r.prodFee)]);
+  if(r.bridgeOn && S.brFeesAdded && r.brFees) b += row(["Bridging fees added to bridge (not in cash)", gbp(r.brFees)]);
   el("cashTable").innerHTML = h + "<tbody>"+b+"</tbody>";
 }
 
 function renderDL(r){
-  var label = r.brrr ? "Director's loan (money left in)" : "Director's loan required";
+  var label = r.refi ? "Loan (left in)" : "Loan required";
   var h = head(["","Share",label,"Payback"]);
   var b = row(["Founder A (Sammie)", pct(r.splitA,0), gbp(r.dlA), years(r.pbA)]) + row(["Founder B (Daniel)", pct(r.splitB,0), gbp(r.dlB), years(r.pbB)]) + row(["Total","100%",gbp(r.dlBase), years(r.postAnnual>0 ? r.dlBase/r.postAnnual : (r.dlBase<=0?0:NaN))], "total");
-  if(r.brrr) b += row(["Peak cash put in (before refinance)","", gbp(r.totalCashIn), ""]);
+  if(r.refi) b += row(["Peak cash put in (before mortgage)","", gbp(r.totalCashIn), ""]);
   el("dlTable").innerHTML = h + "<tbody>"+b+"</tbody>";
   el("dlSub").textContent = "post-tax SPV cashflow "+gbp(r.postAnnual)+"/yr";
 }
@@ -802,7 +968,7 @@ function renderDL(r){
 function renderICR(r){
   var h = head(["","Value"]);
   var b = row(["Annual rent", gbp(r.rent*12)]) +
-    row([r.brrr ? "Refinance loan tested" : "Loan tested", gbp(r.loan)]) +
+    row(["Loan tested", gbp(r.loan)]) +
     row(["Stress rate", pct(num(S.stress),2).replace(/\.00$/,"")]) +
     row(["Stressed annual interest", gbp(r.stressedInterest)]) +
     row(["ICR achieved", isFinite(r.icr)?pct(r.icr,0):"–"]) +
@@ -818,8 +984,7 @@ function renderSens(){
   var b = [["−1%",-1],["Base",0],["+1%",1],["+2%",2]].map(function(d){
     var rt = Math.max(0, base + d[1]);
     var x = compute(S, rt);
-    var icrTxt = isFinite(x.icr)?pct(x.icr,0):"–";
-    return "<tr"+(d[1]===0?" class='base'":"")+"><td>"+d[0]+"</td><td>"+pct(rt,2)+"</td><td>"+gbp(x.mortPay)+"</td><td>"+gbp(x.netMonthly)+"</td><td>"+gbp(x.postMonthly)+"</td><td>"+(isFinite(x.coc)?pct(x.coc):"–")+"</td><td class='opt'>"+icrTxt+"</td></tr>";
+    return "<tr"+(d[1]===0?" class='base'":"")+"><td>"+d[0]+"</td><td>"+pct(rt,2)+"</td><td>"+gbp(x.mortPay)+"</td><td>"+gbp(x.netMonthly)+"</td><td>"+gbp(x.postMonthly)+"</td><td>"+(isFinite(x.coc)?pct(x.coc):"–")+"</td><td class='opt'>"+(isFinite(x.icr)?pct(x.icr,0):"–")+"</td></tr>";
   }).join("");
   el("sensTable").innerHTML = h + "<tbody>"+b+"</tbody>";
 }
@@ -830,25 +995,56 @@ function renderCF(r){
     row(["Less void allowance", "−"+gbp(r.voidLoss,2)]) +
     row(["Less letting &amp; management"+(S.mgmtVat?" (incl. VAT)":""), "−"+gbp(r.mgmt,2)]) +
     row(["Less maintenance reserve", "−"+gbp(r.maint,2)]) +
-    row(["Less insurance, service charge, compliance, accountancy, other", "−"+gbp(r.fixed,2)]) +
+    row(["Less insurance, service charge, compliance, accountancy"+(r.rgi?", rent guarantee":"")+(r.company?", company costs":"")+", other", "−"+gbp(r.fixed,2)]) +
     row(["Less mortgage payment", "−"+gbp(r.mortPay,2)]) +
     row(["Net cashflow (pre-tax)", gbp(r.netMonthly,2)], "total") +
     row(["Corporation Tax (monthly equivalent)", "−"+gbp(r.ct/12,2)]) +
     row(["Net cashflow (post-Corp Tax)", gbp(r.postMonthly,2)], "total");
+  if(r.licAnnual) b += row(["Memo: licence fee spread over term (paid upfront)", gbp(r.licAnnual/12,2)]);
   el("cfTable").innerHTML = h + "<tbody>"+b+"</tbody>";
   el("cfSub").textContent = "taxable profit "+gbp(r.taxable)+"/yr";
+}
+
+function renderDiv(r){
+  if(!S.divOn){ el("divTable").innerHTML = '<tbody><tr><td class="empty">Extraction estimate switched off.</td></tr></tbody>'; el("divNote").textContent=""; return; }
+  var h = head(["","Sammie","Daniel","Total"]);
+  var b = row(["Share", pct(r.splitA,0), pct(r.splitB,0), "100%"]) +
+    row(["Gross dividend / yr", gbp(r.dvA.gross), gbp(r.dvB.gross), gbp(r.dvA.gross+r.dvB.gross)]) +
+    row(["Dividend allowance used", gbp(r.dvA.allow), gbp(r.dvB.allow), gbp(r.dvA.allow+r.dvB.allow)]) +
+    row(["Dividend tax rate", pct(r.dvA.rate,2), pct(r.dvB.rate,2), ""]) +
+    row(["Dividend tax / yr", gbp(r.dvA.tax), gbp(r.dvB.tax), gbp(r.dvA.tax+r.dvB.tax)]) +
+    row(["Net in hand / yr", gbp(r.dvA.net), gbp(r.dvB.net), gbp(r.dvA.net+r.dvB.net)], "total") +
+    row(["Director's loan payback", years(r.pbA), years(r.pbB), ""]);
+  el("divTable").innerHTML = h + "<tbody>"+b+"</tbody>";
+  el("divNote").textContent = "Estimate only, not tax advice. Based on a steady year of post-Corporation Tax cashflow ("+gbp(r.postAnnual)+"/yr), with "+pct(num(S.payout),0)+" paid out, once directors' loans are repaid.";
+}
+
+function renderExit(r){
+  var x = exitCalc(S, r);
+  window.__lastExit = x;
+  var h = head(["","Amount"]);
+  var b = row(["Sale year", "Year "+x.Y]) +
+    row([S.saleOvOn ? "Sale price (override)" : "Sale price (grown at "+pct(num(S.capGrowth))+ "/yr)", gbp(x.sale)]) +
+    row(["Less selling agent fee"+(S.saleAgentVat?" (incl. VAT)":""), "−"+gbp(x.agent)]) +
+    row(["Less legal fees on sale", "−"+gbp(x.legal)]) +
+    row(["Early repayment charge"+(x.ercApplies?"":" (none: outside fixed period or 0%)"), "−"+gbp(x.erc)]) +
+    row(["Less mortgage balance repaid", "−"+gbp(x.bal)]) +
+    row(["Gain for Corporation Tax", gbp(x.gain)]) +
+    row(["Corporation Tax on the gain", "−"+gbp(x.ct)]) +
+    row(["Net proceeds after tax", gbp(x.net)], "total") +
+    row(["Less directors' loans outstanding (money left in)", "−"+gbp(x.dlaOut)]) +
+    row(["Surplus after repaying directors' loans", gbp(x.afterDla)], "total") +
+    row(["Sammie's share ("+pct(r.splitA,0)+")", gbp(x.aShare)]) +
+    row(["Daniel's share ("+pct(r.splitB,0)+")", gbp(x.bShare)]);
+  el("exitTable").innerHTML = h + "<tbody>"+b+"</tbody>";
+  el("exitSub").textContent = "sale in year "+x.Y;
 }
 
 function renderProj(r){
   var rows = projection(S, r);
   window.__lastProj = rows;
-  var W = Math.max(320, el("projChart").clientWidth || 600), H = W<480 ? 230 : 280;
-  var padL = 62, padR = 14, padT = 12, padB = 28;
-  var series = [
-    {key:"cum", color:"#234a3d"},
-    {key:"equity", color:"#a9775f"},
-    {key:null, color:"#7d8a93"}
-  ];
+  var W = Math.max(300, el("projChart").clientWidth || 600), H = W<480 ? 230 : 280;
+  var padL = 58, padR = 12, padT = 12, padB = 28;
   var vals = [];
   rows.forEach(function(d){ vals.push(d.cum, d.equity, d.equity + d.cum); });
   var maxV = Math.max.apply(null, vals.concat([0])), minV = Math.min.apply(null, vals.concat([0]));
@@ -860,23 +1056,27 @@ function renderProj(r){
   function Y(v){ return padT + (H-padT-padB)*(1-(v-yMin)/(yMax-yMin || 1)); }
   var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="10-year projection chart">';
   for(var t=yMin; t<=yMax+1e-6; t+=step){
-    svg += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="'+(Math.abs(t)<1e-6?'#c9cbc4':'#ecece7')+'"/>';
-    svg += '<text x="'+(padL-8)+'" y="'+(Y(t)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#7a847f">'+shortGbp(t)+'</text>';
+    svg += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="'+(Math.abs(t)<1e-6?'#C3CCD0':'#E6EAEC')+'"/>';
+    svg += '<text x="'+(padL-8)+'" y="'+(Y(t)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#5F717A">'+shortGbp(t)+'</text>';
   }
-  rows.forEach(function(d,i){ svg += '<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#7a847f">'+(W<480 && i%2 ? '' : i)+'</text>'; });
+  rows.forEach(function(d,i){ svg += '<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#5F717A">'+(W<480 && i%2 ? '' : i)+'</text>'; });
   function line(fn, color, dash){
     var pts = rows.map(function(d,i){ return X(i).toFixed(1)+","+Y(fn(d)).toFixed(1); }).join(" ");
     var s = '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>';
     rows.forEach(function(d,i){ s += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(fn(d)).toFixed(1)+'" r="2.6" fill="#fff" stroke="'+color+'" stroke-width="1.6"/>'; });
     return s;
   }
-  svg += line(function(d){return d.equity + d.cum;}, "#7d8a93", true);
-  svg += line(function(d){return d.equity;}, "#a9775f");
-  svg += line(function(d){return d.cum;}, "#234a3d");
+  svg += line(function(d){return d.equity + d.cum;}, "#5F717A", true);
+  svg += line(function(d){return d.equity;}, "#B08D57");
+  svg += line(function(d){return d.cum;}, "#1D2C33");
   svg += '</svg>';
   el("projChart").innerHTML = svg;
   var h = "<thead><tr><th>Year</th><th class='opt'>Rent / yr</th><th>Net cashflow</th><th>Cumulative</th><th class='opt'>Value</th><th class='opt'>Loan</th><th>Equity</th></tr></thead>";
-  var b = rows.map(function(d){ var c=[d.year===0?"Now":String(d.year), d.year===0?"–":gbp(d.rent), d.year===0?"–":gbp(d.net), gbp(d.cum), gbp(d.value), gbp(d.loan), gbp(d.equity)]; var opt={1:1,4:1,5:1}; return "<tr>"+c.map(function(v,i){return "<td"+(opt[i]?" class='opt'":"")+">"+v+"</td>";}).join("")+"</tr>"; }).join("");
+  var b = rows.map(function(d){
+    var c=[d.year===0?"Now":String(d.year), d.year===0?"–":gbp(d.rent), d.year===0?"–":gbp(d.net), gbp(d.cum), gbp(d.value), gbp(d.loan), gbp(d.equity)];
+    var opt={1:1,4:1,5:1};
+    return "<tr>"+c.map(function(v,i){return "<td"+(opt[i]?" class='opt'":"")+">"+v+"</td>";}).join("")+"</tr>";
+  }).join("");
   el("projTable").innerHTML = h + "<tbody>"+b+"</tbody>";
 }
 function shortGbp(v){
@@ -887,14 +1087,17 @@ function shortGbp(v){
   return (v<0?"−£":"£")+s;
 }
 
-/* ---------- share link ---------- */
+/* ================= share link ================= */
 function encodeState(s){
   var p = new URLSearchParams();
   Object.keys(SHORT).forEach(function(k){
     var v = s[k];
+    if(k==="bridgeOn") v = bridgeOnFor(s);
+    if(k==="bridgeOnSet") v = true;
     if(BOOLS.indexOf(k)>=0) v = v ? "1" : "0";
     p.set(SHORT[k], String(v));
   });
+  p.set("v","2");
   return p.toString();
 }
 function decodeState(qs){
@@ -907,31 +1110,37 @@ function decodeState(qs){
     else if(STRINGS.indexOf(k)>=0) s[k] = v;
     else s[k] = num(v);
   });
+  if(p.has("fd")){ s.fund = p.get("fd"); found = true; } // v1 funding toggle
+  if(p.has("bo")) s.bridgeOnSet = true;
+  else if(p.has("fd")) s.bridgeOnSet = false;
   if(s.mode!=="brrr") s.mode="btl";
   return found ? s : null;
 }
 function shareUrl(){ return location.origin + location.pathname + "?" + encodeState(S); }
+function normalise(s){ var o = Object.assign({}, DEFAULTS, s); if(o.fund && !o.bridgeOnSet && !("bridgeOn" in s && s.bridgeOnSet)){ /* keep v1 semantics */ } return o; }
 
-/* ---------- saved deals ---------- */
+/* ================= saved deals ================= */
 function loadDeals(){ try{ var d = JSON.parse(localStorage.getItem(STORE_KEY)||"[]"); return Array.isArray(d)?d:[]; }catch(e){ return []; } }
 function saveDeals(d){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(d)); }catch(e){ toast("Could not save in this browser"); } }
 var compareIds = [];
+function dealState(d){ return Object.assign({}, DEFAULTS, d.s); }
 function renderSaved(){
   var deals = loadDeals();
   if(!deals.length){ el("savedList").innerHTML = '<div class="empty">No saved deals yet. Set up a deal and choose “Save deal”.</div>'; el("compareWrap").hidden = true; return; }
   el("savedList").innerHTML = deals.map(function(d){
-    var r = compute(d.s);
-    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(d.s.name)+'</span><span class="meta">'+esc(d.s.mode==="brrr"?"BRRR":"BTL")+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
-      '<button class="btn small" type="button" data-act="load">Load</button><button class="btn small" type="button" data-act="del">Delete</button></div>';
+    var st = dealState(d), r = compute(st);
+    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(st.name)+'</span><span class="meta">'+esc(st.mode==="brrr"?"BRRR":"BTL")+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
+      '<button class="btn ghost small" type="button" data-act="load">Load</button><button class="btn ghost small" type="button" data-act="del">Delete</button></div>';
   }).join("");
 }
 var CMP_ROWS = [
   ["Mode", function(s,r){ return r.brrr ? "Turnkey / BRRR" : "BTL / Turnkey Buy"; }],
+  ["Bridging", function(s,r){ return r.bridgeOn ? "Yes · "+gbp(r.G) : "No"; }],
   ["Purchase price", function(s,r){ return gbp(r.price); }],
   ["SDLT", function(s,r){ return gbp(r.sdlt); }],
   ["Total project cost", function(s,r){ return gbp(r.grossCost); }],
   ["Cash put in", function(s,r){ return gbp(r.totalCashIn); }],
-  ["Money left in (BRRR)", function(s,r){ return r.brrr ? gbp(r.cashLeftIn) : "–"; }],
+  ["Money left in", function(s,r){ return r.refi ? gbp(r.cashLeftIn) : "–"; }],
   ["Loan", function(s,r){ return gbp(r.loan); }],
   ["Interest rate", function(s,r){ return pct(r.loanRate,2); }],
   ["Gross monthly rent", function(s,r){ return gbp(r.rent); }],
@@ -944,7 +1153,9 @@ var CMP_ROWS = [
   ["ICR", function(s,r){ return (isFinite(r.icr)?pct(r.icr,0):"–")+" ("+{pass:"Pass",warn:"Borderline",fail:"Fail"}[r.icrStatus]+")"; }],
   ["Founder A director's loan", function(s,r){ return gbp(r.dlA); }],
   ["Founder B director's loan", function(s,r){ return gbp(r.dlB); }],
-  ["Director's loan payback", function(s,r){ return years(r.pbA); }]
+  ["Director's loan payback", function(s,r){ return years(r.pbA); }],
+  ["Net dividends / yr (both, estimate)", function(s,r){ return s.divOn ? gbp(r.dvA.net+r.dvB.net) : "–"; }],
+  ["Exit: net proceeds after tax", function(s,r){ return gbp(exitCalc(s,r).net); }]
 ];
 function selectedDeals(){
   var deals = loadDeals();
@@ -953,9 +1164,9 @@ function selectedDeals(){
 function renderCompare(){
   var sel = selectedDeals();
   if(sel.length<1){ el("compareWrap").hidden = true; return; }
-  var res = sel.map(function(d){ return compute(d.s); });
-  var h = "<thead><tr><th>Metric</th>"+sel.map(function(d){return "<th>"+esc(d.s.name)+"</th>";}).join("")+"</tr></thead>";
-  var b = CMP_ROWS.map(function(rw){ return row([rw[0]].concat(sel.map(function(d,i){ return rw[1](d.s,res[i]); }))); }).join("");
+  var sts = sel.map(dealState), res = sts.map(function(s){ return compute(s); });
+  var h = "<thead><tr><th>Metric</th>"+sts.map(function(s){return "<th>"+esc(s.name)+"</th>";}).join("")+"</tr></thead>";
+  var b = CMP_ROWS.map(function(rw){ return row([rw[0]].concat(sts.map(function(s,i){ return rw[1](s,res[i]); }))); }).join("");
   el("compareTable").innerHTML = h + "<tbody>"+b+"</tbody>";
   el("compareWrap").hidden = false;
 }
@@ -963,9 +1174,9 @@ function csvCell(v){ v=String(v).replace(/−/g,"-"); return /[",\n]/.test(v) ? 
 function exportCsv(){
   var sel = selectedDeals();
   if(!sel.length){ toast("Select saved deals to export"); return; }
-  var res = sel.map(function(d){ return compute(d.s); });
-  var lines = [["Metric"].concat(sel.map(function(d){return d.s.name;})).map(csvCell).join(",")];
-  CMP_ROWS.forEach(function(rw){ lines.push([rw[0]].concat(sel.map(function(d,i){ return rw[1](d.s,res[i]); })).map(csvCell).join(",")); });
+  var sts = sel.map(dealState), res = sts.map(function(s){ return compute(s); });
+  var lines = [["Metric"].concat(sts.map(function(s){return s.name;})).map(csvCell).join(",")];
+  CMP_ROWS.forEach(function(rw){ lines.push([rw[0]].concat(sts.map(function(s,i){ return rw[1](s,res[i]); })).map(csvCell).join(",")); });
   var blob = new Blob(["\ufeff"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
   var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "spv-deal-comparison.csv"; document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -977,64 +1188,102 @@ function copyText(txt){
   if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(txt); }
   return new Promise(function(res, rej){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy")?res():rej(); }catch(e){ rej(e); } ta.remove(); });
 }
+function refresh(){ syncInputs(); render(); }
 
-/* ---------- events ---------- */
-document.querySelectorAll("[data-k]").forEach(function(inp){
-  var k = inp.dataset.k;
-  if(inp.type==="checkbox"){ inp.addEventListener("change", function(){ S[k]=inp.checked; syncInputs(); render(); }); return; }
-  inp.addEventListener("input", function(){ S[k] = num(inp.value); render(); syncHints(); });
-  inp.addEventListener("blur", function(){ syncInputs(); });
-  inp.addEventListener("focus", function(){ inp.select(); });
-});
-function syncHints(){ /* hints are set in render */ }
-el("dealName").addEventListener("input", function(){ S.name = el("dealName").value; });
-document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ S.mode=b.dataset.mode; syncInputs(); render(); }); });
-document.querySelectorAll("[data-unit]").forEach(function(b){ b.addEventListener("click", function(){ S[b.dataset.unit]=b.dataset.v; syncInputs(); render(); }); });
-document.querySelectorAll("[data-tog]").forEach(function(b){ b.addEventListener("click", function(){ S[b.dataset.tog]=b.dataset.v; syncInputs(); render(); }); });
-el("btnShare").addEventListener("click", function(){
-  var url = shareUrl();
-  try{ history.replaceState(null, "", "?" + encodeState(S)); }catch(e){}
-  copyText(url).then(function(){ toast("Share link copied"); }, function(){ window.prompt("Copy this link", url); });
-});
-el("btnReset").addEventListener("click", function(){ S = Object.assign({}, DEFAULTS); try{ history.replaceState(null,"",location.pathname); }catch(e){} syncInputs(); render(); toast("Reset to defaults"); });
-el("btnSave").addEventListener("click", function(){ el("saveName").value = S.name && S.name!=="Untitled deal" ? S.name : ""; el("saveDlg").showModal(); setTimeout(function(){ el("saveName").focus(); }, 30); });
-el("saveDlg").addEventListener("close", function(){
-  if(el("saveDlg").returnValue!=="save") return;
-  var nm = el("saveName").value.trim() || "Untitled deal";
-  S.name = nm; el("dealName").value = nm;
-  var deals = loadDeals();
-  var existing = deals.filter(function(d){ return d.s.name===nm; })[0];
-  if(existing){ existing.s = Object.assign({}, S); existing.saved = Date.now(); }
-  else { deals.push({id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), s: Object.assign({}, S), saved: Date.now()}); }
-  saveDeals(deals); renderSaved(); renderCompare(); toast(existing ? "Deal updated" : "Deal saved");
-});
-el("savedList").addEventListener("click", function(e){
-  var btn = e.target.closest("button[data-act]"); if(!btn) return;
-  var id = btn.closest(".saved-row").dataset.id;
-  var deals = loadDeals();
-  if(btn.dataset.act==="load"){
-    var d = deals.filter(function(x){return x.id===id;})[0];
-    if(d){ S = Object.assign({}, DEFAULTS, d.s); syncInputs(); render(); toast("Loaded “"+d.s.name+"”"); window.scrollTo({top:0,behavior:"smooth"}); }
+/* ================= events ================= */
+function bindEvents(){
+  var inputs = el("inputs");
+  inputs.addEventListener("input", function(e){
+    var inp = e.target; if(!inp.dataset || !inp.dataset.k || inp.type==="checkbox") return;
+    S[inp.dataset.k] = num(inp.value); syncInputs(); render();
+  });
+  inputs.addEventListener("change", function(e){
+    var inp = e.target; if(!inp.dataset || !inp.dataset.k || inp.type!=="checkbox") return;
+    if(inp.dataset.k==="bridgeOn"){ S.bridgeOn = inp.checked; S.bridgeOnSet = true; }
+    else S[inp.dataset.k] = inp.checked;
+    refresh();
+  });
+  inputs.addEventListener("focusout", function(e){ if(e.target.dataset && e.target.dataset.k) syncInputs(); });
+  inputs.addEventListener("focusin", function(e){ if(e.target.tagName==="INPUT" && e.target.inputMode==="decimal") e.target.select(); });
+  inputs.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.unit){ S[b.dataset.unit]=b.dataset.v; refresh(); }
+    else if(b.dataset.tog){ S[b.dataset.tog]=b.dataset.v; refresh(); }
+    else if(b.dataset.tip){
+      var box = inputs.querySelector('[data-tipbox="'+b.dataset.tip+'"]');
+      var open = box.hidden; box.hidden = !open; b.setAttribute("aria-expanded", String(open));
+    }
+  });
+  ["capGrowth","rentGrowth"].forEach(function(id){
+    el(id).addEventListener("input", function(){ S[id]=num(el(id).value); render(); });
+    el(id).addEventListener("blur", syncInputs);
+  });
+  el("dealName").addEventListener("input", function(){ S.name = el("dealName").value; });
+  document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){
+    if(S.mode===b.dataset.mode) return;
+    S.mode=b.dataset.mode;
+    if(!S.bridgeOnSet || true){ /* keep explicit choice */ }
+    refresh();
+  }); });
+  el("btnShare").addEventListener("click", function(){
+    var url = shareUrl();
+    try{ history.replaceState(null, "", "?" + encodeState(S)); }catch(e){}
+    copyText(url).then(function(){ toast("Share link copied"); }, function(){ window.prompt("Copy this link", url); });
+  });
+  el("btnReset").addEventListener("click", function(){ S = Object.assign({}, DEFAULTS); try{ history.replaceState(null,"",location.pathname); }catch(e){} refresh(); toast("Reset to defaults"); });
+  el("btnSave").addEventListener("click", function(){ el("saveName").value = S.name && S.name!=="Untitled deal" ? S.name : ""; el("saveDlg").showModal(); setTimeout(function(){ el("saveName").focus(); }, 30); });
+  el("saveDlg").addEventListener("close", function(){
+    if(el("saveDlg").returnValue!=="save") return;
+    var nm = el("saveName").value.trim() || "Untitled deal";
+    S.name = nm; el("dealName").value = nm;
+    var deals = loadDeals();
+    var existing = deals.filter(function(d){ return d.s.name===nm; })[0];
+    var snap = Object.assign({}, S); snap.bridgeOn = bridgeOnFor(S); snap.bridgeOnSet = true;
+    if(existing){ existing.s = snap; existing.saved = Date.now(); }
+    else { deals.push({id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), s: snap, saved: Date.now()}); }
+    saveDeals(deals); renderSaved(); renderCompare(); toast(existing ? "Deal updated" : "Deal saved");
+  });
+  el("savedList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]"); if(!btn) return;
+    var id = btn.closest(".saved-row").dataset.id;
+    var deals = loadDeals();
+    if(btn.dataset.act==="load"){
+      var d = deals.filter(function(x){return x.id===id;})[0];
+      if(d){ S = dealState(d); refresh(); toast("Loaded “"+S.name+"”"); window.scrollTo({top:0,behavior:"smooth"}); }
+    } else {
+      saveDeals(deals.filter(function(x){return x.id!==id;}));
+      compareIds = compareIds.filter(function(x){return x!==id;});
+      renderSaved(); renderCompare();
+    }
+  });
+  el("savedList").addEventListener("change", function(e){
+    if(!e.target.classList.contains("cmpChk")) return;
+    var id = e.target.dataset.id;
+    if(e.target.checked){ if(compareIds.indexOf(id)<0) compareIds.push(id); } else { compareIds = compareIds.filter(function(x){return x!==id;}); }
+  });
+  el("btnCompare").addEventListener("click", function(){ if(!compareIds.length){ toast("Tick the deals to compare"); return; } renderCompare(); });
+  el("btnCsv").addEventListener("click", function(){ if(!compareIds.length){ loadDeals().forEach(function(d){ compareIds.push(d.id); }); renderSaved(); } exportCsv(); });
+  var rT; window.addEventListener("resize", function(){ clearTimeout(rT); rT=setTimeout(function(){ if(window.__lastResult) renderProj(window.__lastResult); layout(); }, 120); });
+}
+
+function layout(){
+  var col = el("summaryCol"), main = document.querySelector("main");
+  if(window.innerWidth >= 980){
+    if(col.parentNode !== main || col.nextSibling !== el("inputs")) main.insertBefore(col, el("inputs"));
   } else {
-    saveDeals(deals.filter(function(x){return x.id!==id;}));
-    compareIds = compareIds.filter(function(x){return x!==id;});
-    renderSaved(); renderCompare();
+    if(col.previousSibling !== el("inputs")) main.insertBefore(col, el("results"));
   }
-});
-el("savedList").addEventListener("change", function(e){
-  if(!e.target.classList.contains("cmpChk")) return;
-  var id = e.target.dataset.id;
-  if(e.target.checked){ if(compareIds.indexOf(id)<0) compareIds.push(id); } else { compareIds = compareIds.filter(function(x){return x!==id;}); }
-});
-el("btnCompare").addEventListener("click", function(){ if(!compareIds.length){ toast("Tick the deals to compare"); return; } renderCompare(); });
-el("btnCsv").addEventListener("click", function(){ if(!compareIds.length){ loadDeals().forEach(function(d){ compareIds.push(d.id); }); renderSaved(); } exportCsv(); });
-var rT; window.addEventListener("resize", function(){ clearTimeout(rT); rT=setTimeout(function(){ if(window.__lastResult) renderProj(window.__lastResult); }, 120); });
+}
 
-/* ---------- init ---------- */
+/* ================= init ================= */
+buildForm();
+bindEvents();
 var fromUrl = decodeState(location.search);
 if(fromUrl) S = fromUrl;
-syncInputs(); render(); renderSaved();
-window.SPVCalc = { compute:compute, sdlt:sdlt, corpTax:corpTax, projection:projection, encodeState:encodeState, decodeState:decodeState, getState:function(){return Object.assign({},S);}, defaults:DEFAULTS };
+layout();
+refresh();
+renderSaved();
+window.SPVCalc = { compute:compute, sdlt:sdlt, landReg:landReg, corpTax:corpTax, projection:projection, exitCalc:exitCalc, encodeState:encodeState, decodeState:decodeState, bridgeOnFor:bridgeOnFor, getState:function(){return Object.assign({},S);}, defaults:DEFAULTS, short:SHORT };
 })();
 </script>
 </body>
