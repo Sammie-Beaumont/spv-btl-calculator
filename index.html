@@ -1357,7 +1357,7 @@ function bindTabs(){
       if(n!=null){ e.preventDefault(); setTab(btns[n].dataset.tab, true); }
     });
   });
-  document.querySelectorAll("[data-sub]").forEach(function(b){ b.addEventListener("click", function(){ setSub(b.dataset.sub); }); });
+  document.querySelectorAll("button[data-sub]").forEach(function(b){ b.addEventListener("click", function(){ setSub(b.dataset.sub); }); });
   document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.dataset.goto); }); });
   el("subPrev").addEventListener("click", function(){
     var i = SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i>0) setSub(SUBS[i-1][0]);
