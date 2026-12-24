@@ -1328,6 +1328,70 @@ details.pf-more[open]>*:not(summary){display:inline-flex}
 .rent-est-src{color:var(--muted,#5b6b72)}
 .rent-est-note{margin:2px 0 0;font-size:12px;color:var(--muted,#5b6b72)}
 .rent-est .btn{margin-left:6px}
+
+/* ===== simple Inputs tab ===== */
+.si-old, body[data-sub="inputs"] .jump-list{display:none !important}
+.simple-inputs{display:none}
+body[data-sub="inputs"] .simple-inputs{display:block}
+.simple-inputs{max-width:640px}
+.si-step{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.si-step:first-child{padding-top:6px}
+.si-h{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:19px;font-weight:650;letter-spacing:-.01em}
+.si-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1D2C33;color:#fff;font-size:13px;font-weight:600}
+.si-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.si-fields > .f.si-main > label, .si-fields .si-main > label{font-size:15px;font-weight:550}
+.si-main .inp input, .si-main .inp select, .si-beds select{font-size:17px;padding-top:10px;padding-bottom:10px}
+.si-beds select{width:100%;border:0;background:transparent;font:inherit;font-size:17px}
+.si-gdv-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.si-find{height:44px;white-space:nowrap}
+.si-finance .si-basis{grid-column:1/-1}
+#simpleInputs .rent-est{grid-column:1/-1;margin-top:-6px}
+#simpleInputs .rent-est-top{display:none}
+.si-more{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.si-more>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;font-size:15px}
+.si-more>summary::-webkit-details-marker{display:none}
+.si-more>summary span{font-weight:400;color:var(--muted)}
+.si-more>summary::after{content:" +";color:var(--muted)}
+.si-more[open]>summary::after{content:" −"}
+.si-more-body{padding:0 18px 10px}
+.si-group{padding:14px 0;border-top:1px solid var(--line)}
+.si-group h4{margin:0 0 10px;font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.si-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.si-cmp-settings .comps-panel{border:0;background:none}
+.inputs-live{display:none}
+@media (min-width:980px){
+  body[data-sub="inputs"] .summary-col{display:block !important;position:sticky;top:16px}
+  body[data-sub="inputs"] .summary-col > :not(.inputs-live){display:none !important}
+  body[data-sub="inputs"] .inputs-live{display:block}
+  body[data-sub="inputs"] .deal-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+}
+.inputs-live{background:#1D2C33;color:#fff;border-radius:12px;padding:18px 20px}
+.inputs-live .il-h{font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.il-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.il-row .k{font-size:14px;opacity:.85}
+.il-row .v{font-size:19px;font-weight:650}
+.il-row.il-last{border-bottom:0}
+.inputs-live .il-s{font-size:12px;opacity:.65;margin-top:4px}
+.inputs-live .neg{color:#F0A08C}
+dialog.si-drawer{border:0;padding:0;margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(980px,100vw);max-width:100vw;background:var(--bg,#f4f5f3)}
+dialog.si-drawer::backdrop{background:rgba(20,30,35,.45)}
+.si-drawer-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--surface,#fff);border-bottom:1px solid var(--line);z-index:2}
+.si-drawer-head h3{margin:0;font-size:18px}
+.si-drawer-body{padding:16px 20px}
+.si-drawer .comps-panel{border:0}
+@media (max-width:639px){
+  .si-fields, .si-grid{grid-template-columns:minmax(0,1fr)}
+  .si-gdv-row{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .si-find{width:100%}
+  .simple-inputs{max-width:none}
+}
+/* Turnkey: no bridging switch on the main Finance step */
+body.mode-btl .si-finance .f:has([data-k="bridgeOn"]){display:none}
+.si-main .inp.txt input{font-size:17px}
+/* address and postcode live in step 1; hide the copies inside the comparables panel */
+#compsPanel #cmp_address, #compsPanel #cmp_postcode{display:none}
+#compsPanel .f:has(> .inp > #cmp_address), #compsPanel .f:has(> .inp > #cmp_postcode){display:none}
+.si-cmp-settings .f:has(#cmp_address), .si-cmp-settings .f:has(#cmp_postcode), #siCompsDlg .f:has(#cmp_address), #siCompsDlg .f:has(#cmp_postcode){display:none}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -4672,7 +4736,7 @@ function rentEstPostcode(){
 function rentEstMonth(m){ var M=["January","February","March","April","May","June","July","August","September","October","November","December"]; var p=String(m).split("-"); return M[+p[1]-1]+" "+p[0]; }
 function rentEstLookup(){
   var pc = rentEstPostcode();
-  if(!pc){ RENT_EST.la = null; RENT_EST.msg = "Add the property address or postcode in Address & GDV from comparables to get a suggested rent."; renderRentEst(); return; }
+  if(!pc){ RENT_EST.la = null; RENT_EST.msg = "Add the address or postcode above to see a suggested rent."; renderRentEst(); return; }
   if(RENT_EST.pc === pc && RENT_EST.la){ renderRentEst(); return; }
   RENT_EST.loading = true; RENT_EST.msg = ""; renderRentEst();
   fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(pc)).then(function(r){ return r.json(); }).then(function(j){
@@ -4722,6 +4786,173 @@ function renderRentEst(){
   });
   var rf = refresh; refresh = function(){ var r = rf.apply(this, arguments); renderRentEst(); return r; };
   renderRentEst(); rentEstLookup();
+})();
+
+
+
+/* ================= v4: simple Inputs tab ================= */
+var SI = {built:false, moreOpen:false};
+function siField(k, root){
+  root = root || document.getElementById("inputs");
+  var list = [].slice.call(root.querySelectorAll('[data-k="'+k+'"], [data-tog="'+k+'"], #in_'+k));
+  for(var i=0;i<list.length;i++){ var f = list[i].closest(".f"); if(f && !f.closest('#sec_refi') && !f.closest('#returnsProj') && !f.closest('#returnsPanel')) return f; }
+  return list[0] ? list[0].closest(".f") : null;
+}
+function siLabel(f, text){ if(!f) return; var l = f.querySelector(":scope > label"); if(!l) return; var t = l.childNodes[0]; if(t && t.nodeType===3) t.nodeValue = text; else l.insertBefore(document.createTextNode(text), l.firstChild); }
+function siStep(n, title, cls){
+  var s = document.createElement("section"); s.className = "si-step"+(cls?" "+cls:"");
+  s.innerHTML = '<h3 class="si-h"><span class="si-n">'+n+'</span>'+title+'</h3><div class="si-fields"></div>';
+  return s;
+}
+function buildSimpleInputs(){
+  var host = document.getElementById("inputs"); if(!host || document.getElementById("simpleInputs")) return;
+  var wrap = document.createElement("div"); wrap.id = "simpleInputs"; wrap.className = "simple-inputs";
+  var groups = [].slice.call(host.querySelectorAll('.igroup:not([data-igroup="exit"])'));
+  var allFields = [];
+  groups.forEach(function(g){ g.querySelectorAll(".f").forEach(function(f){ if(allFields.indexOf(f)<0) allFields.push(f); }); });
+
+  // 1. The property
+  var s1 = siStep(1, "The property");
+  var cmpPanel = document.getElementById("compsPanel");
+  ["cmp_address","cmp_postcode"].forEach(function(id){ var i = document.getElementById(id); if(i){ var f = i.closest(".f"); f.classList.add("si-main"); s1.querySelector(".si-fields").appendChild(f); } });
+  var beds = document.getElementById("rentEstBeds");
+  if(beds){ var bf = document.createElement("div"); bf.className = "f si-main si-beds"; bf.innerHTML = '<label for="rentEstBeds">Bedrooms</label>'; var sel = beds; sel.parentNode.removeChild(sel); var bw = document.createElement("div"); bw.className = "inp"; var anyOpt = sel.querySelector('option[value=""]'); if(anyOpt) anyOpt.textContent = "Not sure"; bw.appendChild(sel); bf.appendChild(bw); s1.querySelector(".si-fields").appendChild(bf); }
+  var pf = siField("price"); if(pf){ pf.classList.add("si-main"); s1.querySelector(".si-fields").appendChild(pf); }
+  wrap.appendChild(s1);
+
+  // 2. What it's worth
+  var s2 = siStep(2, "What it's worth");
+  var gf = siField("gdv");
+  if(gf){ gf.classList.add("si-main"); siLabel(gf, "GDV (value after works)"); var row = document.createElement("div"); row.className = "si-gdv-row"; row.appendChild(gf); var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost si-find"; b.id = "siFindComps"; b.textContent = "Find comparables"; row.appendChild(b); s2.querySelector(".si-fields").appendChild(row); }
+  wrap.appendChild(s2);
+
+  // 3. Rent
+  var s3 = siStep(3, "Rent");
+  var rf = siField("rent"); if(rf){ rf.classList.add("si-main"); siLabel(rf, "Monthly rent"); s3.querySelector(".si-fields").appendChild(rf); }
+  wrap.appendChild(s3);
+
+  // 4. Works
+  var s4 = siStep(4, "Works");
+  var wf = siField("refurb"); if(wf){ wf.classList.add("si-main"); siLabel(wf, "Refurbishment cost"); s4.querySelector(".si-fields").appendChild(wf); }
+  wrap.appendChild(s4);
+
+  // 5. Finance
+  var s5 = siStep(5, "Finance", "si-finance");
+  var ff = s5.querySelector(".si-fields");
+  ["bridgeOn","ltv","rate","loanAmt","refiLtv","refiRate","refiLoanAmt"].forEach(function(k){ var f = siField(k); if(f){ f.classList.add("si-main"); ff.appendChild(f); } });
+  siLabel(siField("ltv"), "Mortgage LTV (% of purchase price)");
+  siLabel(siField("rate"), "Mortgage rate");
+  siLabel(siField("refiLtv"), "Refinance LTV (% of GDV)");
+  siLabel(siField("refiRate"), "Refinance mortgage rate");
+  wrap.appendChild(s5);
+
+  // More assumptions
+  var more = document.createElement("details"); more.className = "si-more"; more.id = "siMore";
+  more.innerHTML = '<summary>More assumptions <span>(standard figures already filled in)</span></summary><div class="si-more-body"></div>';
+  var mb = more.querySelector(".si-more-body");
+  var GROUPS = [
+    ["Purchase costs", ["sdltAuto","nonRes","sdltOvOn","sdltOv","lrAuto","lrOvOn","lrOv","sourceFee","spvSetup"]],
+    ["Works and holding costs", ["contig","furnish","holdOn","holdMonths","councilTaxMo","utilitiesMo","vacantInsMo"]],
+    ["Legal fees and compliance", ["legalBuy","legalRefi","gas","eicr","epc","alarms","tenantFind","licOn","licFee","licYears"]],
+    ["Bridging loan", ["brBasis","brLtv","brLoan","brRate","brTerm","brIntType","brArr","brExit","brBroker","brVal","brLegal","brFeesAdded"]],
+    ["Mortgage", ["loanBasis","prodFee","prodFeeUnit","prodFeePay","broker","valuation","refiVal","term","refiTerm","repay","refiRepay","fixedYears","ercPct"]],
+    ["Running costs (OPEX)", ["voidPct","mgmt","mgmtVat","maint","ins","service","complAnnual","other","rgiOn","rgiAnnual"]],
+    ["Lender checks", ["stress","icrMin"]],
+    ["Comparables settings", []]
+  ];
+  var placed = [];
+  function isPlaced(f){ return f.closest("#simpleInputs") && !f.closest(".si-more"); }
+  GROUPS.forEach(function(g){
+    var sec = document.createElement("div"); sec.className = "si-group";
+    sec.innerHTML = '<h4>'+g[0]+'</h4><div class="grid si-grid"></div>';
+    var grid = sec.querySelector(".grid");
+    if(g[0]==="Comparables settings"){
+      sec.classList.add("si-cmp-settings");
+      grid.remove();
+      if(cmpPanel){ sec.appendChild(cmpPanel); }
+    } else {
+      g[1].forEach(function(k){
+        allFields.forEach(function(f){ var i = f.querySelector('[data-k="'+k+'"], [data-tog="'+k+'"]'); if(i && !isPlaced(f) && placed.indexOf(f)<0){ placed.push(f); f.classList.remove("adjust-field"); grid.appendChild(f); } });
+      });
+    }
+    mb.appendChild(sec);
+  });
+  // anything left over
+  var rest = document.createElement("div"); rest.className = "si-group"; rest.innerHTML = '<h4>Other</h4><div class="grid si-grid"></div>';
+  allFields.forEach(function(f){ if(!isPlaced(f) && placed.indexOf(f)<0 && !f.closest("#compsPanel")){ placed.push(f); f.classList.remove("adjust-field"); rest.querySelector(".grid").appendChild(f); } });
+  if(rest.querySelector(".grid").children.length) mb.insertBefore(rest, mb.querySelector(".si-cmp-settings"));
+  wrap.appendChild(more);
+
+  host.insertBefore(wrap, host.firstChild);
+  // hide old structure left behind
+  groups.forEach(function(g){ g.classList.add("si-old"); });
+  var jl = host.querySelector(".jump-list"); if(jl) jl.classList.add("si-old");
+
+  // comparables drawer
+  if(cmpPanel && !document.getElementById("siCompsDlg")){
+    var dlg = document.createElement("dialog"); dlg.id = "siCompsDlg"; dlg.className = "si-drawer";
+    dlg.innerHTML = '<div class="si-drawer-head"><h3>Comparables</h3><button type="button" class="btn ghost small" id="siCompsClose">Close</button></div><div class="si-drawer-body" id="siCompsBody"></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click", function(e){ if(e.target===dlg || e.target.closest("#siCompsClose")) dlg.close(); });
+  }
+  SI.built = true;
+  syncSimpleInputs();
+}
+function syncSimpleInputs(){
+  if(!SI.built) return;
+  var s1f = document.querySelector("#simpleInputs .si-step .si-fields");
+  var addr = document.getElementById("cmp_address"), pc = document.getElementById("cmp_postcode");
+  if(s1f && addr && !s1f.contains(addr)){ var af = addr.closest(".f"); af.classList.add("si-main"); s1f.insertBefore(af, s1f.firstChild); }
+  if(s1f && pc && !s1f.contains(pc)){ var pf2 = pc.closest(".f"); pf2.classList.add("si-main"); var af2 = document.getElementById("cmp_address"); s1f.insertBefore(pf2, af2 ? af2.closest(".f").nextSibling : s1f.firstChild); }
+  var re = document.getElementById("rentEst");
+  var rf = siField("rent");
+  if(re && rf && re.previousElementSibling !== rf) rf.parentNode.insertBefore(re, rf.nextSibling);
+  renderInputsLive();
+}
+function openCompsDrawer(){
+  var dlg = document.getElementById("siCompsDlg"), panel = document.getElementById("compsPanel"); if(!dlg || !panel) return;
+  document.getElementById("siCompsBody").appendChild(panel);
+  panel.classList.add("in-drawer");
+  if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+}
+function closeCompsDrawer(){
+  var dlg = document.getElementById("siCompsDlg"), panel = document.getElementById("compsPanel"); if(!dlg || !panel) return;
+  var sec = document.querySelector("#siMore .si-cmp-settings"); if(sec && panel.parentNode !== sec) sec.appendChild(panel);
+  panel.classList.remove("in-drawer");
+}
+document.addEventListener("click", function(e){
+  if(e.target.closest && e.target.closest("#siFindComps")){ openCompsDrawer(); }
+  if(e.target.closest && e.target.closest("#cmpUseGdv")){ setTimeout(function(){ var d = document.getElementById("siCompsDlg"); if(d && d.open) d.close(); }, 50); }
+}, false);
+(function(){ var d0 = null; document.addEventListener("close", function(e){ if(e.target && e.target.id==="siCompsDlg") closeCompsDrawer(); }, true); })();
+
+/* live results panel (desktop) */
+function renderInputsLive(){
+  var col = document.getElementById("summaryCol"); if(!col) return;
+  var box = document.getElementById("inputsLive");
+  if(!box){ box = document.createElement("div"); box.id = "inputsLive"; box.className = "inputs-live"; col.appendChild(box); }
+  var r;
+  try{ r = compute(S); }catch(e){ return; }
+  var b; try{ b = blendedCalc(S, r); }catch(e){ b = {blended:NaN}; }
+  var ce = capitalEmployed(r);
+  var roi = roiAllIn(S, r);
+  var roce = ce>0 ? propNetAnnual(S, r)/ce*100 : NaN;
+  function pc(v){ return isFinite(v) ? pct(v) : "–"; }
+  function row(k, v, cls){ return '<div class="il-row'+(cls?" "+cls:"")+'"><span class="k">'+k+'</span><span class="v num'+(typeof v==="number" && v<0?" neg":"")+'">'+(typeof v==="number"?gbp(v):v)+'</span></div>'; }
+  box.innerHTML = '<div class="il-h">Live results</div>'+
+    row("Cash required", r.totalCashIn)+
+    row("Capital employed", ce)+
+    row("ROI", pc(roi))+
+    row("ROCE", pc(roce))+
+    row("Blended return", pc(b.blended))+
+    row("Monthly cash flow", r.netMonthly, "il-last")+
+    '<div class="il-s">Monthly cash flow is after OPEX and mortgage.</div>';
+}
+(function(){
+  try{ buildSimpleInputs(); }catch(e){ console.warn(e); }
+  var rf0 = refresh;
+  refresh = function(){ var x = rf0.apply(this, arguments); try{ syncSimpleInputs(); }catch(e){} return x; };
+  try{ syncSimpleInputs(); }catch(e){}
 })();
 
 })();
