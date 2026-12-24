@@ -1529,6 +1529,20 @@ table.pcd-table tbody tr.map-sel{background:var(--gold-soft)}
 #mapLegend.map-legend{flex-direction:column;align-items:flex-start;gap:4px}
 #mapLegend .heat-ends{order:2;flex-basis:auto}
 #mapLegend .lg-basis{order:3;flex-basis:auto}
+
+/* Heat map polish: quieter district dots, clearer scale, no duplicate council colour controls */
+.pcd-dot{width:6px;height:6px;margin:4px;border:1px solid rgba(20,30,36,.75);box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+#pane_areas .areas-controls .f:has([data-basis]){display:none}
+#pane_areas .legend{display:none}
+#mapLegend .heat-scale{width:260px}
+#mapLegend .heat-ends{width:260px}
+.leaflet-tooltip.pcd-lbl{background:rgba(29,44,51,.82);color:#F2F4F8;border:0;box-shadow:none;font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:1px 4px;border-radius:3px}
+.leaflet-tooltip.pcd-lbl:before{display:none}
+@media (max-width:639px){
+  #mapLegend .heat-scale,#mapLegend .heat-ends{width:min(300px,100%)}
+  #mapLegend .heat-ends{display:flex;justify-content:space-between}
+  .pcd-dot{width:5px;height:5px;margin:4.5px}
+}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -5605,8 +5619,11 @@ function renderInputsLive(){
       if(v >= a2) return 0.5 + 0.25*(v-a2)/Math.max(g2-a2, 0.01);
       return Math.max(0, 0.5 - 0.5*(a2-v)/Math.max(3, g2-a2));
     }
-    var r = range(mode==="yield" ? "yield" : "median");
-    return r[1]===r[0] ? 0.5 : (v-r[0])/(r[1]-r[0]);
+    var key = mode==="yield" ? "yield" : "median";
+    var vs = PCD.districts.map(function(d){ return d[key]; }).filter(isNum).sort(function(a,b){ return a-b; });
+    var lo = vs[Math.floor((vs.length-1)*0.05)], hi = vs[Math.ceil((vs.length-1)*0.95)];
+    if(hi===lo) return 0.5;
+    return Math.max(0, Math.min(1, (v-lo)/(hi-lo)));
   }
   function colourOf(d){
     var t = tOf(d); if(t==null) return [138,151,156];
@@ -5642,7 +5659,13 @@ function renderInputsLive(){
       var mc = mask.getContext("2d"); mc.setTransform(dpr,0,0,dpr,0,0);
       var col = document.createElement("canvas"); col.width=c.width; col.height=c.height;
       var cc = col.getContext("2d"); cc.setTransform(dpr,0,0,dpr,0,0);
-      PCD.districts.forEach(function(d){
+      var order = PCD.districts.slice().sort(function(a,b){
+        var ta = tOf(a), tb = tOf(b);
+        if(ta==null) return -1; if(tb==null) return 1;
+        var seq = mode==="yield" || mode==="median";
+        return seq ? ta-tb : Math.abs(ta-0.5)-Math.abs(tb-0.5);
+      });
+      order.forEach(function(d){
         var t = tOf(d); if(t==null) return;
         var p = map.latLngToContainerPoint([d.lat, d.lng]);
         if(p.x < -radius || p.y < -radius || p.x > size.x+radius || p.y > size.y+radius) return;
@@ -5698,7 +5721,7 @@ function renderInputsLive(){
     if(!pcdLayer) pcdLayer = L.layerGroup().addTo(areaMap);
     pcdLayer.clearLayers();
     var z = areaMap.getZoom();
-    var showLabels = labelsOn && z >= (areaMap._pcdLabelZoom || 0);
+    var showLabels = labelsOn;
     PCD.districts.forEach(function(d){
       var rgb = colourOf(d);
       var m = L.marker([d.lat, d.lng], {keyboard:true, title:d.pc+" "+d.town, riseOnHover:true,
@@ -5726,7 +5749,8 @@ function renderInputsLive(){
     if(!pcdLayer) return;
     var items = [];
     pcdLayer.eachLayer(function(m){ var tip = m.getTooltip(); var e = tip && tip.getElement(); if(e) items.push({m:m, e:e}); });
-    items.sort(function(a,b){ return (b.m._pc===pcdSel) - (a.m._pc===pcdSel); });
+    var nOf = {}; PCD.districts.forEach(function(d){ nOf[d.pc] = d.n; });
+    items.sort(function(a,b){ return ((b.m._pc===pcdSel) - (a.m._pc===pcdSel)) || ((nOf[b.m._pc]||0) - (nOf[a.m._pc]||0)); });
     var placed = [];
     items.forEach(function(o){
       o.e.style.removeProperty("visibility"); o.e.style.removeProperty("opacity");
@@ -5745,7 +5769,7 @@ function renderInputsLive(){
     var ends;
     if(mode==="yoy") ends = ["Falls","Around "+num(areaCfg.aPrice)+"%","+"+num(areaCfg.gPrice)+"% or more"];
     else if(mode==="rent") ends = ["Falls","Around "+num(areaCfg.aRent)+"%","+"+num(areaCfg.gRent)+"% or more"];
-    else { var r = range(mode); var f = mode==="yield" ? pcAbs : gbp0; ends = [f(r[0]), f((r[0]+r[1])/2), f(r[1])]; }
+    else { var vs2 = PCD.districts.map(function(d){ return d[mode]; }).filter(isNum).sort(function(a,b){ return a-b; }); var lo2 = vs2[Math.floor((vs2.length-1)*0.05)], hi2 = vs2[Math.ceil((vs2.length-1)*0.95)]; var f = mode==="yield" ? pcAbs : gbp0; ends = [f(lo2)+" or less", f((lo2+hi2)/2), f(hi2)+" or more"]; }
     var basis = mode==="yoy" ? "Median sold price change, "+windowText(PCD.recent)+" vs "+windowText(PCD.prior)+" (HM Land Registry Price Paid Data), by postcode district"
       : mode==="yield" ? "Indicative gross yield: council average rent (ONS PIPR, Nov 2026) &times; 12 &divide; district median sold price"
       : mode==="median" ? "Median sold price, "+windowText(PCD.recent)+" (HM Land Registry Price Paid Data), by postcode district"
@@ -5823,7 +5847,7 @@ function renderInputsLive(){
     if(tr && PCD){
       select(tr.dataset.pc, false);
       var d = PCD.districts.filter(function(x){ return x.pc===tr.dataset.pc; })[0];
-      if(d && areaMap) areaMap.panTo([d.lat, d.lng]);
+      if(d && areaMap && !areaMap.getBounds().pad(-0.08).contains([d.lat, d.lng])) areaMap.panTo([d.lat, d.lng]);
     }
   });
   document.addEventListener("change", function(e){ if(e.target.id==="pcdCouncil"){ filterCouncil = e.target.value; renderTable(); } });
