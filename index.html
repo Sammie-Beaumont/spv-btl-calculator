@@ -4872,7 +4872,7 @@ function buildSimpleInputs(){
       if(cmpPanel){ sec.appendChild(cmpPanel); }
     } else {
       g[1].forEach(function(k){
-        allFields.forEach(function(f){ var i = f.querySelector('[data-k="'+k+'"], [data-tog="'+k+'"]'); if(i && !isPlaced(f) && placed.indexOf(f)<0){ placed.push(f); f.classList.remove("adjust-field"); grid.appendChild(f); } });
+        allFields.forEach(function(f){ var i = f.querySelector('[data-k="'+k+'"], [data-tog="'+k+'"], #in_'+k); if(i && !isPlaced(f) && placed.indexOf(f)<0){ placed.push(f); f.classList.remove("adjust-field"); grid.appendChild(f); } });
       });
     }
     mb.appendChild(sec);
