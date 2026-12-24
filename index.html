@@ -1293,6 +1293,8 @@ details.summary-more>summary{flex-wrap:wrap}
 .summary-results > .panel:has(#donut){grid-column:1/-1}
 .summary-results .donut-wrap{grid-template-columns:minmax(280px,420px) minmax(280px,560px);justify-content:center}
 @media (max-width:760px){ .summary-results .donut-wrap{grid-template-columns:1fr} }
+
+@media (max-width:639px){ .map-legend{bottom:auto;top:10px;left:auto;right:10px} }
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -3455,7 +3457,8 @@ function areaSource(x){
 function renderAreas(){
   var box = el("areasBody"); if(!box) return;
   if(areaState!=="ok"){ box.innerHTML = '<div class="empty areas-empty">Area data loading soon</div>'; return; }
-  var act = document.activeElement, keep = act && box.contains(act) && act.dataset && act.dataset.area ? act.dataset.area : null;
+  var act = document.activeElement, keep = act && act.dataset && act.dataset.area && (box.contains(act) || (document.getElementById("areasControlsHost")||box).contains(act)) ? act.dataset.area : null;
+  var keepY = window.scrollY;
   var rows = areaData.areas.slice();
   var k = areaSort.k, dir = areaSort.dir;
   function isBench(x){ return /benchmark/i.test(x.name||"") || /^E12/.test(x.la||"") || /regional benchmark/i.test(x.notes||""); }
@@ -3494,8 +3497,9 @@ function renderAreas(){
   areaData.areas.forEach(function(x){ if(x.price_month) pm[x.price_month]=1; if(x.rent_month) rm[x.rent_month]=1; });
   h += '<p class="note areas-foot">House prices: UK House Price Index, '+Object.keys(pm).map(monthLabel).join(", ")+'. Rents: ONS Price Index of Private Rents, '+Object.keys(rm).map(monthLabel).join(", ")+'. '+(areaData.updated?"Updated "+esc(areaData.updated)+". ":"")+(srcs.length?"Sources: "+srcs.map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'; }).join(", ")+".":"")+'</p>';
   box.innerHTML = h;
-  if(keep){ var n = box.querySelector('[data-area="'+keep+'"]'); if(n) n.focus(); }
   areasAfterRender();
+  if(keep){ var n = document.querySelector('[data-area="'+keep+'"]'); if(n){ try{ n.focus({preventScroll:true}); }catch(x){ n.focus(); } } if(Math.abs(window.scrollY-keepY)>1) window.scrollTo(0, keepY); }
+
 }
 function bindAreas(){
   var box = el("areasBody"); if(!box) return;
@@ -4034,6 +4038,7 @@ function ensureMapDom(){
 function moveControls(){
   var host = document.getElementById("areasControlsHost"), body = el("areasBody"); if(!host || !body) return;
   var c = body.querySelector(".areas-controls"), l = body.querySelector(".legend");
+  if(!c && !l) return;
   host.innerHTML = "";
   if(c) host.appendChild(c);
   if(l) host.appendChild(l);
@@ -4101,6 +4106,7 @@ function initAreaMap(){
         layer.on("mouseover", function(){ layer.setStyle(styleFor(code, true)); });
         layer.on("mouseout", function(){ layer.setStyle(styleFor(code, false)); });
         layer.on("click", function(){ areaSelCode = code; restyleAreas(); markTableSelection(); if(x) layer.bindPopup(areaPopupHtml(x), {className:"area-popup", maxWidth:280});
+          if(x && !layer.isPopupOpen()) layer.openPopup();
           var row = document.querySelector('#areasBody tr[data-code="'+code+'"]'); if(row) row.classList.add("map-sel"); });
       }
     }).addTo(areaMap);
