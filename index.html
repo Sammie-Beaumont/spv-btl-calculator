@@ -190,9 +190,88 @@ table.sens th,table.sens td{padding-left:5px;padding-right:5px}
   table.dl th, table.dl td, table.sens th, table.sens td{padding-left:4px;padding-right:4px;font-size:12.5px}
   table.sens th{white-space:normal}
 }
+
+/* ===== v3 tabs ===== */
+.tabs{background:var(--brand);border-top:1px solid rgba(255,255,255,.08)}
+.tabs-in{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs [role="tab"]{appearance:none;border:0;background:transparent;color:rgba(242,244,248,.72);font-size:14.5px;font-weight:600;padding:11px 14px 10px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.tabs [role="tab"]:hover{color:#fff}
+.tabs [role="tab"][aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+.tabs [role="tab"]:focus-visible{outline-offset:-3px}
+.tabs svg{display:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lg{display:inline}
+
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pane[hidden]{display:none!important}
+main{display:block}
+
+.subtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:0 1 170px;appearance:none;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14.5px;padding:10px 8px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.subtabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.igroup{display:flex;flex-direction:column;gap:12px}
+body[data-sub="purchase"] .igroup:not([data-igroup="purchase"]),
+body[data-sub="finance"] .igroup:not([data-igroup="finance"]),
+body[data-sub="running"] .igroup:not([data-igroup="running"]),
+body[data-sub="exit"] .igroup:not([data-igroup="exit"]){display:none}
+.inputs{display:flex;flex-direction:column;gap:12px;min-width:0}
+.deal-grid{display:flex;flex-direction:column;gap:12px}
+.subnav{display:flex;justify-content:space-between;gap:10px;margin-top:2px}
+.subnav .btn{padding:10px 16px}
+.subnav #subNext{margin-left:auto}
+.hero-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:transparent;border:0;color:var(--gold-2);font-weight:600;font-size:13.5px;padding:0;cursor:pointer}
+
+details.sec>summary{cursor:default;pointer-events:none}
+details.sec>summary::after{display:none}
+
+.records{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.rec-head{padding:16px 18px 0}
+.rec-head h2{margin:0;font-size:17px}
+.rec-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px 64px;color:var(--muted)}
+.rec-empty svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round}
+.rec-empty p{margin:0;font-size:14.5px}
+body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:none}
+
+@media (min-width:980px){
+  .tabs-in{padding:0 18px}
+  main{display:block;padding-top:16px}
+  .deal-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+  .summary-col{align-self:stretch}
+  .summary-col .hero{position:sticky;top:126px}
+  .summary-col .hero-grid{grid-template-columns:1fr 1fr}
+  .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .results .wide{grid-column:1/-1}
+  .partner-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .subnav{display:none}
+  .hero-link{display:none}
+}
+@media (max-width:979px){
+  .top{position:static}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+  .tabs-in{padding:0 2px env(safe-area-inset-bottom);overflow:visible}
+  .tabs [role="tab"]{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:11px;padding:7px 1px 6px;border-bottom:0;border-top:3px solid transparent;justify-content:center}
+  .tabs [role="tab"][aria-selected="true"]{border-top-color:var(--gold);border-bottom-color:transparent}
+  .tabs svg{display:block}
+  .tabs [role="tab"] span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .lg{display:none}
+  .mobile-bar{bottom:calc(55px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);padding-bottom:7px}
+  .mobile-bar .v{font-size:15px}
+  footer{padding-bottom:150px}
+  .toast{bottom:124px}
+  body[data-tab="records"] footer{padding-bottom:90px}
+  main{padding-top:12px}
+}
+
+#pane_results > .summary-col .hero{border-radius:10px}
+#pane_results .hero-link{display:none}
+@media (min-width:980px){
+  #pane_results > .summary-col .hero{position:static}
+  #pane_results > .summary-col .hero-grid{grid-template-columns:repeat(5,1fr)}
+}
 </style>
 </head>
-<body class="mode-btl">
+<body class="mode-btl" data-tab="deal">
 <header class="top">
   <div class="top-in">
     <div class="brand"><b>SPV BTL &amp; Turnkey Calculator</b><small>Founder A (Sammie) &amp; Founder B (Daniel)</small><i></i></div>
@@ -202,6 +281,16 @@ table.sens th,table.sens td{padding-left:5px;padding-right:5px}
       <button class="btn ghost small" id="btnReset" type="button">Reset</button>
     </div>
   </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+    <div class="tabs-in">
+      <button type="button" role="tab" id="tab_deal" data-tab="deal" aria-controls="pane_deal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg><span>Deal</span></button>
+      <button type="button" role="tab" id="tab_results" data-tab="results" aria-controls="pane_results" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Results</span></button>
+      <button type="button" role="tab" id="tab_partners" data-tab="partners" aria-controls="pane_partners" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6 0 4.6 1.5 5.3 4.3"/></svg><span>Partners</span></button>
+      <button type="button" role="tab" id="tab_proj" data-tab="proj" aria-controls="pane_proj" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></svg><span>Projections</span></button>
+      <button type="button" role="tab" id="tab_saved" data-tab="saved" aria-controls="pane_saved" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved<span class="lg"> deals</span></span></button>
+      <button type="button" role="tab" id="tab_records" data-tab="records" aria-controls="pane_records" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H9l2 2h7.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/></svg><span>Records</span></button>
+    </div>
+  </nav>
 </header>
 <div class="modebar">
   <div class="seg" role="group" aria-label="Deal mode">
@@ -211,62 +300,104 @@ table.sens th,table.sens td{padding-left:5px;padding-right:5px}
 </div>
 
 <main>
-  <div class="summary-col" id="summaryCol">
-    <div class="hero" id="summaryPanel">
-      <div class="dealrow"><label for="dealName">Deal</label><input id="dealName" type="text" value="Untitled deal" maxlength="80" autocomplete="off"></div>
-      <div class="k" id="heroK">Total cash required</div>
-      <div class="big num" id="heroV">&ndash;</div>
-      <div class="hero-grid">
-        <div><div class="k">Monthly net cashflow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s num" id="kMonthlyPost"></div></div>
-        <div><div class="k">Annual net cashflow</div><div class="v num" id="kAnnual">&ndash;</div><div class="s num" id="kAnnualPost"></div></div>
-        <div><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
-        <div><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
-        <div><div class="k">Cash-on-cash ROI</div><div class="v num" id="kRoe">&ndash;</div><div class="s num" id="kRoeS">pre-tax</div></div>
-        <div class="refi-only"><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
-        <div class="refi-only"><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
-        <div class="refi-only"><div class="k" id="kPostRoiK">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
-        <div><div class="k" id="kLoanK">Mortgage</div><div class="v num" id="kLoan">&ndash;</div><div class="s num" id="kLoanS"></div></div>
-        <div><div class="k">Monthly mortgage payment</div><div class="v num" id="kPay">&ndash;</div><div class="s num" id="kPayS"></div></div>
-      </div>
-      <div class="hero-foot">
-        <span>Lender ICR stress test</span><span class="pill" id="icrPill">&ndash;</span>
-        <div class="founders"><span>Sammie <b class="num" id="fA">&ndash;</b></span><span>Daniel <b class="num" id="fB">&ndash;</b></span></div>
+  <section class="pane" id="pane_deal" role="tabpanel" aria-labelledby="tab_deal" data-pane="deal">
+    <div class="subtabs" role="group" aria-label="Deal sections">
+      <button type="button" data-sub="purchase" aria-pressed="true">Purchase</button>
+      <button type="button" data-sub="finance" aria-pressed="false">Finance</button>
+      <button type="button" data-sub="running" aria-pressed="false">Running costs</button>
+      <button type="button" data-sub="exit" aria-pressed="false">Exit</button>
+    </div>
+    <div class="deal-grid">
+      <div class="inputs" id="inputs"></div>
+      <div class="summary-col" id="summaryCol">
+        <div class="hero" id="summaryPanel">
+          <div class="dealrow"><label for="dealName">Deal</label><input id="dealName" type="text" value="Untitled deal" maxlength="80" autocomplete="off"></div>
+          <div class="k" id="heroK">Total cash required</div>
+          <div class="big num" id="heroV">&ndash;</div>
+          <div class="hero-grid">
+            <div><div class="k">Monthly net cashflow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s num" id="kMonthlyPost"></div></div>
+            <div><div class="k">Annual net cashflow</div><div class="v num" id="kAnnual">&ndash;</div><div class="s num" id="kAnnualPost"></div></div>
+            <div><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
+            <div><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
+            <div><div class="k">Cash-on-cash ROI</div><div class="v num" id="kRoe">&ndash;</div><div class="s num" id="kRoeS">pre-tax</div></div>
+            <div class="refi-only"><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
+            <div class="refi-only"><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
+            <div class="refi-only"><div class="k" id="kPostRoiK">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
+            <div><div class="k" id="kLoanK">Mortgage</div><div class="v num" id="kLoan">&ndash;</div><div class="s num" id="kLoanS"></div></div>
+            <div><div class="k">Monthly mortgage payment</div><div class="v num" id="kPay">&ndash;</div><div class="s num" id="kPayS"></div></div>
+          </div>
+          <div class="hero-foot">
+            <span>Lender ICR stress test</span><span class="pill" id="icrPill">&ndash;</span>
+            <div class="founders"><span>Sammie <b class="num" id="fA">&ndash;</b></span><span>Daniel <b class="num" id="fB">&ndash;</b></span></div>
+          </div>
+          <button type="button" class="hero-link" data-goto="results">See full results <span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
     </div>
-  </div>
+    <div class="subnav">
+      <button type="button" class="btn ghost" id="subPrev" data-step="-1">&larr; <span>Previous</span></button>
+      <button type="button" class="btn" id="subNext" data-step="1"><span>Next: Finance</span> &rarr;</button>
+    </div>
+  </section>
 
-  <div class="inputs" id="inputs"></div>
+  <section class="pane" id="pane_results" role="tabpanel" aria-labelledby="tab_results" data-pane="results" hidden>
+    <div class="results" id="results">
+      <section class="panel"><div class="ph"><h3>Upfront cost breakdown</h3><span class="sub num" id="breakSub"></span></div><div class="pb"><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donutLegend"></div></div></div></section>
+      <section class="panel"><div class="ph"><h3>Cash required</h3><span class="sub" id="cashSub"></span></div><div class="pb tbl-wrap"><table id="cashTable"></table></div></section>
+      <section class="panel"><div class="ph"><h3>Monthly cashflow breakdown</h3><span class="sub" id="cfSub"></span></div><div class="pb tbl-wrap"><table id="cfTable"></table></div></section>
+      <section class="panel"><div class="ph"><h3>Lender ICR stress test</h3><span class="pill" id="icrPill2">&ndash;</span></div><div class="pb tbl-wrap"><table id="icrTable"></table><p class="note">ICR = annual rent &divide; stressed annual interest. Pass at or above the minimum; borderline within 5 percentage points below it.</p></div></section>
+      <section class="panel wide"><div class="ph"><h3>Exit estimate</h3><span class="sub" id="exitSub"></span></div><div class="pb tbl-wrap"><table id="exitTable"></table><p class="note">Estimate only. Sale price grows from the starting value at the annual capital growth rate unless overridden. Gain for Corporation Tax = sale price &minus; selling costs &minus; purchase price &minus; SDLT &minus; Land Registry &minus; purchase legals &minus; works. Taxed at the Corporation Tax setting, assuming the gain is the company&rsquo;s only profit that year.</p></div></section>
+    </div>
+  </section>
 
-  <div class="results" id="results">
-    <section class="panel"><div class="ph"><h3>Upfront cost breakdown</h3><span class="sub num" id="breakSub"></span></div><div class="pb"><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donutLegend"></div></div></div></section>
-    <section class="panel"><div class="ph"><h3>Cash required</h3><span class="sub" id="cashSub"></span></div><div class="pb tbl-wrap"><table id="cashTable"></table></div></section>
-    <section class="panel"><div class="ph"><h3>Directors&rsquo; loan split</h3><span class="sub" id="dlSub"></span></div><div class="pb tbl-wrap"><table id="dlTable" class="dl"></table><p class="note">Payback is each director&rsquo;s loan divided by that founder&rsquo;s share of the SPV&rsquo;s annual post-Corporation Tax cashflow.</p></div></section>
-    <section class="panel"><div class="ph"><h3>Lender ICR stress test</h3><span class="pill" id="icrPill2">&ndash;</span></div><div class="pb tbl-wrap"><table id="icrTable"></table><p class="note">ICR = annual rent &divide; stressed annual interest. Pass at or above the minimum; borderline within 5 percentage points below it.</p></div></section>
-    <section class="panel"><div class="ph"><h3>Interest rate sensitivity</h3><span class="sub">monthly net cashflow</span></div><div class="pb tbl-wrap"><table id="sensTable" class="sens"></table></div></section>
-    <section class="panel"><div class="ph"><h3>Monthly cashflow breakdown</h3><span class="sub" id="cfSub"></span></div><div class="pb tbl-wrap"><table id="cfTable"></table></div></section>
-    <section class="panel wide"><div class="ph"><h3>Extraction estimate</h3><span class="sub">after directors&rsquo; loans are repaid</span></div><div class="pb tbl-wrap"><table id="divTable"></table><p class="note" id="divNote"></p></div></section>
-    <section class="panel wide"><div class="ph"><h3>Exit estimate</h3><span class="sub" id="exitSub"></span></div><div class="pb tbl-wrap"><table id="exitTable"></table><p class="note">Estimate only. Sale price grows from the starting value at the annual capital growth rate unless overridden. Gain for Corporation Tax = sale price &minus; selling costs &minus; purchase price &minus; SDLT &minus; Land Registry &minus; purchase legals &minus; works. Taxed at the Corporation Tax setting, assuming the gain is the company&rsquo;s only profit that year.</p></div></section>
-    <section class="panel wide">
-      <div class="ph"><h3>10-year projection</h3><span class="sub">cumulative net cashflow and equity</span></div>
-      <div class="pb">
-        <div class="proj-inputs">
-          <div class="f"><label for="capGrowth">Annual capital growth</label><div class="inp"><input id="capGrowth" data-k="capGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
-          <div class="f"><label for="rentGrowth">Annual rent growth</label><div class="inp"><input id="rentGrowth" data-k="rentGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
+  <section class="pane" id="pane_partners" role="tabpanel" aria-labelledby="tab_partners" data-pane="partners" hidden>
+    <div class="inputs partner-inputs" id="partnerInputs"></div>
+    <div class="results">
+      <section class="panel"><div class="ph"><h3>Directors&rsquo; loan split</h3><span class="sub" id="dlSub"></span></div><div class="pb tbl-wrap"><table id="dlTable" class="dl"></table><p class="note">Payback is each director&rsquo;s loan divided by that founder&rsquo;s share of the SPV&rsquo;s annual post-Corporation Tax cashflow.</p></div></section>
+      <section class="panel"><div class="ph"><h3>Extraction estimate</h3><span class="sub">after directors&rsquo; loans are repaid</span></div><div class="pb tbl-wrap"><table id="divTable"></table><p class="note" id="divNote"></p></div></section>
+    </div>
+  </section>
+
+  <section class="pane" id="pane_proj" role="tabpanel" aria-labelledby="tab_proj" data-pane="proj" hidden>
+    <div class="results" id="projResults">
+      <section class="panel wide"><div class="ph"><h3>Interest rate sensitivity</h3><span class="sub">monthly net cashflow</span></div><div class="pb tbl-wrap"><table id="sensTable" class="sens"></table></div></section>
+      <section class="panel wide">
+        <div class="ph"><h3>10-year projection</h3><span class="sub">cumulative net cashflow and equity</span></div>
+        <div class="pb">
+          <div class="proj-inputs">
+            <div class="f"><label for="capGrowth">Annual capital growth</label><div class="inp"><input id="capGrowth" data-k="capGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
+            <div class="f"><label for="rentGrowth">Annual rent growth</label><div class="inp"><input id="rentGrowth" data-k="rentGrowth" inputmode="decimal"><span class="post">% / yr</span></div></div>
+          </div>
+          <div class="chart-legend"><span><i style="background:#1D2C33"></i>Cumulative net cashflow (post-tax)</span><span><i style="background:#B08D57"></i>Equity (value less loan)</span><span><i style="background:#5F717A"></i>Equity + cumulative cashflow</span></div>
+          <div id="projChart"></div>
+          <div class="tbl-wrap" style="margin-top:8px"><table id="projTable"></table></div>
         </div>
-        <div class="chart-legend"><span><i style="background:#1D2C33"></i>Cumulative net cashflow (post-tax)</span><span><i style="background:#B08D57"></i>Equity (value less loan)</span><span><i style="background:#5F717A"></i>Equity + cumulative cashflow</span></div>
-        <div id="projChart"></div>
-        <div class="tbl-wrap" style="margin-top:8px"><table id="projTable"></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="pane" id="pane_saved" role="tabpanel" aria-labelledby="tab_saved" data-pane="saved" hidden>
+    <div class="results">
+      <section class="panel wide" id="savedSection">
+        <div class="ph"><h3>Saved deals &amp; comparison</h3><span class="sub">stored in this browser only</span></div>
+        <div class="pb">
+          <div id="savedList"></div>
+          <div class="rowbtns"><button class="btn ghost small" id="btnCompare" type="button">Compare selected</button><button class="btn ghost small" id="btnCsv" type="button">Export comparison (CSV)</button></div>
+          <div class="tbl-wrap" id="compareWrap" style="margin-top:12px" hidden><table class="cmp" id="compareTable"></table></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="pane" id="pane_records" role="tabpanel" aria-labelledby="tab_records" data-pane="records" hidden>
+    <div class="records">
+      <div class="rec-head"><h2>SPV records</h2></div>
+      <div class="rec-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H9l2 2h7.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/></svg>
+        <p>No records yet</p>
       </div>
-    </section>
-    <section class="panel wide" id="savedSection">
-      <div class="ph"><h3>Saved deals &amp; comparison</h3><span class="sub">stored in this browser only</span></div>
-      <div class="pb">
-        <div id="savedList"></div>
-        <div class="rowbtns"><button class="btn ghost small" id="btnCompare" type="button">Compare selected</button><button class="btn ghost small" id="btnCsv" type="button">Export comparison (CSV)</button></div>
-        <div class="tbl-wrap" id="compareWrap" style="margin-top:12px" hidden><table class="cmp" id="compareTable"></table></div>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer>Illustrative estimates only, based on standard England &amp; Northern Ireland rates for a UK limited company; not legal, tax or financial advice. Verify all figures with your accountant and broker.</footer>
@@ -788,13 +919,73 @@ var SECTIONS = [
   ], note:"Early repayment charge and fixed period are set in the Mortgage section. Capital growth is set under the 10-year projection."}
 ];
 
+var SEC_GROUP = {purchase:"purchase", works:"purchase", fees:"purchase", bridge:"finance", mort:"finance", running:"running", exit:"exit", spv:"partners", extract:"partners"};
 function buildForm(){
-  el("inputs").innerHTML = SECTIONS.map(function(sec){
-    return '<details class="sec" id="sec_'+sec.id+'"'+(sec.open?" open":"")+'><summary><span class="t">'+sec.title+'</span><span class="sub num" id="'+sec.sub+'"></span></summary><div class="sec-body"><div class="grid">'+
+  var html = {purchase:"", finance:"", running:"", exit:"", partners:""};
+  SECTIONS.forEach(function(sec){
+    html[SEC_GROUP[sec.id]] += '<details class="sec" id="sec_'+sec.id+'" open><summary><span class="t">'+sec.title+'</span><span class="sub num" id="'+sec.sub+'"></span></summary><div class="sec-body"><div class="grid">'+
       sec.fields.map(fieldHtml).join("") +
       (sec.line ? '<div class="calc-line" id="'+sec.line+'"></div>' : "") +
       '</div>' + (sec.note ? '<p class="note">'+esc(sec.note)+'</p>' : "") + '</div></details>';
-  }).join("");
+  });
+  el("inputs").innerHTML = ["purchase","finance","running","exit"].map(function(g){ return '<div class="igroup" data-igroup="'+g+'">'+html[g]+'</div>'; }).join("");
+  el("partnerInputs").innerHTML = html.partners;
+}
+
+/* ================= tabs ================= */
+var TABS = ["deal","results","partners","proj","saved","records"];
+var SUBS = [["purchase","Purchase"],["finance","Finance"],["running","Running costs"],["exit","Exit"]];
+var curTab = "deal", curSub = "purchase";
+function setTab(t, focus){
+  if(TABS.indexOf(t)<0) t = "deal";
+  curTab = t;
+  document.body.dataset.tab = t;
+  document.querySelectorAll('#tabs [role="tab"]').forEach(function(b){
+    var on = b.dataset.tab===t;
+    b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+    if(on && focus) b.focus();
+  });
+  document.querySelectorAll(".pane").forEach(function(p){ p.hidden = p.dataset.pane!==t; });
+  try{ history.replaceState(null, "", location.pathname + location.search + (t==="deal" ? "" : "#"+t)); }catch(e){}
+  window.scrollTo(0,0);
+  layout();
+  if(t==="proj" && window.__lastResult) renderProj(window.__lastResult);
+}
+function setSub(g){
+  if(!SUBS.some(function(x){return x[0]===g;})) g = "purchase";
+  curSub = g;
+  document.body.dataset.sub = g;
+  document.querySelectorAll("[data-sub]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.sub===g)); });
+  var i = SUBS.map(function(x){return x[0];}).indexOf(g);
+  var prev = el("subPrev"), next = el("subNext");
+  prev.hidden = i===0;
+  if(i===SUBS.length-1){ next.innerHTML = '<span>See results</span> &rarr;'; next.dataset.step = "results"; }
+  else { next.innerHTML = '<span>Next: '+SUBS[i+1][1]+'</span> &rarr;'; next.dataset.step = "1"; }
+  window.scrollTo(0,0);
+}
+function bindTabs(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#tabs [role="tab"]'));
+  btns.forEach(function(b, i){
+    b.addEventListener("click", function(){ setTab(b.dataset.tab); });
+    b.addEventListener("keydown", function(e){
+      var n = null;
+      if(e.key==="ArrowRight") n = (i+1)%btns.length;
+      else if(e.key==="ArrowLeft") n = (i-1+btns.length)%btns.length;
+      else if(e.key==="Home") n = 0;
+      else if(e.key==="End") n = btns.length-1;
+      if(n!=null){ e.preventDefault(); setTab(btns[n].dataset.tab, true); }
+    });
+  });
+  document.querySelectorAll("[data-sub]").forEach(function(b){ b.addEventListener("click", function(){ setSub(b.dataset.sub); }); });
+  document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.dataset.goto); }); });
+  el("subPrev").addEventListener("click", function(){
+    var i = SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i>0) setSub(SUBS[i-1][0]);
+  });
+  el("subNext").addEventListener("click", function(){
+    if(el("subNext").dataset.step==="results"){ setTab("results"); return; }
+    var i = SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i<SUBS.length-1) setSub(SUBS[i+1][0]);
+  });
+  window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if(h && h!==curTab) setTab(h); });
 }
 
 function condOk(expr, s, r){
@@ -1192,7 +1383,9 @@ function refresh(){ syncInputs(); render(); }
 
 /* ================= events ================= */
 function bindEvents(){
-  var inputs = el("inputs");
+  [el("inputs"), el("partnerInputs")].forEach(bindInputBox);
+}
+function bindInputBox(inputs){
   inputs.addEventListener("input", function(e){
     var inp = e.target; if(!inp.dataset || !inp.dataset.k || inp.type==="checkbox") return;
     S[inp.dataset.k] = num(inp.value); syncInputs(); render();
@@ -1214,6 +1407,8 @@ function bindEvents(){
       var open = box.hidden; box.hidden = !open; b.setAttribute("aria-expanded", String(open));
     }
   });
+}
+function bindEvents2(){
   ["capGrowth","rentGrowth"].forEach(function(id){
     el(id).addEventListener("input", function(){ S[id]=num(el(id).value); render(); });
     el(id).addEventListener("blur", syncInputs);
@@ -1249,7 +1444,7 @@ function bindEvents(){
     var deals = loadDeals();
     if(btn.dataset.act==="load"){
       var d = deals.filter(function(x){return x.id===id;})[0];
-      if(d){ S = dealState(d); refresh(); toast("Loaded “"+S.name+"”"); window.scrollTo({top:0,behavior:"smooth"}); }
+      if(d){ S = dealState(d); refresh(); toast("Loaded “"+S.name+"”"); setTab("deal"); }
     } else {
       saveDeals(deals.filter(function(x){return x.id!==id;}));
       compareIds = compareIds.filter(function(x){return x!==id;});
@@ -1264,23 +1459,31 @@ function bindEvents(){
   el("btnCompare").addEventListener("click", function(){ if(!compareIds.length){ toast("Tick the deals to compare"); return; } renderCompare(); });
   el("btnCsv").addEventListener("click", function(){ if(!compareIds.length){ loadDeals().forEach(function(d){ compareIds.push(d.id); }); renderSaved(); } exportCsv(); });
   var rT; window.addEventListener("resize", function(){ clearTimeout(rT); rT=setTimeout(function(){ if(window.__lastResult) renderProj(window.__lastResult); layout(); }, 120); });
+  bindTabs();
 }
 
 function layout(){
-  var col = el("summaryCol"), main = document.querySelector("main");
+  var col = el("summaryCol"), grid = document.querySelector(".deal-grid"), inputs = el("inputs");
+  if(curTab === "results"){
+    var rp = el("pane_results");
+    if(col.parentNode !== rp || rp.firstChild !== col) rp.insertBefore(col, rp.firstChild);
+    return;
+  }
   if(window.innerWidth >= 980){
-    if(col.parentNode !== main || col.nextSibling !== el("inputs")) main.insertBefore(col, el("inputs"));
+    if(col.parentNode !== grid) grid.appendChild(col);
   } else {
-    if(col.previousSibling !== el("inputs")) main.insertBefore(col, el("results"));
+    if(col.parentNode !== inputs) inputs.appendChild(col);
   }
 }
 
 /* ================= init ================= */
 buildForm();
 bindEvents();
+bindEvents2();
 var fromUrl = decodeState(location.search);
 if(fromUrl) S = fromUrl;
-layout();
+setSub("purchase");
+setTab(location.hash.slice(1) || "deal");
 refresh();
 renderSaved();
 window.SPVCalc = { compute:compute, sdlt:sdlt, landReg:landReg, corpTax:corpTax, projection:projection, exitCalc:exitCalc, encodeState:encodeState, decodeState:decodeState, bridgeOnFor:bridgeOnFor, getState:function(){return Object.assign({},S);}, defaults:DEFAULTS, short:SHORT };
