@@ -1299,6 +1299,25 @@ details.summary-more>summary{flex-wrap:wrap}
 /* portfolio per-property returns */
 .pf-card .pf-ret{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 #pfTable td{white-space:nowrap}
+
+/* declutter pass 2 */
+details.dc2{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.dc2>summary{cursor:pointer;font-size:13px;color:var(--muted,#5b6b72);list-style:none}
+details.dc2>summary::-webkit-details-marker{display:none}
+details.dc2>summary::after{content:" +";}
+details.dc2[open]>summary::after{content:" −";}
+details.dc2 .dc2-grid,details.dc2 .cmp-settings{margin-top:8px}
+details.pf-more{position:relative;border:0;margin:0;padding:0;display:inline-block}
+details.pf-more[open]>*:not(summary){display:inline-flex}
+#pfTable{font-size:13px}
+#pfTable th,#pfTable td{padding-left:6px;padding-right:6px}
+#pfListWrap .tbl-wrap{overflow-x:auto}
+@media (min-width:640px){
+  #pfListWrap .tbl-wrap{overflow-x:auto}
+  #pfTable .acts{flex-direction:column;align-items:stretch;gap:3px}
+  #pfTable .acts .btn{padding:3px 8px;font-size:12px}
+  #pfTable th,#pfTable td{padding-left:5px;padding-right:5px}
+}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -4405,9 +4424,9 @@ var INPUT_NOTES = {
   brTerm: "Months the bridge is held until the mortgage or refinance repays it.",
   brIntType: "Retained interest is taken off the advance at the start; rolled-up interest is repaid at the end; serviced interest is paid monthly.",
   brArr: "Lender arrangement fee on the bridge, typically 1% to 2% of the loan.", // https://www.bridging.fund/rates/
-  brExit: "Fee charged by the bridging lender when the loan is repaid.",
+  brExit: "Fee charged by the bridging lender when the loan is repaid. Some lenders charge none; where charged, typically up to 1% of the loan, or a flat admin fee of about £100 to £250.", // https://www.bridging.fund/rates/ ; https://sourced.co/blog/how-much-does-a-bridging-loan-cost-rates-fees-and-what-you-get-for-your-money/
   brBroker: "Fee paid to the broker for arranging the bridging loan.",
-  brVal: "Valuation the bridging lender requires before lending.",
+  brVal: "Valuation the bridging lender requires before lending. A desktop valuation is typically nil to about £100; a full RICS valuation about £500 to £2,000 or more, plus VAT.", // https://www.bridging.fund/rates/ ; https://sourced.co/blog/how-much-does-a-bridging-loan-cost-rates-fees-and-what-you-get-for-your-money/
   brLegal: "Legal fees for the bridging loan, including the lender's solicitor.",
   brFeesAdded: "Add the bridging fees to the loan instead of paying them in cash.",
   loanBasis: "Whether the mortgage is set as a percentage (LTV) or as a fixed amount.",
@@ -4450,12 +4469,12 @@ var INPUT_NOTES = {
   licFee: "Council licensing fee, paid upfront.",
   licYears: "Number of years the licence lasts.",
   rent: "Gross rent per month before voids and costs.",
-  voidPct: "Allowance for time the property is empty between tenants, as a percentage of rent.",
+  voidPct: "Allowance for time the property is empty between tenants, as a percentage of rent. A common planning allowance is about 2 to 4 weeks' rent a year, roughly 4% to 8%.", // https://claritypropertyinvestments.com/education/running-costs-and-voids
   mgmt: "Letting agent fee for managing the property. Full management is typically 8% to 15% of rent.", // https://sourced.co/blog/how-much-do-letting-agents-make/
   mgmtVat: "Add 20% VAT on top of the management fee.",
-  maint: "Amount set aside for repairs and maintenance, as a percentage of rent.",
+  maint: "Amount set aside for repairs and maintenance, as a percentage of rent. Often allowed at about 0.5% to 1% of the property's value a year, with older stock at the top of the range.", // https://claritypropertyinvestments.com/education/running-costs-and-voids
   ins: "Landlord buildings insurance per year. A broker's published median is about £284 a year.", // https://landlordtaxlab.co.uk/landlord-insurance-cost
-  service: "Service charge and ground rent per year, usually for leasehold flats.",
+  service: "Service charge and ground rent per year, usually for leasehold flats. The average service charge for a leasehold flat in England and Wales was about £2,405 a year in 2025 (Hamptons index).", // https://www.augustapp.com/blog/average-service-charge-uk
   complAnnual: "Compliance costs such as gas, electrical and EPC checks, spread over their validity as a yearly amount.",
   accountancy: "Yearly accountancy and bookkeeping for the company. Set at company level on Overview.",
   other: "Any other monthly running cost.",
@@ -4564,6 +4583,69 @@ function applyInputNotes(){
   refreshAdjust();
   // less text: move explanatory paragraphs behind nothing visible; hide long notes inside sections
   document.querySelectorAll("#inputs p.note, #pane_deal .cmp-out ~ p.note").forEach(function(p){ p.classList.add("quiet-note"); });
+})();
+
+
+
+/* ---------- declutter pass 2: comparables, Overview, Portfolio, Partners ---------- */
+var DC2_OPEN = {};
+function dc2Details(cls, label){
+  var d = document.createElement("details"); d.className = "dc2 "+cls;
+  var s = document.createElement("summary"); s.textContent = label; d.appendChild(s);
+  if(DC2_OPEN[cls]) d.open = true;
+  d.addEventListener("toggle", function(){ DC2_OPEN[cls] = d.open; });
+  return d;
+}
+function declutterComps(){
+  var box = el("compsPanel"); if(!box) return;
+  var pb = box.querySelector(".pb"); if(!pb || pb.querySelector(".dc2")) return;
+  var d = dc2Details("cmp-more", "Search & adjustment settings");
+  var grid = document.createElement("div"); grid.className = "grid cmp-top dc2-grid"; d.appendChild(grid);
+  var top = pb.querySelector(".cmp-top");
+  if(top){
+    ["cmp_sqm","cmp_months","cmp_radius"].forEach(function(id){ var f = top.querySelector("#"+id); if(f) grid.appendChild(f.closest(".f")); });
+    var sc = top.querySelector("[data-cscope]"); if(sc) grid.appendChild(sc.closest(".f"));
+  }
+  var st = pb.querySelector(".cmp-settings"); if(st) d.appendChild(st);
+  var csv = pb.querySelector("#cmpCsvBtn"); if(csv){ var w = document.createElement("div"); w.className = "rowbtns"; w.appendChild(csv); d.appendChild(w); }
+  var notes = pb.querySelectorAll("p.note"); var last = notes[notes.length-1];
+  if(last && last.id!=="cmpStatus") d.appendChild(last);
+  var status = pb.querySelector("#cmpStatus");
+  if(status && /^Enter the postcode/.test(status.textContent)) status.textContent = "Enter the postcode and choose Find sold prices.";
+  pb.appendChild(d);
+}
+function dc2Panel(box, title){
+  var out = null;
+  box.querySelectorAll("section.panel").forEach(function(pn){ var h = pn.querySelector("h3"); if(h && h.textContent.trim().indexOf(title)===0) out = pn; });
+  return out;
+}
+function declutterOverview(){
+  var box = el("overviewBody"); if(!box || box.querySelector(".dc2")) return;
+  var c = dc2Panel(box, "Company running costs");
+  if(c){ var pb = c.querySelector(".pb"), g = pb.querySelector(".co-grid"); if(g){ var d = dc2Details("ov-costs", "Edit company costs"); pb.insertBefore(d, g); d.appendChild(g); } }
+  var r = dc2Panel(box, "Company result");
+  if(r){ var pb2 = r.querySelector(".pb"), g2 = pb2.querySelector(".co-grid"); if(g2){ var d2 = dc2Details("ov-ct", "Tax settings"); pb2.insertBefore(d2, g2); d2.appendChild(g2); } }
+  var v = dc2Panel(box, "Dividend split");
+  if(v){ var pb3 = v.querySelector(".pb"), g3 = pb3.querySelector(".co-grid"); if(g3){ var d3 = dc2Details("ov-div", "Dividend settings"); pb3.insertBefore(d3, g3); d3.appendChild(g3); } pb3.querySelectorAll("p.note").forEach(function(p){ p.classList.add("quiet-note"); }); }
+}
+function declutterPartners(){
+  var pane = document.getElementById("pane_partners"); if(!pane) return;
+  pane.querySelectorAll("p.note").forEach(function(p){ p.classList.add("quiet-note"); });
+}
+function declutterPortfolio(){
+  var pane = document.getElementById("pane_portfolio"); if(!pane) return;
+  var acts = pane.querySelector(".pane-actions-r"); if(!acts || pane.querySelector(".dc2")) return;
+  var d = dc2Details("pf-more", "Export & backup");
+  ["btnPfCsv","btnBackup","btnRestore"].forEach(function(id){ var b = document.getElementById(id); if(b) d.appendChild(b); });
+  var rf = document.getElementById("restoreFile"); if(rf) d.appendChild(rf);
+  acts.appendChild(d);
+}
+(function(){
+  var rc = renderComps; renderComps = function(){ rc.apply(this, arguments); declutterComps(); };
+  var ro = renderOverview; renderOverview = function(){ ro.apply(this, arguments); declutterOverview(); };
+  try{ renderComps(); }catch(e){}
+  try{ renderOverview(); }catch(e){}
+  declutterPartners(); declutterPortfolio();
 })();
 
 })();
