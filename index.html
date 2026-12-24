@@ -1497,6 +1497,38 @@ body[data-tab="areas"] .mobile-bar{display:none}
 .town-detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .town-detail .map-pop-note{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
 .town-detail-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+
+/* Postcode-district heat map */
+.pcd-marker{background:none;border:0}
+.pcd-dot{display:block;width:8px;height:8px;margin:3px;border-radius:50%;border:1.5px solid rgba(242,244,248,.9);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pcd-marker.pcd-sel .pcd-dot{border-color:#B08D57;box-shadow:0 0 0 3px #B08D57}
+.pcd-modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.pcd-modes-l{font-size:13px;font-weight:600;color:var(--muted)}
+.pcd-modes .mini button{font-size:13px}
+#areasMap .hotspot, #areasMap .hot-lbl:not(.pcd-lbl):not(.area-tip){display:none}
+.pcd-section{margin:18px 0 22px}
+.pcd-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.pcd-head h3{margin:0;font-size:16px}
+.pcd-filter{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pcd-filter select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.pcd-count{margin-left:auto;font-size:12.5px;color:var(--muted)}
+table.pcd-table{width:100%;border-collapse:collapse;font-size:13.5px}
+table.pcd-table th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pcd-table th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0}
+table.pcd-table td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pcd-table th.num, table.pcd-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.pcd-table td.neg{color:#A33A2E}
+table.pcd-table tbody tr{cursor:pointer}
+table.pcd-table tbody tr:hover{background:var(--soft)}
+table.pcd-table tbody tr.map-sel{background:var(--gold-soft)}
+.pcd-pc{font-weight:700}
+.pcd-src{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.pcd-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#townDetail .pcd-pop .map-pop-h{display:flex;align-items:center}
+
+#mapLegend.map-legend{flex-direction:column;align-items:flex-start;gap:4px}
+#mapLegend .heat-ends{order:2;flex-basis:auto}
+#mapLegend .lg-basis{order:3;flex-basis:auto}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -5267,15 +5299,7 @@ function renderInputsLive(){
   var ATTR_ESRI = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   var ATTR_BND = ' &middot; Boundaries: Office for National Statistics, OGL v3.0';
   // Town positions: OS Open Names via postcodes.io. Each town carries its council area's ONS figures (UK HPI Oct 2026, PIPR Nov 2026); there are no town-level figures.
-  var HOTSPOTS = [
-    ["York",53.96201,-1.08367,"E06000014"],["Selby",53.78393,-1.06983,"E06000065"],["Harrogate",53.99374,-1.54309,"E06000065"],["Northallerton",54.34093,-1.43461,"E06000065"],
-    ["Darlington",54.52327,-1.55361,"E06000005"],["Stockton-on-Tees",54.56397,-1.31267,"E06000004"],["Billingham",54.60749,-1.29607,"E06000004"],["Middlesbrough",54.57643,-1.23682,"E06000002"],
-    ["Redcar",54.61783,-1.07003,"E06000003"],["Guisborough",54.53582,-1.05101,"E06000003"],["Hartlepool",54.68539,-1.21291,"E06000001"],["Bishop Auckland",54.66413,-1.67910,"E06000047"],
-    ["Newton Aycliffe",54.61846,-1.57216,"E06000047"],["Durham",54.77786,-1.58261,"E06000047"],["Chester-le-Street",54.85897,-1.57417,"E06000047"],["Peterlee",54.76077,-1.33568,"E06000047"],
-    ["Seaham",54.83665,-1.33398,"E06000047"],["Sunderland",54.90216,-1.38380,"E08000024"],["Washington",54.89890,-1.53545,"E08000024"],["South Shields",54.99819,-1.43165,"E08000023"],
-    ["Gateshead",54.95991,-1.60495,"E08000037"],["Newcastle upon Tyne",54.97801,-1.61019,"E08000021"],["Whitley Bay",55.04468,-1.44785,"E08000022"],["Tynemouth",55.01784,-1.42552,"E08000022"],
-    ["Wallsend",54.99113,-1.53364,"E08000022"],["Cramlington",55.08710,-1.58776,"E06000057"],["Blyth",55.12721,-1.50775,"E06000057"],["Ashington",55.18312,-1.56906,"E06000057"],["Morpeth",55.16749,-1.69074,"E06000057"]
-  ];
+  var HOTSPOTS = [];
   var hotLayer = null, heat = null, hotSel = null, hotMarkers = [];
   function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v==null ? d : v; }catch(e){ return d; } }
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
@@ -5526,6 +5550,312 @@ function renderInputsLive(){
 
   window.addEventListener("resize", function(){ if(areaMap && curTab==="areas") fixSize(); });
   window.addEventListener("orientationchange", function(){ if(areaMap) fixSize(); });
+  if(document.getElementById("pane_areas") && !document.getElementById("pane_areas").hidden) initAreaMap();
+})();
+
+
+/* ================= Areas: postcode-district heat map from HM Land Registry Price Paid Data ================= */
+(function(){
+  var PCD = null, pcdLayer = null, pcdHeat = null, pcdSel = null;
+  var MODES = [["yoy","Price growth (YoY)"],["yield","Gross yield (est.)"],["median","Median price"],["rent","Rent growth (council)"]];
+  function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v==null ? d : v; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  var mode = lsGet("spvBtlCalculator.pcdMode.v1", "yoy");
+  if(!MODES.some(function(m){ return m[0]===mode; })) mode = "yoy";
+  var labelsOn = lsGet("spvBtlCalculator.pcdLabels.v1", "1") === "1";
+  var sortK = "yoy", sortDir = -1, filterCouncil = "";
+
+  function gbp0(v){ return isNum(v) ? "£"+Math.round(v).toLocaleString("en-GB") : "–"; }
+  function pc1(v){ return isNum(v) ? (v>0?"+":"") + (Math.round(v*10)/10).toFixed(1) + "%" : "–"; }
+  function pcAbs(v){ return isNum(v) ? (Math.round(v*10)/10).toFixed(1) + "%" : "–"; }
+  function monthName(d){ var p=d.split("-"); return new Date(+p[0], +p[1]-1, 1).toLocaleDateString("en-GB",{month:"short", year:"numeric"}); }
+  function windowText(w){ return monthName(w[0]) + " – " + monthName(w[1]); }
+
+  function valueOf(d){
+    if(mode==="yoy") return d.yoy;
+    if(mode==="yield") return d.yield;
+    if(mode==="median") return d.median;
+    return d.rentYoy;
+  }
+  /* colour position 0..1 */
+  var STOPS_DIV = [[0,[178,52,50]],[0.5,[226,170,48]],[1,[38,150,88]]];
+  var STOPS_SEQ = [[0,[58,78,110]],[0.5,[62,140,150]],[1,[240,196,92]]];
+  function mix(stops, t){
+    t = Math.max(0, Math.min(1, t));
+    var a = stops[0], b = stops[stops.length-1];
+    for(var i=0;i<stops.length-1;i++){ if(t>=stops[i][0] && t<=stops[i+1][0]){ a=stops[i]; b=stops[i+1]; break; } }
+    var f = b[0]===a[0] ? 0 : (t-a[0])/(b[0]-a[0]);
+    return [0,1,2].map(function(k){ return Math.round(a[1][k] + (b[1][k]-a[1][k])*f); });
+  }
+  function range(key){
+    var vs = PCD.districts.map(function(d){ return d[key]; }).filter(isNum);
+    return [Math.min.apply(null, vs), Math.max.apply(null, vs)];
+  }
+  function tOf(d){
+    var v = valueOf(d); if(!isNum(v)) return null;
+    if(mode==="yoy"){
+      var g = num(areaCfg.gPrice), a = num(areaCfg.aPrice);
+      if(v >= g) return Math.min(1, 0.75 + 0.25*(v-g)/Math.max(3, g-a));
+      if(v >= a) return 0.5 + 0.25*(v-a)/Math.max(g-a, 0.01);
+      return Math.max(0, 0.5 - 0.5*(a-v)/Math.max(3, g-a));
+    }
+    if(mode==="rent"){
+      var g2 = num(areaCfg.gRent), a2 = num(areaCfg.aRent);
+      if(v >= g2) return Math.min(1, 0.75 + 0.25*(v-g2)/Math.max(3, g2-a2));
+      if(v >= a2) return 0.5 + 0.25*(v-a2)/Math.max(g2-a2, 0.01);
+      return Math.max(0, 0.5 - 0.5*(a2-v)/Math.max(3, g2-a2));
+    }
+    var r = range(mode==="yield" ? "yield" : "median");
+    return r[1]===r[0] ? 0.5 : (v-r[0])/(r[1]-r[0]);
+  }
+  function colourOf(d){
+    var t = tOf(d); if(t==null) return [138,151,156];
+    return mix(mode==="yield" || mode==="median" ? STOPS_SEQ : STOPS_DIV, t);
+  }
+
+  var PcdHeat = L.Layer.extend({
+    onAdd: function(map){
+      this._map = map;
+      if(!map.getPane("pcdPane")){ map.createPane("pcdPane"); map.getPane("pcdPane").style.zIndex = 360; map.getPane("pcdPane").style.pointerEvents = "none"; }
+      this._c = L.DomUtil.create("canvas", "heat-canvas pcd-canvas");
+      map.getPane("pcdPane").appendChild(this._c);
+      map.on("moveend zoomend resize viewreset", this._draw, this);
+      this._draw();
+    },
+    onRemove: function(map){
+      map.off("moveend zoomend resize viewreset", this._draw, this);
+      if(this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c);
+    },
+    redraw: function(){ if(this._map) this._draw(); },
+    _draw: function(){
+      var map = this._map, size = map.getSize(), c = this._c;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = size.x*dpr; c.height = size.y*dpr; c.style.width = size.x+"px"; c.style.height = size.y+"px";
+      L.DomUtil.setPosition(c, map.containerPointToLayerPoint([0,0]));
+      var ctx = c.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size.x,size.y);
+      if(!PCD) return;
+      // radius scales with zoom so districts stay distinct
+      var z = map.getZoom();
+      var radius = 46 * Math.pow(1.6, z - 8) * (size.x < 500 ? 0.7 : 1);
+      radius = Math.max(14, Math.min(radius, 260));
+      var mask = document.createElement("canvas"); mask.width=c.width; mask.height=c.height;
+      var mc = mask.getContext("2d"); mc.setTransform(dpr,0,0,dpr,0,0);
+      var col = document.createElement("canvas"); col.width=c.width; col.height=c.height;
+      var cc = col.getContext("2d"); cc.setTransform(dpr,0,0,dpr,0,0);
+      PCD.districts.forEach(function(d){
+        var t = tOf(d); if(t==null) return;
+        var p = map.latLngToContainerPoint([d.lat, d.lng]);
+        if(p.x < -radius || p.y < -radius || p.x > size.x+radius || p.y > size.y+radius) return;
+        var g = mc.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+        g.addColorStop(0,"rgba(0,0,0,0.95)"); g.addColorStop(0.45,"rgba(0,0,0,0.6)"); g.addColorStop(1,"rgba(0,0,0,0)");
+        mc.fillStyle = g; mc.beginPath(); mc.arc(p.x,p.y,radius,0,Math.PI*2); mc.fill();
+        var rgb = colourOf(d);
+        var g2 = cc.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+        g2.addColorStop(0,"rgba("+rgb.join(",")+",0.95)"); g2.addColorStop(0.5,"rgba("+rgb.join(",")+",0.62)"); g2.addColorStop(1,"rgba("+rgb.join(",")+",0)");
+        cc.fillStyle = g2; cc.beginPath(); cc.arc(p.x,p.y,radius,0,Math.PI*2); cc.fill();
+      });
+      cc.globalCompositeOperation = "destination-in";
+      cc.drawImage(mask, 0, 0, size.x, size.y);
+      ctx.drawImage(col, 0, 0, size.x, size.y);
+    }
+  });
+
+  function detailHtml(d){
+    var rgb = colourOf(d);
+    return '<div class="map-pop pcd-pop"><div class="map-pop-h"><i class="pcd-sw" style="background:rgb('+rgb.join(",")+')"></i>'+esc(d.pc)+' &middot; '+esc(d.town)+'</div>'+
+      '<div class="hot-council">'+esc(d.council)+' council area</div><dl>'+
+      '<dt>Median sold price</dt><dd>'+gbp0(d.median)+'</dd>'+
+      '<dt>Prior-year median</dt><dd>'+gbp0(d.medianPrev)+'</dd>'+
+      '<dt>Price change YoY</dt><dd>'+pc1(d.yoy)+'</dd>'+
+      '<dt>Sales (latest 12 months)</dt><dd>'+d.n.toLocaleString("en-GB")+'</dd>'+
+      '<dt>Sales (prior 12 months)</dt><dd>'+d.nPrev.toLocaleString("en-GB")+'</dd>'+
+      '<dt>Avg rent / month</dt><dd>'+gbp0(d.rent)+'</dd>'+
+      '<dt>Rent change YoY</dt><dd>'+pc1(d.rentYoy)+'</dd>'+
+      '<dt>Gross yield (indicative)</dt><dd>'+pcAbs(d.yield)+'</dd>'+
+      '</dl><p class="map-pop-note">Sold prices: HM Land Registry Price Paid Data, median of standard sales, '+esc(windowText(PCD.recent))+' vs '+esc(windowText(PCD.prior))+'. Rent: council-level ONS PIPR, Nov 2026 ('+esc(d.council)+'). Yield is indicative: council average rent &times; 12 &divide; district median price.</p></div>';
+  }
+  function showDetail(d){
+    var box = document.getElementById("townDetail");
+    if(!box){ var note = document.getElementById("mapLegend"); if(!note) return; box = document.createElement("div"); box.id = "townDetail"; box.className = "town-detail"; note.parentNode.insertBefore(box, note.nextSibling); }
+    if(!d){ box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = detailHtml(d) + '<button type="button" class="town-detail-x" aria-label="Close">&times;</button>';
+    box.querySelector(".town-detail-x").addEventListener("click", function(){ box.hidden = true; select(null, false); });
+  }
+  function select(pc, openPop){
+    pcdSel = pc;
+    if(pcdLayer) pcdLayer.eachLayer(function(m){ var e = m.getElement(); if(e) e.classList.toggle("pcd-sel", !!pc && m._pc===pc); });
+    document.querySelectorAll("#pcdTable tbody tr").forEach(function(tr){ tr.classList.toggle("map-sel", !!pc && tr.dataset.pc===pc); });
+    var d = pc && PCD ? PCD.districts.filter(function(x){ return x.pc===pc; })[0] : null;
+    showDetail(d || null);
+    if(d && openPop && pcdLayer){
+      pcdLayer.eachLayer(function(m){ if(m._pc===pc){ m.bindPopup(detailHtml(d), {className:"area-popup", maxWidth:300}).openPopup(); } });
+    }
+  }
+
+  function drawDistricts(){
+    if(!areaMap || !PCD) return;
+    if(!pcdLayer) pcdLayer = L.layerGroup().addTo(areaMap);
+    pcdLayer.clearLayers();
+    var z = areaMap.getZoom();
+    var showLabels = labelsOn && z >= (areaMap._pcdLabelZoom || 0);
+    PCD.districts.forEach(function(d){
+      var rgb = colourOf(d);
+      var m = L.marker([d.lat, d.lng], {keyboard:true, title:d.pc+" "+d.town, riseOnHover:true,
+        icon:L.divIcon({className:"pcd-marker"+(pcdSel===d.pc?" pcd-sel":""), html:'<span class="pcd-dot" style="background:rgb('+rgb.join(",")+')"></span>', iconSize:[14,14], iconAnchor:[7,7]})});
+      m._pc = d.pc;
+      if(showLabels) m.bindTooltip(esc(d.pc), {permanent:true, direction:"right", className:"hot-lbl pcd-lbl", offset:[6,0]});
+      else m.bindTooltip(esc(d.pc+" · "+d.town), {direction:"top", className:"hot-lbl", offset:[0,-6]});
+      m.bindPopup(detailHtml(d), {className:"area-popup", maxWidth:300});
+      m.on("click", function(){ select(d.pc, false); setTimeout(function(){ if(!m.isPopupOpen()) m.openPopup(); }, 0); });
+      m.on("add", function(){
+        var e = m.getElement(); if(!e || e._tapBound) return; e._tapBound = true;
+        var sx=0, sy=0, st=0;
+        e.addEventListener("touchstart", function(ev){ if(ev.touches.length===1){ sx=ev.touches[0].clientX; sy=ev.touches[0].clientY; st=Date.now(); } else st=0; }, {passive:true});
+        e.addEventListener("touchend", function(ev){
+          if(!st) return; var t = ev.changedTouches[0];
+          if(Date.now()-st < 600 && Math.abs(t.clientX-sx)<10 && Math.abs(t.clientY-sy)<10){ select(d.pc, false); }
+          st = 0;
+        }, {passive:true});
+      });
+      pcdLayer.addLayer(m);
+    });
+    if(showLabels) declutter();
+  }
+  function declutter(){
+    if(!pcdLayer) return;
+    var items = [];
+    pcdLayer.eachLayer(function(m){ var tip = m.getTooltip(); var e = tip && tip.getElement(); if(e) items.push({m:m, e:e}); });
+    items.sort(function(a,b){ return (b.m._pc===pcdSel) - (a.m._pc===pcdSel); });
+    var placed = [];
+    items.forEach(function(o){
+      o.e.style.removeProperty("visibility"); o.e.style.removeProperty("opacity");
+      var r = o.e.getBoundingClientRect();
+      if(!r.width){ return; }
+      var box = {l:r.left-1, r:r.right+1, t:r.top-1, b:r.bottom+1};
+      var hit = placed.some(function(q){ return !(box.r < q.l || box.l > q.r || box.b < q.t || box.t > q.b); });
+      if(hit && o.m._pc!==pcdSel){ o.e.style.setProperty("visibility","hidden","important"); }
+      else placed.push(box);
+    });
+  }
+
+  function legendHtml(){
+    var seq = mode==="yield" || mode==="median";
+    var grad = seq ? "linear-gradient(90deg,#3A4E6E,#3E8C96,#F0C45C)" : "linear-gradient(90deg,#B23432,#E2AA30,#269658)";
+    var ends;
+    if(mode==="yoy") ends = ["Falls","Around "+num(areaCfg.aPrice)+"%","+"+num(areaCfg.gPrice)+"% or more"];
+    else if(mode==="rent") ends = ["Falls","Around "+num(areaCfg.aRent)+"%","+"+num(areaCfg.gRent)+"% or more"];
+    else { var r = range(mode); var f = mode==="yield" ? pcAbs : gbp0; ends = [f(r[0]), f((r[0]+r[1])/2), f(r[1])]; }
+    var basis = mode==="yoy" ? "Median sold price change, "+windowText(PCD.recent)+" vs "+windowText(PCD.prior)+" (HM Land Registry Price Paid Data), by postcode district"
+      : mode==="yield" ? "Indicative gross yield: council average rent (ONS PIPR, Nov 2026) &times; 12 &divide; district median sold price"
+      : mode==="median" ? "Median sold price, "+windowText(PCD.recent)+" (HM Land Registry Price Paid Data), by postcode district"
+      : "Rent change YoY, council-level ONS PIPR, Nov 2026 (same for every district in a council)";
+    return '<span class="heat-scale" style="background:'+grad+'" aria-hidden="true"></span><span class="heat-ends">'+ends.map(function(e){ return '<b>'+e+'</b>'; }).join("")+'</span><span class="lg-basis">'+basis+'</span>';
+  }
+  function refresh(){
+    if(!areaMap || !PCD) return;
+    if(pcdHeat) pcdHeat.redraw();
+    drawDistricts();
+    var lg = document.getElementById("mapLegend"); if(lg) lg.innerHTML = legendHtml();
+    document.querySelectorAll("[data-pcd-mode]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.pcdMode===mode)); });
+    var lb = document.getElementById("pcdLabelToggle"); if(lb) lb.setAttribute("aria-pressed", String(labelsOn));
+    if(pcdSel) showDetail(PCD.districts.filter(function(x){ return x.pc===pcdSel; })[0] || null);
+    renderTable();
+  }
+
+  function addControls(){
+    var host = document.getElementById("areasControlsHost");
+    if(host && !document.getElementById("pcdModes")){
+      var bar = document.createElement("div");
+      bar.className = "pcd-modes"; bar.id = "pcdModes";
+      bar.innerHTML = '<span class="pcd-modes-l">Heat map shows</span><div class="mini" role="group" aria-label="Heat map measure">'+MODES.map(function(m){ return '<button type="button" data-pcd-mode="'+m[0]+'" aria-pressed="'+(mode===m[0])+'">'+m[1]+'</button>'; }).join("")+'</div>';
+      host.insertBefore(bar, host.firstChild);
+      bar.addEventListener("click", function(e){ var b = e.target.closest("[data-pcd-mode]"); if(!b) return; mode = b.dataset.pcdMode; lsSet("spvBtlCalculator.pcdMode.v1", mode); refresh(); });
+    }
+    var old = document.querySelector("#areasMapWrap .map-toggles");
+    if(old) old.hidden = true;
+    var wrap = document.getElementById("areasMapWrap");
+    if(wrap && !document.getElementById("pcdLabelToggle")){
+      var box = document.createElement("div"); box.className = "map-toggles pcd-toggles";
+      box.innerHTML = '<button type="button" id="pcdLabelToggle" aria-pressed="'+labelsOn+'">Postcode labels</button>' + (document.getElementById("outlineToggle") ? '<button type="button" id="pcdOutlineToggle" aria-pressed="'+document.getElementById("outlineToggle").getAttribute("aria-pressed")+'">Council outlines</button>' : '');
+      wrap.appendChild(box);
+      box.querySelector("#pcdLabelToggle").addEventListener("click", function(){ labelsOn = !labelsOn; lsSet("spvBtlCalculator.pcdLabels.v1", labelsOn?"1":"0"); refresh(); });
+      var ob = box.querySelector("#pcdOutlineToggle");
+      if(ob) ob.addEventListener("click", function(){ document.getElementById("outlineToggle").click(); ob.setAttribute("aria-pressed", document.getElementById("outlineToggle").getAttribute("aria-pressed")); });
+    }
+    var note = wrap && wrap.querySelector(".hot-note");
+    if(note && PCD) note.textContent = "Each point is a postcode district, placed at its centre. Sold prices are HM Land Registry Price Paid Data medians for "+windowText(PCD.recent)+", compared with "+windowText(PCD.prior)+". Rents are council-level ONS PIPR averages for November 2026. Tap a district for its figures.";
+  }
+
+  function renderTable(){
+    if(!PCD) return;
+    var wrap = document.getElementById("areasMapWrap"); if(!wrap) return;
+    var sec = document.getElementById("pcdSection");
+    if(!sec){
+      sec = document.createElement("section"); sec.id = "pcdSection"; sec.className = "pcd-section";
+      var legend = document.getElementById("mapLegend");
+      var anchor = document.getElementById("townDetail") || legend || wrap;
+      anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    }
+    var rows = PCD.districts.slice();
+    if(filterCouncil) rows = rows.filter(function(d){ return d.la===filterCouncil; });
+    rows.sort(function(a,b){
+      var va = a[sortK], vb = b[sortK];
+      if(typeof va==="string") return sortDir*va.localeCompare(vb, "en-GB", {numeric:true});
+      return sortDir*((va||0)-(vb||0));
+    });
+    function th(k, label, cls){ var on = sortK===k; return '<th class="'+(cls||"")+'"'+(on?' aria-sort="'+(sortDir>0?"ascending":"descending")+'"':'')+'><button type="button" data-pcd-sort="'+k+'">'+label+(on?(sortDir>0?" ↑":" ↓"):"")+'</button></th>'; }
+    var councils = [];
+    PCD.districts.forEach(function(d){ if(!councils.some(function(c){ return c[0]===d.la; })) councils.push([d.la, d.council]); });
+    councils.sort(function(a,b){ return a[1].localeCompare(b[1], "en-GB"); });
+    var h = '<div class="pcd-head"><h3>Postcode districts</h3><label class="pcd-filter">Council <select id="pcdCouncil"><option value="">All councils</option>'+councils.map(function(c){ return '<option value="'+c[0]+'"'+(filterCouncil===c[0]?" selected":"")+'>'+esc(c[1])+'</option>'; }).join("")+'</select></label><span class="pcd-count">'+rows.length+' district'+(rows.length===1?"":"s")+'</span></div>';
+    h += '<div class="tbl-wrap"><table class="pcd-table" id="pcdTable"><thead><tr>'+th("pc","Postcode")+'<th>Town</th><th>Council</th>'+th("median","Median sold price","num")+'<th class="num">Prior-year median</th>'+th("yoy","Price change YoY","num")+'<th class="num">Rent change YoY</th>'+th("n","Sales","num")+'<th class="num">Avg rent / month</th>'+th("yield","Gross yield (est.)","num")+'</tr></thead><tbody>';
+    rows.forEach(function(d){
+      h += '<tr data-pc="'+esc(d.pc)+'"'+(pcdSel===d.pc?' class="map-sel"':'')+'><td class="pcd-pc">'+esc(d.pc)+'</td><td>'+esc(d.town)+'</td><td>'+esc(d.council)+'</td><td class="num">'+gbp0(d.median)+'</td><td class="num">'+gbp0(d.medianPrev)+'</td><td class="num'+(d.yoy<0?" neg":"")+'">'+pc1(d.yoy)+'</td><td class="num">'+(isNum(d.rentYoy)?pc1(d.rentYoy):"–")+'</td><td class="num">'+d.n.toLocaleString("en-GB")+'</td><td class="num">'+gbp0(d.rent)+'</td><td class="num">'+pcAbs(d.yield)+'</td></tr>';
+    });
+    h += '</tbody></table></div><p class="pcd-src">Median sold prices and sales counts: HM Land Registry Price Paid Data, standard sales only, '+esc(windowText(PCD.recent))+' compared with '+esc(windowText(PCD.prior))+'. October 2026 is left out because registrations for that month are still incomplete. Districts with fewer than '+PCD.minSales+' sales in either period are not shown. Average rent and rent change are council-level ONS PIPR figures for November 2026. Gross yield is indicative: council average rent &times; 12 &divide; district median sold price.</p>';
+    sec.innerHTML = h;
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-pcd-sort]");
+    if(b){ var k = b.dataset.pcdSort; if(sortK===k) sortDir = -sortDir; else { sortK = k; sortDir = (k==="pc") ? 1 : -1; } renderTable(); return; }
+    var tr = e.target.closest("#pcdTable tbody tr[data-pc]");
+    if(tr && PCD){
+      select(tr.dataset.pc, false);
+      var d = PCD.districts.filter(function(x){ return x.pc===tr.dataset.pc; })[0];
+      if(d && areaMap) areaMap.panTo([d.lat, d.lng]);
+    }
+  });
+  document.addEventListener("change", function(e){ if(e.target.id==="pcdCouncil"){ filterCouncil = e.target.value; renderTable(); } });
+
+  function fitDistricts(){
+    if(!areaMap || !PCD || areaMap._pcdFitted) return;
+    areaMap._pcdFitted = true;
+    var b = L.latLngBounds(PCD.districts.map(function(d){ return [d.lat, d.lng]; }));
+    areaMap.fitBounds(b, {padding:[24,24]});
+    areaMap._pcdLabelZoom = areaMap.getZoom() + 1;
+  }
+  function start(){
+    if(!areaMap || typeof L==="undefined") return;
+    // hide the earlier town-level heat and markers
+    areaMap.eachLayer(function(l){});
+    document.querySelectorAll("#areasMap .hotspot").forEach(function(e){ e.style.display = "none"; });
+    if(!pcdHeat){ pcdHeat = new PcdHeat(); pcdHeat.addTo(areaMap); areaMap.on("zoomend moveend", function(){ drawDistricts(); }); }
+    addControls();
+    fitDistricts();
+    refresh();
+    setTimeout(function(){ if(areaMap){ areaMap.invalidateSize({pan:false}); pcdHeat.redraw(); drawDistricts(); } }, 200);
+  }
+  function load(){
+    if(PCD) return Promise.resolve();
+    return fetch("data/pcd-market.json").then(function(r){ return r.json(); }).then(function(j){ PCD = j; }).catch(function(){});
+  }
+  var init0 = initAreaMap;
+  initAreaMap = function(){
+    var r = init0.apply(this, arguments);
+    load().then(function(){ try{ start(); }catch(e){ console.warn(e); } });
+    return r;
+  };
   if(document.getElementById("pane_areas") && !document.getElementById("pane_areas").hidden) initAreaMap();
 })();
 
