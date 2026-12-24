@@ -4898,6 +4898,16 @@ function buildSimpleInputs(){
   SI.built = true;
   syncSimpleInputs();
 }
+/* address/postcode moved to step 1: keep CMPS in sync (the comparables panel listeners no longer see them) */
+document.addEventListener("input", function(e){
+  var t = e.target; if(!t || !t.closest || !t.closest("#simpleInputs")) return;
+  if(t.id==="cmp_address"){ CMPS.address = t.value; saveCompsCurrent(); }
+  if(t.id==="cmp_postcode"){ CMPS.postcode = t.value; saveCompsCurrent(); }
+}, true);
+document.addEventListener("change", function(e){
+  var t = e.target; if(!t || !t.closest || !t.closest("#simpleInputs")) return;
+  if(t.id==="cmp_address" || t.id==="cmp_postcode"){ CMPS[t.id==="cmp_address"?"address":"postcode"] = t.value; saveCompsCurrent(); }
+}, true);
 function syncSimpleInputs(){
   if(!SI.built) return;
   var s1f = document.querySelector("#simpleInputs .si-step .si-fields");
@@ -4945,13 +4955,15 @@ function renderInputsLive(){
     row("ROI", pc(roi))+
     row("ROCE", pc(roce))+
     row("Blended return", pc(b.blended))+
-    row("Monthly cash flow", r.netMonthly, "il-last")+
+    row("Monthly cash flow", propNetAnnual(S, r)/12, "il-last")+
     '<div class="il-s">Monthly cash flow is after OPEX and mortgage.</div>';
 }
 (function(){
   try{ buildSimpleInputs(); }catch(e){ console.warn(e); }
   var rf0 = refresh;
   refresh = function(){ var x = rf0.apply(this, arguments); try{ syncSimpleInputs(); }catch(e){} return x; };
+  var rd0 = render;
+  render = function(){ var x = rd0.apply(this, arguments); try{ syncSimpleInputs(); }catch(e){} return x; };
   try{ syncSimpleInputs(); }catch(e){}
 })();
 
