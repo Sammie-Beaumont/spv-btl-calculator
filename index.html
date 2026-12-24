@@ -269,12 +269,236 @@ body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:
   #pane_results > .summary-col .hero{position:static}
   #pane_results > .summary-col .hero-grid{grid-template-columns:repeat(5,1fr)}
 }
+
+/* ===== v4 portfolio & pipeline ===== */
+.more-btn{display:none}
+.more-menu{position:fixed;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:6px;z-index:50;min-width:180px;display:flex;flex-direction:column}
+.more-menu button{appearance:none;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+.more-menu button[aria-current="true"]{background:var(--gold-soft);box-shadow:inset 3px 0 0 var(--gold)}
+.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pane-head h2{margin:0;font-size:19px}
+.pane-actions-r{display:flex;gap:6px;flex-wrap:wrap}
+.pane-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.pane-actions .pa-name{margin-right:auto;font-weight:600;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.totals{background:var(--brand);color:#F2F4F8;border-radius:12px;border-bottom:4px solid var(--gold);padding:16px 18px}
+.totals .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.totals .k{font-size:12px;opacity:.72}
+.totals .v{font-size:19px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.totals .s{font-size:11.5px;opacity:.65}
+.totals .lead .v{font-size:28px;color:var(--gold-2)}
+.totals .neg{color:#F1B3AA}
+.totals .sep{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);margin:2px 0 -2px}
+table.pf th,table.pf td{white-space:nowrap}
+table.pf td.nm{white-space:normal;min-width:140px;font-weight:600}
+table.pf .acts{display:flex;gap:4px;justify-content:flex-end}
+table.pf td.neg{color:var(--danger)}
+.pf-cards{display:none}
+.pf-card{padding:12px 0;border-bottom:1px solid var(--line)}
+.pf-card:first-child{padding-top:4px}
+.pf-card:last-child{border-bottom:0}
+.pf-card .top-r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pf-card .nm{font-weight:700;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.pf-card .st{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pf-card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:8px 0 10px}
+.pf-card dt{font-size:11.5px;color:var(--muted)}
+.pf-card dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.pf-card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.stage-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stage-strip div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;border-top:3px solid var(--line)}
+.stage-strip div.bought{border-top-color:var(--gold)}
+.stage-strip .n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage-strip .l{font-size:12.5px;color:var(--muted)}
+.pipe-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.pipe-row:last-child{border-bottom:0}
+.pipe-row .nm{font-weight:600;overflow-wrap:anywhere}
+.pipe-row .meta{color:var(--muted);font-size:12.5px}
+.pipe-row .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;grid-column:1/-1}
+select.stage,select#pf_strategy{border:1px solid var(--line);border-radius:6px;background:var(--field);padding:6px 8px;font-size:13.5px;font-weight:600;max-width:100%}
+select#pf_strategy{padding:10px;font-size:16px;font-weight:400}
+.saved-row{flex-wrap:wrap}
+.saved-row .acts{display:flex;gap:4px;flex-wrap:wrap}
+.saved-row .inpf{font-size:12px;color:var(--pass);font-weight:600}
+.dlg select,.dlg input.date{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--field);font-size:16px;outline:0;min-height:44px}
+.inp.txt input{text-align:left}
+#pfDlg{max-width:620px}
+#pfDlg .note{margin:0 0 10px}
+#pfDlg .f.full{grid-column:1/-1}
+#pfDlg .grid{grid-template-columns:1fr}
+.btn.danger{color:var(--danger)}
+@media (min-width:560px){ #pfDlg .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:640px){ .totals .tg{grid-template-columns:repeat(4,minmax(0,1fr))} .pipe-row{grid-template-columns:minmax(0,1fr) auto auto} .pipe-row .acts{grid-column:auto} }
+@media (max-width:760px){
+  #pfTable{display:none}
+  .pf-cards{display:block}
+  .stage-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:980px){ .tabs [role="tab"]{padding-left:12px;padding-right:12px} }
+@media (max-width:979px){
+  .more-btn{display:inline-flex;align-items:center}
+  .tabs [role="tab"].in-more{display:none}
+  .tabs [role="tab"],.more-btn{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:11px;font-weight:600;padding:7px 1px 6px;border:0;border-top:3px solid transparent;justify-content:center;background:transparent;color:rgba(242,244,248,.72);cursor:pointer}
+  .more-btn[aria-expanded="true"],.more-btn.cur{color:#fff}
+  .more-btn.cur{border-top-color:var(--gold)}
+  .more-btn svg{display:block;width:21px;height:21px;fill:currentColor;stroke:none}
+  .tabs svg circle{fill:currentColor;stroke:none}
+}
+#pfDlg{max-height:calc(100dvh - 24px);max-height:calc(100vh - 24px);overflow:auto}
+#pfDlg .dlg .row{position:sticky;bottom:0;background:var(--surface);padding:12px 0 2px;margin-top:8px;border-top:1px solid var(--line)}
+
+/* v4: Deal > Summary */
+.deal-summary{display:none}
+body[data-sub="summary"] .deal-summary{display:block}
+body[data-sub="summary"] .igroup, body[data-sub="summary"] .summary-col{display:none}
+body[data-sub="summary"] .deal-grid{grid-template-columns:minmax(0,1fr)}
+.ds-head{margin:2px 0 12px}
+.ds-name{font-size:17px;font-weight:700;color:var(--ink)}
+.ds-mode{font-size:13px;color:var(--muted)}
+.ds-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){ .ds-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start} }
+.ds-sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ds-sec h4{margin:0;padding:11px 14px 9px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.ds-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.ds-row:last-child{border-bottom:0}
+.ds-row:hover,.ds-row:focus-visible{background:var(--gold-soft)}
+.ds-row .l{font-size:14.5px;color:var(--ink)}
+.ds-row .l small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.ds-row .v{font-size:16px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ds-row .v.neg{color:#A33B3B}
+.ds-foot{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+
+/* v4: returns, refinance & hold, sold note */
+.bl-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.bl-top .k{font-size:12.5px;color:var(--muted)}
+.bl-top .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.bl-top .v.neg,.ds-bl .v.neg{color:#A33B3B}
+.bl-formula{margin:2px 0 10px;font-size:12px;color:var(--muted);line-height:1.45}
+.bl-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.bl-table th,.bl-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.bl-table th:first-child,.bl-table td:first-child{text-align:left}
+.bl-table tr.off td{color:var(--muted)}
+.bl-table tr.total td{font-weight:700}
+.bl-table small{color:var(--muted)}
+.bl-controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bl-lab{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.bl-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-bottom:10px}
+.bl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ds-bl{margin-top:12px}
+.ds-bl h4{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ds-bl .bl-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hold-tbl{margin-top:10px;overflow-x:auto}
+.hold-tbl table{width:100%;border-collapse:collapse;font-size:13.5px}
+.hold-tbl th,.hold-tbl td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hold-tbl th:first-child,.hold-tbl td:first-child{text-align:left}
+details.sold-note>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+details.sold-note>summary::-webkit-details-marker{display:none}
+details.sold-note>summary h3{margin:0;font-size:14px;font-weight:600;color:var(--muted)}
+details.sold-note>summary::after{content:"Show";font-size:12.5px;color:var(--gold-2);font-weight:600}
+details.sold-note[open]>summary::after{content:"Hide"}
+
+/* v4: hub layout, returns, overview, areas */
+.modebar{display:none}
+body[data-tab="deals"] .modebar{display:flex}
+.dealviews{margin-right:auto}
+body[data-tab="deals"][data-dview="saved"] .modebar .seg[aria-label="Deal mode"],
+body[data-tab="deals"][data-dview="pipeline"] .modebar .seg[aria-label="Deal mode"]{display:none}
+body[data-tab="overview"] .top-actions, body[data-tab="portfolio"] .top-actions, body[data-tab="areas"] .top-actions, body[data-tab="records"] .top-actions{visibility:hidden}
+body[data-sub="returns"] .igroup, body[data-sub="returns"] .deal-summary{display:none}
+body:not([data-sub="returns"]) .returns-sub{display:none}
+body[data-sub="returns"] .summary-col{display:none}
+body[data-sub="returns"] .deal-grid{grid-template-columns:minmax(0,1fr)}
+.returns-sub{margin:0}
+.ds-lead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px;background:var(--brand);color:#fff;border-radius:10px;padding:14px 16px}
+.ds-lead .k{font-size:12px;opacity:.75}
+.ds-lead .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ds-lead .v.neg{color:#F2B8B5}
+.ds-lead .s{font-size:11.5px;opacity:.7}
+.ds-lead input{width:64px;margin-left:4px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700}
+.ds-lead input::placeholder{color:rgba(255,255,255,.6)}
+@media (max-width:639px){ .ds-lead{grid-template-columns:1fr;gap:8px} .ds-lead>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap} .ds-lead .v{font-size:20px} }
+.ds-row.ds-static{cursor:default}
+.ds-row.ds-static:hover{background:transparent}
+.ds-row.ds-total{border-top:2px solid var(--ink)}
+.ds-ce .ds-row .l{font-size:13.5px}
+.hero-grid .secondary .v{font-size:15px;opacity:.85}
+.hero-grid .secondary .k{font-size:11px}
+.ce-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ce-table td,.ce-table th{padding:6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.ce-table td:first-child,.ce-table th:first-child{text-align:left}
+.ce-table tr.total td{font-weight:700}
+.ce-table tr.ce-total td{border-top:2px solid var(--ink)}
+.co-roi{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.co-roi .k{font-size:12.5px;color:var(--muted)}
+.co-roi .v{font-size:26px;font-weight:700}
+.co-roi .s{font-size:12px;color:var(--muted)}
+.co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ov-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ov-stages>div{display:flex;flex-direction:column;gap:2px}
+.ov-stages b{font-size:22px}
+.ov-stages span{font-size:12.5px;color:var(--muted)}
+.empty-line{padding:8px 2px 10px;color:var(--muted);font-size:13.5px}
+.areas-controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;margin-bottom:10px}
+.areas-controls .thr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.areas-controls .thr span{font-weight:600}
+.areas-controls .thr input{width:64px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.rag{display:inline-block;width:11px;height:11px;border-radius:50%;background:#C9D1D4;flex:none}
+.rag.green{background:#2E8B57}.rag.amber{background:#D9A21B}.rag.red{background:#C0504D}
+table.areas{width:100%;border-collapse:collapse;font-size:13.5px}
+table.areas th,table.areas td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:top}
+table.areas th button{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;padding:0}
+table.areas td.nm,table.areas th:nth-child(2){text-align:left;white-space:normal}
+table.areas td.nm small{display:block;color:var(--muted);font-size:12px}
+table.areas td.ragcell,table.areas th:first-child{text-align:center;width:26px}
+table.areas td.src{white-space:normal;font-size:12.5px}
+.areas-empty{padding:28px 10px;text-align:center;color:var(--muted)}
+@media (max-width:979px){ .tabs [role="tab"]{font-size:10.5px} }
+
+.note-tip{margin-left:4px}
+.bench{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--gold-2);border:1px solid var(--gold);border-radius:4px;padding:0 5px}
+table.areas td.nm{position:relative}
+.note-pop{position:absolute;left:6px;z-index:5;max-width:320px;background:var(--brand);color:#fff;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:normal}
+.areas-foot{margin-top:10px}
+
+/* v4: comparables */
+.comps-panel{margin-top:0}
+.cmp-top,.cmp-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+@media (min-width:980px){ .cmp-top{grid-template-columns:repeat(3,minmax(0,1fr))} .cmp-settings{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.cmp-settings{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.cmp-actions{margin-top:10px}
+.inp.txt input{text-align:left}
+table.cmp-table{border-collapse:collapse;font-size:12.5px;width:100%}
+table.cmp-table th,table.cmp-table td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+table.cmp-table th{color:var(--muted);font-weight:700;white-space:normal;min-width:60px}
+table.cmp-table td.nm small,table.cmp-table td small{display:block;color:var(--muted);font-size:11px}
+table.cmp-table input,table.cmp-table select{font:inherit;font-size:12.5px;padding:4px 5px;border:1px solid var(--line);border-radius:5px;max-width:120px;background:#fff}
+table.cmp-table input.n{width:78px;text-align:right}
+table.cmp-table input.note-in{max-width:180px;width:160px}
+table.cmp-table tr.off td{opacity:.55}
+table.cmp-table td.adj{text-align:right;font-variant-numeric:tabular-nums}
+.epc{display:block;font-size:11px;color:var(--gold-2);margin-top:2px}
+.cmp-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+@media (min-width:980px){ .cmp-out{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.cmp-out .k{font-size:12px;color:var(--muted)}
+.cmp-out .v{font-size:19px;font-weight:700}
+.cmp-out .s{font-size:11.5px;color:var(--muted)}
+.gdv-flag{display:block;font-size:12px;color:var(--gold-2);margin-top:4px}
+.cmp-csv textarea{width:100%;font:inherit;font-size:12.5px;margin-top:6px}
+
+/* v4: glossary info notes */
+.gloss-pop{position:absolute;z-index:90;background:var(--brand);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:7px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.gloss-pop[hidden]{display:none}
+
+/* v4: glossary on the term itself, no icons */
+.gterm{cursor:help;text-decoration:underline dotted;text-decoration-color:rgba(120,135,142,.45);text-underline-offset:3px}
+button.gterm{text-decoration:none}
+.tip{display:none !important}
 </style>
 </head>
-<body class="mode-btl" data-tab="deal">
+<body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
 <header class="top">
   <div class="top-in">
-    <div class="brand"><b>SPV BTL &amp; Turnkey Calculator</b><small>Founder A (Sammie) &amp; Founder B (Daniel)</small><i></i></div>
+    <div class="brand"><b>SPV</b><small>Founder A (Sammie) &amp; Founder B (Daniel)</small><i></i></div>
     <div class="top-actions">
       <button class="btn ghost small" id="btnShare" type="button">Share link</button>
       <button class="btn ghost small" id="btnSave" type="button">Save deal</button>
@@ -283,46 +507,55 @@ body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:
   </div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
     <div class="tabs-in">
-      <button type="button" role="tab" id="tab_deal" data-tab="deal" aria-controls="pane_deal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg><span>Deal</span></button>
-      <button type="button" role="tab" id="tab_results" data-tab="results" aria-controls="pane_results" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Results</span></button>
+      <button type="button" role="tab" id="tab_overview" data-tab="overview" aria-controls="pane_overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Overview</span></button>
+      <button type="button" role="tab" id="tab_deals" data-tab="deals" aria-controls="pane_deals" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg><span>Deals</span></button>
+      <button type="button" role="tab" id="tab_portfolio" data-tab="portfolio" aria-controls="pane_portfolio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg><span>Portfolio</span></button>
       <button type="button" role="tab" id="tab_partners" data-tab="partners" aria-controls="pane_partners" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6 0 4.6 1.5 5.3 4.3"/></svg><span>Partners</span></button>
-      <button type="button" role="tab" id="tab_proj" data-tab="proj" aria-controls="pane_proj" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></svg><span>Projections</span></button>
-      <button type="button" role="tab" id="tab_saved" data-tab="saved" aria-controls="pane_saved" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved<span class="lg"> deals</span></span></button>
+      <button type="button" role="tab" id="tab_areas" data-tab="areas" aria-controls="pane_areas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Areas</span></button>
       <button type="button" role="tab" id="tab_records" data-tab="records" aria-controls="pane_records" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H9l2 2h7.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/></svg><span>Records</span></button>
     </div>
   </nav>
 </header>
-<div class="modebar">
+<div class="modebar"><div class="seg dealviews" role="group" aria-label="Deals section"><button type="button" data-dview="calc" aria-pressed="true">Calculator</button><button type="button" data-dview="saved" aria-pressed="false">Saved deals</button><button type="button" data-dview="pipeline" aria-pressed="false">Pipeline</button></div>
   <div class="seg" role="group" aria-label="Deal mode">
-    <button type="button" data-mode="btl" aria-pressed="true">BTL / Turnkey Buy</button>
-    <button type="button" data-mode="brrr" aria-pressed="false">Turnkey / BRRR</button>
+    <button type="button" data-mode="btl" aria-pressed="true">Turnkey</button>
+    <button type="button" data-mode="brrr" aria-pressed="false">BTL</button>
   </div>
 </div>
 
 <main>
-  <section class="pane" id="pane_deal" role="tabpanel" aria-labelledby="tab_deal" data-pane="deal">
+  <section class="pane" id="pane_overview" role="tabpanel" aria-labelledby="tab_overview" data-pane="overview">
+    <div class="pane-head"><h2>Overview</h2><div class="pane-actions-r"><button type="button" class="btn small" data-goto="deals">Open deal calculator</button></div></div>
+    <div id="overviewBody"></div>
+  </section>
+
+  <section class="pane" id="pane_deal" role="tabpanel" aria-labelledby="tab_deals" data-pane="deal">
     <div class="subtabs" role="group" aria-label="Deal sections">
-      <button type="button" data-sub="purchase" aria-pressed="true">Purchase</button>
+      <button type="button" data-sub="summary" aria-pressed="true">Summary</button>
+      <button type="button" data-sub="purchase" aria-pressed="false">Purchase</button>
       <button type="button" data-sub="finance" aria-pressed="false">Finance</button>
       <button type="button" data-sub="running" aria-pressed="false">Running costs</button>
-      <button type="button" data-sub="exit" aria-pressed="false">Exit</button>
+      <button type="button" data-sub="exit" aria-pressed="false">Refinance &amp; hold</button>
+      <button type="button" data-sub="returns" aria-pressed="false">Returns</button>
+      <button type="button" data-sub="results" aria-pressed="false">Results</button>
+      <button type="button" data-sub="proj" aria-pressed="false">Projections</button>
     </div>
     <div class="deal-grid">
       <div class="inputs" id="inputs"></div>
       <div class="summary-col" id="summaryCol">
         <div class="hero" id="summaryPanel">
           <div class="dealrow"><label for="dealName">Deal</label><input id="dealName" type="text" value="Untitled deal" maxlength="80" autocomplete="off"></div>
-          <div class="k" id="heroK">Total cash required</div>
+          <div class="k" id="heroK">Capital employed</div>
           <div class="big num" id="heroV">&ndash;</div>
           <div class="hero-grid">
-            <div><div class="k">Monthly net cashflow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s num" id="kMonthlyPost"></div></div>
-            <div><div class="k">Annual net cashflow</div><div class="v num" id="kAnnual">&ndash;</div><div class="s num" id="kAnnualPost"></div></div>
-            <div><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
-            <div><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
-            <div><div class="k">Cash-on-cash ROI</div><div class="v num" id="kRoe">&ndash;</div><div class="s num" id="kRoeS">pre-tax</div></div>
-            <div class="refi-only"><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
-            <div class="refi-only"><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
-            <div class="refi-only"><div class="k" id="kPostRoiK">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
+            <div><div class="k">Monthly net cash flow</div><div class="v num" id="kMonthly">&ndash;</div><div class="s">property level, before company costs</div></div>
+            <div><div class="k">Net ROI</div><div class="v num" id="kAnnual">&ndash;</div><div class="s">annual net property cash flow ÷ capital employed</div></div>
+            <div><div class="secondary"><div class="k">Gross yield</div><div class="v num" id="kGross">&ndash;</div><div class="s" id="kGrossS">on purchase price</div></div>
+            <div><div class="secondary"><div class="k">Net yield</div><div class="v num" id="kNet">&ndash;</div><div class="s">after running costs</div></div>
+            <div><div class="k">Blended return</div><div class="v num" id="kRoe">&ndash;</div><div class="s" id="kRoeS">year 1</div></div>
+            <div class="refi-only" hidden><div class="k">Money left in</div><div class="v num" id="kLeft">&ndash;</div><div class="s num" id="kLeftS"></div></div>
+            <div class="refi-only" hidden><div class="k">Capital recycled</div><div class="v num" id="kRecycled">&ndash;</div><div class="s num" id="kRecycledS"></div></div>
+            <div class="refi-only" hidden><div class="k" id="kPostRoiK">Post-refinance ROI</div><div class="v num" id="kPostRoi">&ndash;</div><div class="s">post-tax, on money left in</div></div>
             <div><div class="k" id="kLoanK">Mortgage</div><div class="v num" id="kLoan">&ndash;</div><div class="s num" id="kLoanS"></div></div>
             <div><div class="k">Monthly mortgage payment</div><div class="v num" id="kPay">&ndash;</div><div class="s num" id="kPayS"></div></div>
           </div>
@@ -334,19 +567,23 @@ body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:
         </div>
       </div>
     </div>
-    <div class="subnav">
+    <div class="subnav subnav-deal">
       <button type="button" class="btn ghost" id="subPrev" data-step="-1">&larr; <span>Previous</span></button>
       <button type="button" class="btn" id="subNext" data-step="1"><span>Next: Finance</span> &rarr;</button>
     </div>
   </section>
 
+  <div class="deal-subtabs-holder" id="subtabsHolder" hidden></div>
   <section class="pane" id="pane_results" role="tabpanel" aria-labelledby="tab_results" data-pane="results" hidden>
+    <div class="pane-actions"><span class="pa-name num" id="resDealName"></span><button type="button" class="btn small" id="btnAddRes">Add to portfolio</button></div>
     <div class="results" id="results">
       <section class="panel"><div class="ph"><h3>Upfront cost breakdown</h3><span class="sub num" id="breakSub"></span></div><div class="pb"><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donutLegend"></div></div></div></section>
       <section class="panel"><div class="ph"><h3>Cash required</h3><span class="sub" id="cashSub"></span></div><div class="pb tbl-wrap"><table id="cashTable"></table></div></section>
       <section class="panel"><div class="ph"><h3>Monthly cashflow breakdown</h3><span class="sub" id="cfSub"></span></div><div class="pb tbl-wrap"><table id="cfTable"></table></div></section>
       <section class="panel"><div class="ph"><h3>Lender ICR stress test</h3><span class="pill" id="icrPill2">&ndash;</span></div><div class="pb tbl-wrap"><table id="icrTable"></table><p class="note">ICR = annual rent &divide; stressed annual interest. Pass at or above the minimum; borderline within 5 percentage points below it.</p></div></section>
-      <section class="panel wide"><div class="ph"><h3>Exit estimate</h3><span class="sub" id="exitSub"></span></div><div class="pb tbl-wrap"><table id="exitTable"></table><p class="note">Estimate only. Sale price grows from the starting value at the annual capital growth rate unless overridden. Gain for Corporation Tax = sale price &minus; selling costs &minus; purchase price &minus; SDLT &minus; Land Registry &minus; purchase legals &minus; works. Taxed at the Corporation Tax setting, assuming the gain is the company&rsquo;s only profit that year.</p></div></section>
+      <section class="panel" id="capitalPanel"><div class="ph"><h3>Capital employed</h3><span class="sub">after any refinance</span></div><div class="pb" id="capitalBody"></div></section>
+      <section class="panel wide" id="returnsPanel"><div class="ph"><h3>Returns</h3><span class="sub">blended return</span></div><div class="pb" id="returnsBody"></div></section>
+      <details class="panel wide sold-note"><summary><h3>If ever sold</h3><span class="sub" id="exitSub"></span></summary><div class="pb tbl-wrap"><table id="exitTable"></table><p class="note">Estimate only. Sale price grows from the starting value at the annual capital growth rate unless overridden. Gain for Corporation Tax = sale price &minus; selling costs &minus; purchase price &minus; SDLT &minus; Land Registry &minus; purchase legals &minus; works. Taxed at the Corporation Tax setting, assuming the gain is the company&rsquo;s only profit that year.</p></div></details>
     </div>
   </section>
 
@@ -389,6 +626,38 @@ body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:
     </div>
   </section>
 
+  <section class="pane" id="pane_portfolio" role="tabpanel" aria-labelledby="tab_portfolio" data-pane="portfolio" hidden>
+    <div class="pane-head">
+      <h2>Portfolio</h2>
+      <div class="pane-actions-r">
+        <button type="button" class="btn small" id="btnAddProp">Add property</button>
+        <button type="button" class="btn ghost small" id="btnPfCsv">Export CSV</button>
+        <button type="button" class="btn ghost small" id="btnBackup">Backup (JSON)</button>
+        <button type="button" class="btn ghost small" id="btnRestore">Import backup</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="totals" id="pfTotals"></div>
+    <section class="panel">
+      <div class="ph"><h3>Properties</h3><span class="sub num" id="pfCount"></span></div>
+      <div class="pb" id="pfListWrap"><div class="tbl-wrap"><table class="pf" id="pfTable"></table></div><div id="pfCards" class="pf-cards"></div><div class="empty" id="pfEmpty">No properties yet. Add one from Results, from a saved deal, or with &ldquo;Add property&rdquo;.</div></div>
+    </section>
+  </section>
+
+  <section class="pane" id="pane_pipeline" role="tabpanel" aria-labelledby="tab_pipeline" data-pane="pipeline" hidden>
+    <div class="pane-head">
+      <h2>Pipeline</h2>
+      <div class="pane-actions-r"><button type="button" class="btn ghost small" data-goto="saved">Saved deals</button></div>
+    </div>
+    <div class="stage-strip" id="stageStrip"></div>
+    <section class="panel"><div class="pb" id="pipeList"></div></section>
+  </section>
+
+  <section class="pane" id="pane_areas" role="tabpanel" aria-labelledby="tab_areas" data-pane="areas" hidden>
+    <div class="pane-head"><h2>Areas</h2></div>
+    <section class="panel"><div class="pb" id="areasBody"><div class="empty areas-empty">Area data loading soon</div></div></section>
+  </section>
+
   <section class="pane" id="pane_records" role="tabpanel" aria-labelledby="tab_records" data-pane="records" hidden>
     <div class="records">
       <div class="rec-head"><h2>SPV records</h2></div>
@@ -402,7 +671,35 @@ body[data-tab="records"] .modebar, body[data-tab="records"] .mobile-bar{display:
 
 <footer>Illustrative estimates only, based on standard England &amp; Northern Ireland rates for a UK limited company; not legal, tax or financial advice. Verify all figures with your accountant and broker.</footer>
 
-<div class="mobile-bar" aria-hidden="true"><div><span class="k" id="mbK">Total cash required</span><span class="v num" id="mbCash">&ndash;</span></div><div><span class="k">Monthly net (pre-tax)</span><span class="v num" id="mbMonthly">&ndash;</span></div><div><span class="k">Cash-on-cash</span><span class="v num" id="mbRoe">&ndash;</span></div></div>
+<div class="mobile-bar" aria-hidden="true"><div><span class="k" id="mbK">Total cash required</span><span class="v num" id="mbCash">&ndash;</span></div><div><span class="k">Monthly net</span><span class="v num" id="mbMonthly">&ndash;</span></div><div><span class="k">Net ROI</span><span class="v num" id="mbRoe">&ndash;</span></div></div>
+<dialog id="pfDlg">
+  <form method="dialog" class="dlg pf-form" id="pfForm">
+    <h3 id="pfDlgTitle">Add to portfolio</h3>
+    <p class="note" id="pfDlgNote" hidden></p>
+    <div class="grid">
+      <div class="f full"><label for="pf_name">Name or address</label><div class="inp txt"><input id="pf_name" type="text" maxlength="120" autocomplete="off"></div></div>
+      <div class="f"><label for="pf_strategy">Strategy</label><select id="pf_strategy"><option value="BTL">BTL</option><option value="Turnkey">Turnkey</option></select></div>
+      <div class="f"><label for="pf_date">Purchase date</label><input id="pf_date" type="date" class="date"></div>
+      <div class="f"><label for="pf_price">Purchase price</label><div class="inp"><span class="pre">£</span><input id="pf_price" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_value">Current value</label><div class="inp"><span class="pre">£</span><input id="pf_value" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_loan">Loan</label><div class="inp"><span class="pre">£</span><input id="pf_loan" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_rate">Interest rate</label><div class="inp"><input id="pf_rate" inputmode="decimal"><span class="post">% p.a.</span></div></div>
+      <div class="f"><label for="pf_rent">Gross monthly rent</label><div class="inp"><span class="pre">£</span><input id="pf_rent" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_running">Running costs (monthly, excl. mortgage)</label><div class="inp"><span class="pre">£</span><input id="pf_running" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_mort">Mortgage payment (monthly)</label><div class="inp"><span class="pre">£</span><input id="pf_mort" inputmode="decimal"></div></div>
+      <div class="f"><label for="pf_cash">Cash left in</label><div class="inp"><span class="pre">£</span><input id="pf_cash" inputmode="decimal"></div></div>
+      <div class="calc-line" id="pfNetLine"></div>
+    </div>
+    <div class="row"><button class="btn ghost" value="cancel" type="submit" formnovalidate>Cancel</button><button class="btn" value="save" type="submit" id="pfSaveBtn">Add to portfolio</button></div>
+  </form>
+</dialog>
+<dialog id="confirmDlg">
+  <form method="dialog" class="dlg">
+    <h3 id="confirmTitle">Remove?</h3>
+    <p class="note" id="confirmText"></p>
+    <div class="row"><button class="btn ghost" value="cancel" type="submit">Cancel</button><button class="btn" value="ok" type="submit" id="confirmOk">Remove</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="saveDlg">
   <form method="dialog" class="dlg">
@@ -445,10 +742,14 @@ var DEFAULTS = {
   ctRate:19, ctMarginal:false, splitA:50, stress:5.5, icrMin:125,
   divOn:true, payout:100, divAllow:500, divBandA:"higher", divBandB:"higher", divRateA:35.75, divRateB:35.75,
   exitYear:10, saleOvOn:false, salePrice:0, saleAgentPct:1.5, saleAgentVat:true, saleLegal:1200,
-  capGrowth:3, rentGrowth:2
+  capGrowth:3, rentGrowth:2,
+  // v4 returns (blended) - defaults reproduce: (year-1 post-CT net cash flow + equity created) / cash left in
+  blCf:true, blEq:true, blCg:false, blCgSet:false, blPd:false, blGrowth:0, blYears:10, blTax:"pre", blDenom:"left",
+  // v4 refinance & hold (display only, not used by existing maths)
+  rmRate:5, rmFee:0, relLtv:75
 };
-var BOOLS = ["nonRes","sdltOvOn","lrOvOn","bridgeOn","bridgeOnSet","brFeesAdded","mgmtVat","holdOn","licOn","rgiOn","coOn","ctMarginal","divOn","saleOvOn","saleAgentVat"];
-var STRINGS = ["mode","name","sourceFeeUnit","prodFeeUnit","repay","refiRepay","prodFeePay","brBasis","brIntType","loanBasis","divBandA","divBandB"];
+var BOOLS = ["blCf","blEq","blCg","blCgSet","blPd","nonRes","sdltOvOn","lrOvOn","bridgeOn","bridgeOnSet","brFeesAdded","mgmtVat","holdOn","licOn","rgiOn","coOn","ctMarginal","divOn","saleOvOn","saleAgentVat"];
+var STRINGS = ["blTax","blDenom","mode","name","sourceFeeUnit","prodFeeUnit","repay","refiRepay","prodFeePay","brBasis","brIntType","loanBasis","divBandA","divBandB"];
 // short keys for share links; v1 keys kept identical so older links still open
 var SHORT = {mode:"m",name:"n",price:"p",nonRes:"nr",sdltOvOn:"so",sdltOv:"sv",sourceFee:"sf",sourceFeeUnit:"su",spvSetup:"ss",
  ltv:"l",rate:"r",term:"t",repay:"rp",brLtv:"bl",brRate:"br",brTerm:"bt",brArr:"ba",brExit:"bx",
@@ -462,7 +763,10 @@ var SHORT = {mode:"m",name:"n",price:"p",nonRes:"nr",sdltOvOn:"so",sdltOv:"sv",s
  holdOn:"ho",holdMonths:"hm",councilTaxMo:"ctx",utilitiesMo:"ut",vacantInsMo:"vi",
  licOn:"lco",licFee:"lcf",licYears:"lcy",rgiOn:"rgo",rgiAnnual:"rga",coOn:"coo",csFee:"csf",bankYr:"bky",
  divOn:"dvo",payout:"dpo",divAllow:"dva",divBandA:"dba",divBandB:"dbb",divRateA:"dra",divRateB:"drb",
- exitYear:"xy",saleOvOn:"xso",salePrice:"xsp",saleAgentPct:"xag",saleAgentVat:"xav",saleLegal:"xlg"};
+ exitYear:"xy",saleOvOn:"xso",salePrice:"xsp",saleAgentPct:"xag",saleAgentVat:"xav",saleLegal:"xlg",
+ blCf:"bcf",blEq:"beq",blCg:"bcg",blCgSet:"bcs",blPd:"bpd",blGrowth:"bgr",blYears:"byr",blTax:"btx",blDenom:"bdn",rmRate:"rmr",rmFee:"rmf",relLtv:"rlt"};
+/* v4 labels: internal mode "brrr" (cash or bridge, works, refinance) is shown as "BTL"; internal mode "btl" (mortgage purchase) is shown as "Turnkey". Internal values are unchanged so old links and saved deals keep working. */
+function modeLabel(s){ return s && s.mode==="brrr" ? "BTL" : "Turnkey"; }
 var STORE_KEY = "spvBtlCalculator.deals.v1";
 var S = Object.assign({}, DEFAULTS);
 
@@ -764,7 +1068,7 @@ var TIPS = {
   sdlt:"Auto-calculated at the England & NI higher rates for limited companies buying dwellings: 5% up to £125,000, 7% to £250,000, 10% to £925,000, 15% to £1.5m, 17% above. Nothing below £40,000.",
   lr:"HM Land Registry Scale 1 fee for registering a transfer of the whole of a registered title through the portal or Business Gateway: £20 up to £80,000, £40 to £100,000, £100 to £200,000, £150 to £500,000, £295 to £1m, £500 above. Postal applications cost more. Editable override available.",
   bridge:"Bridging can fund the purchase in either mode. The mortgage then repays the bridge. Retained interest is deducted from the advance at the start; serviced interest is paid monthly in cash; rolled-up interest is added to the loan and repaid at the end (compounded monthly).",
-  mort:"Set the loan by LTV or enter the gross loan. In BRRR mode, or whenever bridging is on, this is the mortgage that repays the bridge.",
+  mort:"Set the loan by LTV or enter the gross loan. In BTL mode, or whenever bridging is on, this is the mortgage or refinance that repays the bridge.",
   erc:"Early repayment charge if the mortgage is repaid during the fixed period, used in the exit estimate. Enter the lender's charge; 0 means none.",
   hold:"Costs while the property is empty during works: monthly amount × months empty. Off by default; enter your own figures.",
   lic:"Selective or additional licensing fee, paid upfront and shown spread over the licence term as an annual running cost (memo only, not deducted twice).",
@@ -909,7 +1213,37 @@ var SECTIONS = [
     {k:"divBandB", label:"Daniel's dividend tax band", type:"seg", opts:[["basic","Basic"],["higher","Higher"],["additional","Additional"],["custom","Custom"]], show:"divOn"},
     {k:"divRateB", label:"Daniel's dividend tax rate", post:"%", show:"divOn&&divBandB=custom"}
   ]},
-  {id:"exit", title:"Exit / sale", open:false, sub:"subExit", fields:[
+  {id:"holdRefi", title:"Refinance from the bridge", open:true, sub:"subHoldRefi", fields:[
+    {k:"gdv", label:"Refinance value (GDV)", pre:"£", show:"brrr"},
+    {k:"loanBasis", label:"Loan set by", type:"seg", opts:[["ltv","LTV"],["loan","Gross loan"]]},
+    {k:"refiLtv", label:"Refinance LTV (of GDV)", post:"%", show:"loanBasis=ltv&&brrr"},
+    {k:"ltv", label:"Mortgage LTV (of purchase price)", post:"%", show:"loanBasis=ltv&&btl"},
+    {k:"refiLoanAmt", label:"Gross refinance loan", pre:"£", show:"loanBasis=amount&&brrr"},
+    {k:"loanAmt", label:"Gross loan", pre:"£", show:"loanBasis=amount&&btl"},
+    {k:"refiRate", label:"New mortgage rate", post:"% p.a.", show:"brrr"},
+    {k:"rate", label:"Mortgage rate", post:"% p.a.", show:"btl"},
+    {k:"refiTerm", label:"New mortgage term", post:"years", show:"brrr"},
+    {k:"term", label:"Mortgage term", post:"years", show:"btl"},
+    {k:"prodFee", label:"Product / arrangement fee", unit:"prodFeeUnit"},
+    {k:"valuation", label:"Valuation / survey", pre:"£"},
+    {k:"refiVal", label:"Refinance valuation (extra)", pre:"£", show:"brrr"},
+    {k:"legalRefi", label:"Legal & conveyancing (refinance)", pre:"£", show:"refi"},
+    {k:"brTerm", label:"Timing: months until the mortgage repays the bridge", post:"months", show:"bridgeOn"}
+  ], line:"holdRefiLine", note:"These are the same figures as in Finance, shown here for the refinance. Changing one changes both."},
+  {id:"remort", title:"Remortgage at the end of each fixed period", open:true, sub:"subRemort", fields:[
+    {k:"fixedYears", label:"Fixed-rate period", post:"years"},
+    {k:"rmRate", label:"New rate assumption at remortgage", post:"% p.a."},
+    {k:"rmFee", label:"Product fee at remortgage", pre:"£"},
+    {k:"ercPct", label:"Early repayment charge (only if refinancing before the fixed period ends)", post:"% of balance"}
+  ], line:"remortLine"},
+  {id:"release", title:"Equity release on future remortgages", open:true, sub:"subRelease", fields:[
+    {k:"capGrowth", label:"Annual capital growth", post:"% / yr"},
+    {k:"relLtv", label:"Target LTV at remortgage", post:"%"}
+  ], custom:"releaseTable"},
+  {id:"holdView", title:"Long-term hold", open:true, sub:"subHoldView", fields:[
+    {k:"blYears", label:"Hold period", post:"years"}
+  ], custom:"holdTable", note:"Value grows at the annual capital growth rate above. The loan follows the repayment type; interest-only loans stay the same. No sale is assumed."},
+  {id:"exit", title:"If ever sold", open:false, sub:"subExit", fields:[
     {k:"exitYear", label:"Sale year", post:"years", tip:"exit"},
     {k:"saleOvOn", label:"Override sale price", type:"switch"},
     {k:"salePrice", label:"Sale price", pre:"£", show:"saleOvOn"},
@@ -919,48 +1253,95 @@ var SECTIONS = [
   ], note:"Early repayment charge and fixed period are set in the Mortgage section. Capital growth is set under the 10-year projection."}
 ];
 
-var SEC_GROUP = {purchase:"purchase", works:"purchase", fees:"purchase", bridge:"finance", mort:"finance", running:"running", exit:"exit", spv:"partners", extract:"partners"};
+var SEC_GROUP = {purchase:"purchase", works:"purchase", fees:"purchase", bridge:"finance", mort:"finance", running:"running", exit:"exit", holdRefi:"exit", remort:"exit", release:"exit", holdView:"exit", spv:"partners", extract:"partners"};
 function buildForm(){
   var html = {purchase:"", finance:"", running:"", exit:"", partners:""};
   SECTIONS.forEach(function(sec){
-    html[SEC_GROUP[sec.id]] += '<details class="sec" id="sec_'+sec.id+'" open><summary><span class="t">'+sec.title+'</span><span class="sub num" id="'+sec.sub+'"></span></summary><div class="sec-body"><div class="grid">'+
+    html[SEC_GROUP[sec.id]] += '<details class="sec" id="sec_'+sec.id+'"'+(sec.open?" open":"")+'><summary><span class="t">'+sec.title+'</span><span class="sub num" id="'+sec.sub+'"></span></summary><div class="sec-body"><div class="grid">'+
       sec.fields.map(fieldHtml).join("") +
       (sec.line ? '<div class="calc-line" id="'+sec.line+'"></div>' : "") +
-      '</div>' + (sec.note ? '<p class="note">'+esc(sec.note)+'</p>' : "") + '</div></details>';
+      '</div>' + (sec.custom ? '<div class="tbl-wrap hold-tbl"><table id="'+sec.custom+'"></table></div>' : "") + (sec.note ? '<p class="note">'+esc(sec.note)+'</p>' : "") + '</div></details>';
   });
-  el("inputs").innerHTML = ["purchase","finance","running","exit"].map(function(g){ return '<div class="igroup" data-igroup="'+g+'">'+html[g]+'</div>'; }).join("");
+  el("inputs").innerHTML = '<div class="deal-summary" id="dealSummary"></div>' + ["purchase","finance","running","exit"].map(function(g){ return '<div class="igroup" data-igroup="'+g+'">'+html[g]+'</div>'; }).join("");
   el("partnerInputs").innerHTML = html.partners;
+  ["accountancy","coOn","csFee","bankYr"].forEach(function(k){ var i=document.getElementById("in_"+k); var f=i&&i.closest(".f"); if(f){ f.hidden = true; f.classList.add("company-level"); } });
+  // v4: the Refinance & hold sections repeat some Finance inputs; give repeats unique ids so labels point at their own input
+  var seen = {};
+  document.querySelectorAll('#inputs [id^="in_"]').forEach(function(inp){
+    var id = inp.id;
+    if(!seen[id]){ seen[id] = 1; return; }
+    seen[id]++;
+    var nid = id + "_" + seen[id];
+    var lab = inp.closest(".f") && inp.closest(".f").querySelector('label[for="'+id+'"]');
+    inp.id = nid;
+    if(lab) lab.setAttribute("for", nid);
+  });
 }
 
 /* ================= tabs ================= */
-var TABS = ["deal","results","partners","proj","saved","records"];
-var SUBS = [["purchase","Purchase"],["finance","Finance"],["running","Running costs"],["exit","Exit"]];
-var curTab = "deal", curSub = "purchase";
+var TABS = ["overview","deals","portfolio","partners","areas","records"];
+var TOP_OF = {overview:"overview", deal:"deals", deals:"deals", results:"deals", proj:"deals", saved:"deals", pipeline:"deals", portfolio:"portfolio", partners:"partners", records:"records", areas:"areas"};
+var curTab = "overview", curSub = "summary", curView = "calc";
+var SUBS = [["summary","Summary"],["purchase","Purchase"],["finance","Finance"],["running","Running costs"],["exit","Refinance & hold"],["returns","Returns"],["results","Results"],["proj","Projections"]];
 function setTab(t, focus){
-  if(TABS.indexOf(t)<0) t = "deal";
-  curTab = t;
-  document.body.dataset.tab = t;
+  if(t==null || t==="") t = "overview";
+  var top = TOP_OF[t];
+  if(!top){ t = "overview"; top = "overview"; }
+  if(t==="results" || t==="proj"){ curView = "calc"; setSub(t); }
+  else if(t==="saved" || t==="pipeline"){ curView = t; }
+  else if(t==="deal"){ curView = "calc"; if(curSub==="results" || curSub==="proj") setSub("summary"); }
+  if(t==="deals" && curView!=="calc"){ /* keep chosen view */ }
+  curTab = top;
+  document.body.dataset.tab = top;
+  var pane = top;
+  if(top==="deals"){
+    if(curView==="saved") pane = "saved";
+    else if(curView==="pipeline") pane = "pipeline";
+    else pane = (curSub==="results") ? "results" : (curSub==="proj" ? "proj" : "deal");
+  }
+  document.body.dataset.pane = pane;
+  document.body.dataset.dview = curView;
   document.querySelectorAll('#tabs [role="tab"]').forEach(function(b){
-    var on = b.dataset.tab===t;
+    var on = b.dataset.tab===top;
     b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
     if(on && focus) b.focus();
   });
-  document.querySelectorAll(".pane").forEach(function(p){ p.hidden = p.dataset.pane!==t; });
-  try{ history.replaceState(null, "", location.pathname + location.search + (t==="deal" ? "" : "#"+t)); }catch(e){}
+  document.querySelectorAll(".pane").forEach(function(p){ p.hidden = p.dataset.pane!==pane; });
+  document.querySelectorAll("[data-dview]").forEach(function(b){ if(b.tagName==="BUTTON") b.setAttribute("aria-pressed", String(b.dataset.dview===curView)); });
+  var hash = top==="overview" ? "" : (top==="deals" ? (curView!=="calc" ? curView : (pane==="results" ? "results" : (pane==="proj" ? "proj" : "deals"))) : top);
+  try{ history.replaceState(null, "", location.pathname + location.search + (hash ? "#"+hash : "")); }catch(e){}
   window.scrollTo(0,0);
   layout();
-  if(t==="proj" && window.__lastResult) renderProj(window.__lastResult);
+  if(pane==="proj" && window.__lastResult) renderProj(window.__lastResult);
+  if(top==="portfolio") renderPortfolio();
+  if(pane==="pipeline") renderPipeline();
+  if(pane==="saved") renderSaved();
+  if(top==="overview") renderOverview();
+  if(top==="areas") renderAreas();
+  syncMore();
 }
 function setSub(g){
-  if(!SUBS.some(function(x){return x[0]===g;})) g = "purchase";
+  if(!SUBS.some(function(x){return x[0]===g;})) g = "summary";
   curSub = g;
   document.body.dataset.sub = g;
   document.querySelectorAll("[data-sub]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.sub===g)); });
   var i = SUBS.map(function(x){return x[0];}).indexOf(g);
   var prev = el("subPrev"), next = el("subNext");
   prev.hidden = i===0;
-  if(i===SUBS.length-1){ next.innerHTML = '<span>See results</span> &rarr;'; next.dataset.step = "results"; }
+  if(i===SUBS.length-1){ next.innerHTML = '<span>Saved deals</span> &rarr;'; next.dataset.step = "saved"; }
   else { next.innerHTML = '<span>Next: '+SUBS[i+1][1]+'</span> &rarr;'; next.dataset.step = "1"; }
+  document.querySelectorAll(".subnav-deal").forEach(function(nv){
+    var pv = nv.querySelector('[data-step="-1"]'), nx = nv.querySelector(".btn:not(.ghost)") || nv.querySelectorAll("button")[1];
+    if(pv) pv.hidden = prev.hidden;
+    if(nx && nx!==pv){ nx.innerHTML = next.innerHTML; nx.dataset.step = next.dataset.step; }
+  });
+  if(curTab==="deals" && curView==="calc"){
+    var pane = g==="results" ? "results" : (g==="proj" ? "proj" : "deal");
+    document.body.dataset.pane = pane;
+    document.querySelectorAll(".pane").forEach(function(p){ p.hidden = p.dataset.pane!==pane; });
+    layout();
+    if(pane==="proj" && window.__lastResult) renderProj(window.__lastResult);
+  }
   window.scrollTo(0,0);
 }
 function bindTabs(){
@@ -982,7 +1363,7 @@ function bindTabs(){
     var i = SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i>0) setSub(SUBS[i-1][0]);
   });
   el("subNext").addEventListener("click", function(){
-    if(el("subNext").dataset.step==="results"){ setTab("results"); return; }
+    if(el("subNext").dataset.step==="saved"){ curView="saved"; setTab("deals"); return; }
     var i = SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i<SUBS.length-1) setSub(SUBS[i+1][0]);
   });
   window.addEventListener("hashchange", function(){ var h = location.hash.slice(1); if(h && h!==curTab) setTab(h); });
@@ -1008,6 +1389,7 @@ function syncInputs(){
   document.body.classList.toggle("mode-brrr", S.mode==="brrr");
   document.body.classList.toggle("mode-btl", S.mode!=="brrr");
   document.querySelectorAll(".refi-only").forEach(function(e){ e.hidden = !r.refi; });
+  document.querySelectorAll(".hero .refi-only").forEach(function(e){ e.hidden = true; });
   document.querySelectorAll("[data-mode]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.mode===S.mode)); });
   document.querySelectorAll("[data-k]").forEach(function(inp){
     var k=inp.dataset.k;
@@ -1049,16 +1431,17 @@ function render(){
   } else el("bridgeLine").hidden = true;
   el("mortLine").innerHTML = "Loan <b>"+gbp(r.baseLoan)+"</b>"+(isFinite(r.mortLtv)?" ("+pct(r.mortLtv)+" of "+(brrr?"GDV":"price")+")":"")+(r.feeAdded&&r.prodFee?" + product fee = <b>"+gbp(r.loan)+"</b>":"")+" · monthly payment <b>"+gbp(r.mortPay,2)+"</b>";
 
-  el("heroK").textContent = refi ? (r.bridgeOn ? "Peak cash required (before mortgage)" : "Cash put in before refinance") : "Total cash required";
-  el("heroV").textContent = gbp(r.totalCashIn);
-  el("kMonthly").textContent = gbp(r.netMonthly); el("kMonthly").className = "v num"+(r.netMonthly<0?" neg":"");
-  el("kMonthlyPost").textContent = gbp(r.postMonthly)+" post-Corp Tax";
-  el("kAnnual").textContent = gbp(r.netAnnual); el("kAnnual").className = "v num"+(r.netAnnual<0?" neg":"");
-  el("kAnnualPost").textContent = gbp(r.postAnnual)+" post-Corp Tax";
+  el("heroK").textContent = "Capital employed";
+  el("heroV").textContent = gbp(r.capitalBase);
+  var pNetAnn = propNetAnnual(S, r);
+  el("kMonthly").textContent = gbp(pNetAnn/12); el("kMonthly").className = "v num"+(pNetAnn<0?" neg":"");
+  var nroiH = netRoiDeal(S, r);
+  el("kAnnual").textContent = isFinite(nroiH) ? pct(nroiH) : "–"; el("kAnnual").className = "v num"+(nroiH<0?" neg":"");
   el("kGross").textContent = pct(r.grossYield);
   el("kNet").textContent = pct(r.netYield);
-  el("kRoe").textContent = isFinite(r.coc) ? pct(r.coc) : (r.capitalBase<=0 ? "No cash left in" : "–");
-  el("kRoeS").textContent = "pre-tax" + (isFinite(r.cocPost) ? " · "+pct(r.cocPost)+" post-tax" : "") + (refi ? " · on money left in" : "");
+  var blH = blendedCalc(S, r);
+  el("kRoe").textContent = isFinite(blH.y1) ? pct(blH.y1) : "–";
+  el("kRoeS").textContent = "year 1" + (isFinite(blH.ann) ? " · "+pct(blH.ann)+" annualised over "+blH.N+" yrs" : "");
   if(refi){
     el("kLeft").textContent = gbp(r.cashLeftIn);
     el("kLeftS").textContent = "of "+gbp(r.totalCashIn)+" put in";
@@ -1075,13 +1458,18 @@ function render(){
   var pillTxt = {pass:"Pass",warn:"Borderline",fail:"Fail"}[r.icrStatus] + (isFinite(r.icr) ? " · ICR "+pct(r.icr,0) : "");
   [el("icrPill"), el("icrPill2")].forEach(function(p){ p.className="pill "+r.icrStatus; p.textContent=pillTxt; });
   el("fA").textContent = gbp(r.dlA); el("fB").textContent = gbp(r.dlB);
-  el("mbK").textContent = refi ? "Peak cash required" : "Total cash required";
-  el("mbCash").textContent = gbp(r.totalCashIn);
-  el("mbMonthly").textContent = gbp(r.netMonthly);
-  el("mbRoe").textContent = isFinite(r.coc) ? pct(r.coc) : "–";
+  el("mbK").textContent = "Capital employed";
+  el("mbCash").textContent = gbp(r.capitalBase);
+  el("mbMonthly").textContent = gbp(propNetAnnual(S, r)/12);
+  el("mbRoe").textContent = isFinite(netRoiDeal(S, r)) ? pct(netRoiDeal(S, r)) : "–";
 
   renderDonut(r); renderCash(r); renderDL(r); renderICR(r); renderSens(); renderCF(r); renderDiv(r); renderExit(r); renderProj(r);
   window.__lastResult = r;
+  renderDealSummary(r);
+  renderGdvFlag();
+  renderReturns(r);
+  if(el("capitalBody")) el("capitalBody").innerHTML = capitalHtml(S, r);
+  renderHold(r);
 }
 
 var GROUP_COLORS = {"Deposit":"#1D2C33","Purchase deposit":"#1D2C33","Purchase price (cash)":"#1D2C33","SDLT":"#2A3B43","Fees":"#5F717A","Works & furnishing":"#B08D57","Compliance & setup":"#B8995A","Holding costs":"#8C9BA3","Bridging costs":"#4A443E"};
@@ -1186,14 +1574,12 @@ function renderCF(r){
     row(["Less void allowance", "−"+gbp(r.voidLoss,2)]) +
     row(["Less letting &amp; management"+(S.mgmtVat?" (incl. VAT)":""), "−"+gbp(r.mgmt,2)]) +
     row(["Less maintenance reserve", "−"+gbp(r.maint,2)]) +
-    row(["Less insurance, service charge, compliance, accountancy"+(r.rgi?", rent guarantee":"")+(r.company?", company costs":"")+", other", "−"+gbp(r.fixed,2)]) +
+    row(["Less insurance, service charge, compliance"+(r.rgi?", rent guarantee":"")+", other", "−"+gbp(r.fixed - companyAnnualInDeal(S)/12,2)]) +
     row(["Less mortgage payment", "−"+gbp(r.mortPay,2)]) +
-    row(["Net cashflow (pre-tax)", gbp(r.netMonthly,2)], "total") +
-    row(["Corporation Tax (monthly equivalent)", "−"+gbp(r.ct/12,2)]) +
-    row(["Net cashflow (post-Corp Tax)", gbp(r.postMonthly,2)], "total");
+    row(["Net property cash flow", gbp(propNetAnnual(S, r)/12,2)], "total");
   if(r.licAnnual) b += row(["Memo: licence fee spread over term (paid upfront)", gbp(r.licAnnual/12,2)]);
   el("cfTable").innerHTML = h + "<tbody>"+b+"</tbody>";
-  el("cfSub").textContent = "taxable profit "+gbp(r.taxable)+"/yr";
+  el("cfSub").textContent = "before company costs and tax, which are in Overview";
 }
 
 function renderDiv(r){
@@ -1320,12 +1706,12 @@ function renderSaved(){
   if(!deals.length){ el("savedList").innerHTML = '<div class="empty">No saved deals yet. Set up a deal and choose “Save deal”.</div>'; el("compareWrap").hidden = true; return; }
   el("savedList").innerHTML = deals.map(function(d){
     var st = dealState(d), r = compute(st);
-    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(st.name)+'</span><span class="meta">'+esc(st.mode==="brrr"?"BRRR":"BTL")+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
-      '<button class="btn ghost small" type="button" data-act="load">Load</button><button class="btn ghost small" type="button" data-act="del">Delete</button></div>';
+    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(st.name)+'</span><span class="meta">'+esc(modeLabel(st))+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
+      stageSelect(d)+(inPortfolio(d.id)?'<span class="inpf">In portfolio</span>':'')+'<span class="acts"><button class="btn ghost small" type="button" data-act="pf">Add to portfolio</button><button class="btn ghost small" type="button" data-act="load">Load</button><button class="btn ghost small" type="button" data-act="del">Delete</button></span></div>';
   }).join("");
 }
 var CMP_ROWS = [
-  ["Mode", function(s,r){ return r.brrr ? "Turnkey / BRRR" : "BTL / Turnkey Buy"; }],
+  ["Mode", function(s,r){ return modeLabel(s); }],
   ["Bridging", function(s,r){ return r.bridgeOn ? "Yes · "+gbp(r.G) : "No"; }],
   ["Purchase price", function(s,r){ return gbp(r.price); }],
   ["SDLT", function(s,r){ return gbp(r.sdlt); }],
@@ -1425,7 +1811,7 @@ function bindEvents2(){
     try{ history.replaceState(null, "", "?" + encodeState(S)); }catch(e){}
     copyText(url).then(function(){ toast("Share link copied"); }, function(){ window.prompt("Copy this link", url); });
   });
-  el("btnReset").addEventListener("click", function(){ S = Object.assign({}, DEFAULTS); try{ history.replaceState(null,"",location.pathname); }catch(e){} refresh(); toast("Reset to defaults"); });
+  el("btnReset").addEventListener("click", function(){ CMPS = JSON.parse(JSON.stringify(COMP_DEFAULTS)); saveCompsCurrent(); renderComps(); S = Object.assign({}, DEFAULTS); try{ history.replaceState(null,"",location.pathname); }catch(e){} refresh(); toast("Reset to defaults"); });
   el("btnSave").addEventListener("click", function(){ el("saveName").value = S.name && S.name!=="Untitled deal" ? S.name : ""; el("saveDlg").showModal(); setTimeout(function(){ el("saveName").focus(); }, 30); });
   el("saveDlg").addEventListener("close", function(){
     if(el("saveDlg").returnValue!=="save") return;
@@ -1434,9 +1820,10 @@ function bindEvents2(){
     var deals = loadDeals();
     var existing = deals.filter(function(d){ return d.s.name===nm; })[0];
     var snap = Object.assign({}, S); snap.bridgeOn = bridgeOnFor(S); snap.bridgeOnSet = true;
-    if(existing){ existing.s = snap; existing.saved = Date.now(); }
-    else { deals.push({id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), s: snap, saved: Date.now()}); }
-    saveDeals(deals); renderSaved(); renderCompare(); toast(existing ? "Deal updated" : "Deal saved");
+    var compsSnap = JSON.parse(JSON.stringify(CMPS));
+    if(existing){ existing.s = snap; existing.saved = Date.now(); existing.comps = compsSnap; }
+    else { deals.push({id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), s: snap, saved: Date.now(), comps: compsSnap}); }
+    saveDeals(deals); renderSaved(); renderCompare(); renderPipeline(); toast(existing ? "Deal updated" : "Deal saved");
   });
   el("savedList").addEventListener("click", function(e){
     var btn = e.target.closest("button[data-act]"); if(!btn) return;
@@ -1444,11 +1831,11 @@ function bindEvents2(){
     var deals = loadDeals();
     if(btn.dataset.act==="load"){
       var d = deals.filter(function(x){return x.id===id;})[0];
-      if(d){ S = dealState(d); refresh(); toast("Loaded “"+S.name+"”"); setTab("deal"); }
-    } else {
+      if(d){ S = dealState(d); CMPS = Object.assign(JSON.parse(JSON.stringify(COMP_DEFAULTS)), d.comps||{}); if(!Array.isArray(CMPS.rows)) CMPS.rows=[]; saveCompsCurrent(); refresh(); renderComps(); toast("Loaded “"+S.name+"”"); setTab("deal"); }
+    } else if(btn.dataset.act==="del") {
       saveDeals(deals.filter(function(x){return x.id!==id;}));
       compareIds = compareIds.filter(function(x){return x!==id;});
-      renderSaved(); renderCompare();
+      renderSaved(); renderCompare(); renderPipeline();
     }
   });
   el("savedList").addEventListener("change", function(e){
@@ -1464,7 +1851,7 @@ function bindEvents2(){
 
 function layout(){
   var col = el("summaryCol"), grid = document.querySelector(".deal-grid"), inputs = el("inputs");
-  if(curTab === "results"){
+  if(document.body.dataset.pane === "results"){
     var rp = el("pane_results");
     if(col.parentNode !== rp || rp.firstChild !== col) rp.insertBefore(col, rp.firstChild);
     return;
@@ -1476,17 +1863,1307 @@ function layout(){
   }
 }
 
+/* ================= v4: portfolio & pipeline ================= */
+var PF_KEY = "spvBtlCalculator.portfolio.v1";
+var STAGES = [["looking","Looking"],["offer","Offer made"],["agreed","Agreed"],["bought","Bought"]];
+function loadPf(){ try{ var d = JSON.parse(localStorage.getItem(PF_KEY)||"[]"); return Array.isArray(d)?d:[]; }catch(e){ return []; } }
+function savePf(d){ try{ localStorage.setItem(PF_KEY, JSON.stringify(d)); }catch(e){ toast("Could not save in this browser"); } }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function stageOf(d){ return STAGES.some(function(x){return x[0]===d.stage;}) ? d.stage : "looking"; }
+function stageLabel(k){ var x = STAGES.filter(function(y){return y[0]===k;})[0]; return x ? x[1] : "Looking"; }
+function fmtDate(d){ if(!d) return "–"; var p=String(d).split("-"); if(p.length!==3) return esc(d); var dt=new Date(+p[0], +p[1]-1, +p[2]); return isNaN(dt) ? esc(d) : dt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+function nOr0(v){ return isFinite(v) ? v : 0; }
+
+/* snapshot of a calculated deal as a portfolio property */
+function propFromState(st){
+  var r = compute(st);
+  return {
+    name: st.name && st.name!=="Untitled deal" ? st.name : "",
+    strategy: modeLabel(st),
+    date: "",
+    price: r.price,
+    value: r.value,
+    loan: r.loan,
+    rate: r.loanRate,
+    rent: r.rent,
+    running: r.rent - r.mortPay - r.netMonthly,
+    mort: r.mortPay,
+    cash: r.capitalBase,
+    inputs: Object.assign({}, st)
+  };
+}
+function pfNet(p){ return num(p.rent) - num(p.running) - num(p.mort); }
+
+function pfTotals(list){
+  var t = {n:list.length, value:0, debt:0, rent:0, running:0, mort:0, cash:0, price:0};
+  list.forEach(function(p){ t.value+=num(p.value); t.debt+=num(p.loan); t.rent+=num(p.rent); t.running+=num(p.running); t.mort+=num(p.mort); t.cash+=num(p.cash); t.price+=num(p.price); });
+  t.equity = t.value - t.debt;
+  t.ltv = t.value>0 ? t.debt/t.value*100 : NaN;
+  t.net = t.rent - t.running - t.mort;
+  t.grossYield = t.value>0 ? t.rent*12/t.value*100 : NaN;
+  t.netYield = t.value>0 ? (t.rent - t.running)*12/t.value*100 : NaN;
+  t.roi = t.cash>0 ? t.net*12/t.cash*100 : NaN;
+  return t;
+}
+function renderPortfolio(){
+  var list = loadPf(), t = pfTotals(list);
+  function cell(k, v, s, cls){ return '<div'+(cls?' class="'+cls+'"':'')+'><div class="k">'+k+'</div><div class="v'+(typeof v==="number"&&v<0?" neg":"")+'">'+(typeof v==="number"?gbp(v):v)+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; }
+  el("pfTotals").innerHTML = '<div class="tg">'+
+    cell("Properties", String(t.n), "", "lead") +
+    cell("Total value", t.value, "current values") +
+    cell("Total debt", t.debt, "loans outstanding") +
+    cell("Total equity", t.equity, "value less debt") +
+    '<div class="sep"></div>' +
+    cell("LTV", pct(t.ltv), "debt ÷ value") +
+    cell("Gross rent / month", t.rent, gbp(t.rent*12)+" / year") +
+    cell("Running costs / month", t.running, "excl. mortgage") +
+    cell("Mortgage payments / month", t.mort, "") +
+    '<div class="sep"></div>' +
+    cell("Net cash flow / month", t.net, "before Corporation Tax") +
+    cell("Gross yield", pct(t.grossYield), "annual rent ÷ value") +
+    cell("Net yield", pct(t.netYield), "after running costs, on value") +
+    cell("Cash left in", t.cash, "") +
+    cell("ROI on cash left in", isFinite(t.roi)?pct(t.roi):"–", "annual net cash flow, pre-tax") +
+    (function(){ var pb = pfBlended(list); return '<div><div class="k">Blended return</div><div class="v'+(pb.pct<0?" neg":"")+'">'+(isFinite(pb.pct)?pct(pb.pct):"–")+'</div><div class="s">weighted: counted amounts &divide; cash left in, year 1'+(pb.skipped?' · '+pb.skipped+' without cash in left out':'')+'</div></div>'; })() +
+    '</div>';
+  el("pfCount").textContent = t.n ? t.n + (t.n===1?" property":" properties") : "";
+  el("pfEmpty").hidden = t.n>0;
+  el("pfTable").hidden = !t.n;
+  var h = "<thead><tr><th>Property</th><th>Strategy</th><th>Purchased</th><th>Price</th><th>Value</th><th>Loan</th><th>Rate</th><th>Rent / mo</th><th>Cash flow / mo</th><th></th></tr></thead>";
+  var acts = function(p){ return '<button class="btn ghost small" type="button" data-pf="open" title="Open in Deal tab">Open</button><button class="btn ghost small" type="button" data-pf="edit">Edit</button><button class="btn ghost small danger" type="button" data-pf="del">Remove</button>'; };
+  el("pfTable").innerHTML = h + "<tbody>" + list.map(function(p){
+    var net = pfNet(p);
+    return '<tr data-id="'+esc(p.id)+'"><td class="nm">'+esc(p.name||"Unnamed property")+'</td><td>'+esc(p.strategy||"–")+'</td><td>'+fmtDate(p.date)+'</td><td>'+gbp(num(p.price))+'</td><td>'+gbp(num(p.value))+'</td><td>'+gbp(num(p.loan))+'</td><td>'+pct(num(p.rate),2)+'</td><td>'+gbp(num(p.rent))+'</td><td'+(net<0?' class="neg"':'')+'>'+gbp(net)+'</td><td><div class="acts">'+acts(p)+'</div></td></tr>';
+  }).join("") + "</tbody>";
+  el("pfCards").innerHTML = list.map(function(p){
+    var net = pfNet(p);
+    function kv(k,v){ return '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>'; }
+    return '<div class="pf-card" data-id="'+esc(p.id)+'"><div class="top-r"><span class="nm">'+esc(p.name||"Unnamed property")+'</span><span class="st">'+esc(p.strategy||"")+(p.date?' · '+fmtDate(p.date):'')+'</span></div>'+
+      '<dl>'+kv("Price",gbp(num(p.price)))+kv("Value",gbp(num(p.value)))+kv("Loan",gbp(num(p.loan)))+kv("Rate",pct(num(p.rate),2))+kv("Rent / mo",gbp(num(p.rent)))+kv("Cash flow / mo",'<span'+(net<0?' class="neg"':'')+'>'+gbp(net)+'</span>')+'</dl>'+
+      '<div class="acts">'+acts(p)+'</div></div>';
+  }).join("");
+}
+
+/* ---------- add / edit dialog ---------- */
+var pfDraft = null;
+var PF_FIELDS = ["name","strategy","date","price","value","loan","rate","rent","running","mort","cash"];
+function openPfDialog(draft, opts){
+  pfDraft = draft; opts = opts || {};
+  el("pfDlgTitle").textContent = opts.title || "Add to portfolio";
+  el("pfSaveBtn").textContent = opts.saveLabel || "Add to portfolio";
+  el("pfDlgNote").hidden = !opts.note; el("pfDlgNote").textContent = opts.note || "";
+  PF_FIELDS.forEach(function(k){
+    var i = el("pf_"+k);
+    if(k==="name" || k==="strategy" || k==="date") i.value = draft[k] || (k==="strategy" ? "BTL" : "");
+    else i.value = draft[k]==null || draft[k]==="" ? "" : fmtIn(Math.round(num(draft[k])*100)/100);
+  });
+  updatePfNet();
+  el("pfDlg").returnValue = "";
+  el("pfDlg").showModal();
+}
+function readPfDialog(){
+  var o = {};
+  PF_FIELDS.forEach(function(k){ var i = el("pf_"+k); o[k] = (k==="name"||k==="strategy"||k==="date") ? i.value.trim() : (i.value.trim()==="" ? 0 : num(i.value)); });
+  return o;
+}
+function updatePfNet(){ var o = readPfDialog(); el("pfNetLine").innerHTML = "Monthly cash flow <b>"+gbp(pfNet(o),2)+"</b> (rent − running costs − mortgage payment)"; }
+function confirmAction(title, text, okLabel){
+  el("confirmTitle").textContent = title; el("confirmText").textContent = text; el("confirmOk").textContent = okLabel || "Remove";
+  el("confirmDlg").returnValue = "";
+  el("confirmDlg").showModal();
+  return new Promise(function(res){ el("confirmDlg").addEventListener("close", function(){ res(el("confirmDlg").returnValue==="ok"); }, {once:true}); });
+}
+
+function startAddFromState(st, source){
+  var d = propFromState(st);
+  d.source = source || null;
+  var existing = source && source.savedId ? loadPf().filter(function(p){ return p.savedId===source.savedId; })[0] : null;
+  openPfDialog(d, {title:"Add to portfolio", note: existing ? "This saved deal is already in the portfolio. Adding it again creates a second entry." : "Check the figures and add the purchase date. Current value starts from the deal’s "+(compute(st).brrr ? "post-works value (GDV)" : "purchase price")+"; change it if you have a newer valuation."});
+}
+function startManualAdd(){
+  openPfDialog({name:"", strategy:"BTL", date:"", price:"", value:"", loan:"", rate:"", rent:"", running:"", mort:"", cash:""}, {title:"Add property", note:"Enter the property’s figures. Monthly cash flow is worked out from rent, running costs and mortgage payment."});
+}
+function commitPfDraft(){
+  var o = readPfDialog();
+  var list = loadPf();
+  if(pfDraft && pfDraft.editId){
+    list = list.map(function(p){ if(p.id!==pfDraft.editId) return p; return Object.assign({}, p, o); });
+    savePf(list); renderPortfolio(); toast("Property updated");
+  } else {
+    var p = Object.assign({id:uid(), added:Date.now()}, o);
+    if(pfDraft && pfDraft.inputs) p.inputs = pfDraft.inputs;
+    if(pfDraft && pfDraft.source && pfDraft.source.savedId){
+      p.savedId = pfDraft.source.savedId;
+      var deals = loadDeals(); var hit=false;
+      deals.forEach(function(d){ if(d.id===p.savedId){ d.stage="bought"; hit=true; } });
+      if(hit) saveDeals(deals);
+    }
+    list.push(p); savePf(list); renderPortfolio(); renderSaved(); renderPipeline(); toast("Added to portfolio");
+  }
+  pfDraft = null;
+}
+function openPropInDeal(p){
+  if(p.inputs){ S = Object.assign({}, DEFAULTS, p.inputs); }
+  else {
+    S = Object.assign({}, DEFAULTS);
+    S.name = p.name || "Untitled deal"; S.price = num(p.price); S.rent = num(p.rent);
+    S.mode = p.strategy==="BTL" ? "brrr" : "btl";
+    if(S.mode==="brrr"){ S.gdv = num(p.value); S.refiLoanAmt = num(p.loan); S.loanBasis = "amount"; S.refiRate = num(p.rate); }
+    else { S.loanAmt = num(p.loan); S.loanBasis = "amount"; S.rate = num(p.rate); }
+    toast("Opened with the property’s price, value, loan, rate and rent");
+  }
+  refresh();
+  setTab("deal");
+  if(p.inputs) toast("Opened “"+(p.name||"property")+"” in Deal");
+}
+
+/* ---------- pipeline ---------- */
+function stageSelect(d){
+  return '<select class="stage" data-stage="'+esc(d.id)+'" aria-label="Pipeline stage">'+STAGES.map(function(x){ return '<option value="'+x[0]+'"'+(stageOf(d)===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join("")+'</select>';
+}
+function inPortfolio(savedId){ return loadPf().some(function(p){ return p.savedId===savedId; }); }
+function renderPipeline(){
+  var deals = loadDeals();
+  var counts = {}; STAGES.forEach(function(x){ counts[x[0]]=0; });
+  deals.forEach(function(d){ counts[stageOf(d)]++; });
+  el("stageStrip").innerHTML = STAGES.map(function(x){ return '<div class="'+x[0]+'"><div class="n">'+counts[x[0]]+'</div><div class="l">'+x[1]+'</div></div>'; }).join("");
+  if(!deals.length){ el("pipeList").innerHTML = '<div class="empty">No deals in the pipeline yet. Set up a deal and choose “Save deal”.</div>'; return; }
+  var order = STAGES.map(function(x){return x[0];});
+  var sorted = deals.slice().sort(function(a,b){ return order.indexOf(stageOf(a))-order.indexOf(stageOf(b)); });
+  el("pipeList").innerHTML = sorted.map(function(d){
+    var st = dealState(d), r = compute(st);
+    return '<div class="pipe-row" data-id="'+esc(d.id)+'"><div><div class="nm">'+esc(st.name)+'</div><div class="meta">'+esc(modeLabel(st))+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo'+(inPortfolio(d.id)?' · In portfolio':'')+'</div></div>'+
+      stageSelect(d)+
+      '<div class="acts"><button class="btn ghost small" type="button" data-act="load">Open</button>'+(inPortfolio(d.id)?'':'<button class="btn ghost small" type="button" data-act="pf">Add to portfolio</button>')+'</div></div>';
+  }).join("");
+}
+function changeStage(id, stage){
+  var deals = loadDeals(), d = deals.filter(function(x){return x.id===id;})[0];
+  if(!d) return;
+  var prev = stageOf(d);
+  d.stage = stage; saveDeals(deals);
+  renderSaved(); renderPipeline();
+  if(stage==="bought" && prev!=="bought" && !inPortfolio(id)){
+    var st = dealState(d);
+    startAddFromState(st, {savedId:id});
+  }
+}
+
+/* ---------- backup ---------- */
+function downloadBlob(blob, name){
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportBackup(){
+  var data = {app:"SPV BTL & Turnkey Calculator", type:"backup", version:4, exported:new Date().toISOString(), savedDeals:loadDeals().map(function(d){ return Object.assign({}, d, {modeLabel: modeLabel(dealState(d))}); }), portfolio:loadPf()};
+  downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}), "spv-calculator-backup.json");
+  toast("Backup downloaded");
+}
+function importBackup(file){
+  if(!file) return;
+  file.text().then(function(txt){
+    var data;
+    try{ data = JSON.parse(txt); }catch(e){ toast("That file isn’t a valid backup"); return; }
+    if(!data || typeof data!=="object" || (!Array.isArray(data.savedDeals) && !Array.isArray(data.portfolio))){ toast("That file isn’t a calculator backup"); return; }
+    var nd = Array.isArray(data.savedDeals) ? data.savedDeals.filter(function(d){ return d && d.id && d.s; }) : [];
+    var np = Array.isArray(data.portfolio) ? data.portfolio.filter(function(p){ return p && typeof p==="object"; }) : [];
+    confirmAction("Import backup", "This replaces the saved deals and portfolio in this browser with "+nd.length+" saved deal"+(nd.length===1?"":"s")+" and "+np.length+" portfolio propert"+(np.length===1?"y":"ies")+" from the backup.", "Import").then(function(ok){
+      if(!ok) return;
+      np.forEach(function(p){ if(!p.id) p.id = uid(); });
+      saveDeals(nd); savePf(np); compareIds = [];
+      renderSaved(); renderCompare(); renderPortfolio(); renderPipeline(); toast("Backup imported");
+    });
+  });
+}
+function exportPfCsv(){
+  var list = loadPf();
+  if(!list.length){ toast("No properties to export"); return; }
+  var cols = [["Property",function(p){return p.name||"";}],["Strategy",function(p){return p.strategy||"";}],["Purchase date",function(p){return p.date||"";}],
+    ["Purchase price",function(p){return num(p.price);}],["Current value",function(p){return num(p.value);}],["Loan",function(p){return num(p.loan);}],["Rate %",function(p){return num(p.rate);}],
+    ["Gross rent / month",function(p){return num(p.rent);}],["Running costs / month",function(p){return Math.round(num(p.running)*100)/100;}],["Mortgage payment / month",function(p){return Math.round(num(p.mort)*100)/100;}],
+    ["Net cash flow / month",function(p){return Math.round(pfNet(p)*100)/100;}],["Cash left in",function(p){return num(p.cash);}]];
+  var lines = [cols.map(function(c){return csvCell(c[0]);}).join(",")];
+  list.forEach(function(p){ lines.push(cols.map(function(c){ return csvCell(c[1](p)); }).join(",")); });
+  var t = pfTotals(list);
+  lines.push(["Total", "", "", t.price, t.value, t.debt, "", t.rent, Math.round(t.running*100)/100, Math.round(t.mort*100)/100, Math.round(t.net*100)/100, t.cash].map(csvCell).join(","));
+  downloadBlob(new Blob(["\ufeff"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"}), "spv-portfolio.csv");
+}
+
+/* ---------- events ---------- */
+function bindPortfolio(){
+  el("btnAddRes").addEventListener("click", function(){ startAddFromState(Object.assign({}, S), null); });
+  el("btnAddProp").addEventListener("click", startManualAdd);
+  el("btnPfCsv").addEventListener("click", exportPfCsv);
+  el("btnBackup").addEventListener("click", exportBackup);
+  el("btnRestore").addEventListener("click", function(){ el("restoreFile").value = ""; el("restoreFile").click(); });
+  el("restoreFile").addEventListener("change", function(e){ importBackup(e.target.files && e.target.files[0]); });
+  el("pfForm").addEventListener("input", updatePfNet);
+  el("pfDlg").addEventListener("close", function(){
+    if(el("pfDlg").returnValue!=="save"){
+      if(pfDraft && pfDraft.source && pfDraft.source.revertStage){ /* leave stage as set */ }
+      pfDraft = null; return;
+    }
+    commitPfDraft();
+  });
+  function pfAction(e){
+    var btn = e.target.closest("button[data-pf]"); if(!btn) return;
+    var id = btn.closest("[data-id]").dataset.id;
+    var list = loadPf(), p = list.filter(function(x){return x.id===id;})[0];
+    if(!p) return;
+    if(btn.dataset.pf==="edit"){
+      var d = Object.assign({}, p, {editId:p.id});
+      openPfDialog(d, {title:"Edit property", saveLabel:"Save changes"});
+    } else if(btn.dataset.pf==="del"){
+      confirmAction("Remove property", "Remove “"+(p.name||"Unnamed property")+"” from the portfolio?", "Remove").then(function(ok){
+        if(!ok) return;
+        savePf(loadPf().filter(function(x){return x.id!==id;}));
+        renderPortfolio(); renderSaved(); renderPipeline(); toast("Property removed");
+      });
+    } else if(btn.dataset.pf==="open"){
+      openPropInDeal(p);
+    }
+  }
+  el("pfTable").addEventListener("click", pfAction);
+  el("pfCards").addEventListener("click", pfAction);
+  el("savedList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act='pf']"); if(!btn) return;
+    var id = btn.closest(".saved-row").dataset.id;
+    var d = loadDeals().filter(function(x){return x.id===id;})[0];
+    if(d) startAddFromState(dealState(d), {savedId:id});
+  });
+  el("pipeList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]"); if(!btn) return;
+    var id = btn.closest(".pipe-row").dataset.id;
+    var d = loadDeals().filter(function(x){return x.id===id;})[0];
+    if(!d) return;
+    if(btn.dataset.act==="load"){ S = dealState(d); CMPS = Object.assign(JSON.parse(JSON.stringify(COMP_DEFAULTS)), d.comps||{}); if(!Array.isArray(CMPS.rows)) CMPS.rows=[]; saveCompsCurrent(); refresh(); renderComps(); toast("Loaded “"+S.name+"”"); setTab("deal"); }
+    else if(btn.dataset.act==="pf"){ startAddFromState(dealState(d), {savedId:id}); }
+  });
+  function stageChange(e){
+    var sel = e.target.closest("select[data-stage]"); if(!sel) return;
+    changeStage(sel.dataset.stage, sel.value);
+  }
+  el("pipeList").addEventListener("change", stageChange);
+  el("savedList").addEventListener("change", stageChange);
+
+  // More menu (mobile)
+  var moreBtn = el("moreBtn"), menu = el("moreMenu");
+  if(!moreBtn || !menu) return;
+  function closeMore(){ menu.hidden = true; moreBtn.setAttribute("aria-expanded","false"); }
+  moreBtn.addEventListener("click", function(e){ e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; moreBtn.setAttribute("aria-expanded", String(open)); });
+  menu.addEventListener("click", function(e){ var b = e.target.closest("button[data-more]"); if(!b) return; closeMore(); setTab(b.dataset.more); });
+  document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target)) closeMore(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMore(); });
+  window.addEventListener("resize", closeMore);
+}
+function syncMore(){
+  if(!el("moreBtn")) { el("resDealName").textContent = S.name || ""; return; }
+  var inMore = ["partners","proj","saved","records"].indexOf(curTab)>=0;
+  el("moreBtn").classList.toggle("cur", inMore);
+  document.querySelectorAll("#moreMenu button").forEach(function(b){ b.setAttribute("aria-current", String(b.dataset.more===curTab)); });
+  el("resDealName").textContent = S.name || "";
+}
+
 /* ================= init ================= */
 buildForm();
 bindEvents();
 bindEvents2();
 var fromUrl = decodeState(location.search);
 if(fromUrl) S = fromUrl;
-setSub("purchase");
-setTab(location.hash.slice(1) || "deal");
+setSub("summary");
+bindDealSummary();
+bindReturns();
+(function(){
+  var rp = el("returnsPanel");
+  if(rp){ rp.classList.add("returns-sub"); el("inputs").appendChild(rp); }
+  // share the sub-tab strip and prev/next across the calculator panes
+  var strip = document.querySelector("#pane_deal .subtabs"), nav = document.querySelector("#pane_deal .subnav-deal");
+  var holder = document.createElement("div"); holder.className = "deal-subnav-shared";
+  ["pane_results","pane_proj"].forEach(function(id){
+    var p = el(id); var sc = strip.cloneNode(true); p.insertBefore(sc, p.firstChild); var nc = nav.cloneNode(true); nc.querySelectorAll("[id]").forEach(function(e){ e.removeAttribute("id"); }); p.appendChild(nc);
+  });
+  document.body.addEventListener("click", function(e){
+    var b = e.target.closest(".pane .subtabs [data-sub]"); if(b && !b.closest("#pane_deal")) setSub(b.dataset.sub);
+    var n = e.target.closest(".pane .subnav-deal button");
+    if(n && !n.closest("#pane_deal")){
+      if(n.id==="subPrev" || n.dataset.step==="-1"){ var i=SUBS.map(function(x){return x[0];}).indexOf(curSub); if(i>0) setSub(SUBS[i-1][0]); }
+      else if(n.dataset.step==="saved"){ curView="saved"; setTab("deals"); }
+      else { var k=SUBS.map(function(x){return x[0];}).indexOf(curSub); if(k<SUBS.length-1) setSub(SUBS[k+1][0]); }
+    }
+  });
+})();
+document.querySelectorAll("button[data-dview]").forEach(function(b){ b.addEventListener("click", function(){ curView = b.dataset.dview; setTab("deals"); }); });
 refresh();
 renderSaved();
+bindPortfolio();
+renderPortfolio();
+renderPipeline();
 window.SPVCalc = { compute:compute, sdlt:sdlt, landReg:landReg, corpTax:corpTax, projection:projection, exitCalc:exitCalc, encodeState:encodeState, decodeState:decodeState, bridgeOnFor:bridgeOnFor, getState:function(){return Object.assign({},S);}, defaults:DEFAULTS, short:SHORT };
+/* ================= v4: Deal > Summary ================= */
+function renderDealSummary(r){
+  var box = el("dealSummary"); if(!box) return;
+  var brrr = r.brrr;
+  var works = num(S.refurb) + num(S.refurb)*num(S.contig)/100;
+  var pNetM = propNetAnnual(S, r)/12;
+  var runCosts = r.rent - pNetM - r.mortPay;
+  var nroi = netRoiDeal(S, r);
+  var bl = blendedCalc(S, r);
+  var N = bl.N;
+  var roiTxt = isFinite(r.coc) ? pct(r.coc) : (r.capitalBase<=0 ? "No cash left in" : "–");
+  function row(label, val, sub, go, cls){
+    return '<button type="button" class="ds-row" data-go="'+go+'" title="Edit"><span class="l">'+label+(sub?'<small>'+sub+'</small>':'')+'</span><span class="v num'+(cls?" "+cls:"")+'">'+val+'</span></button>';
+  }
+  var h = '<div class="ds-head"><div><div class="ds-name">'+esc(S.name||"Untitled deal")+'</div><div class="ds-mode">'+esc(modeLabel(S))+(r.bridgeOn?" · with bridging":"")+' · '+(brrr?"BRRR: return is capital uplift plus rent":"bought with a mortgage: low cash in, gain from growth over time")+'</div></div></div>';
+  h += '<div class="ds-lead">' + (brrr
+    ? '<div><div class="k">Equity created</div><div class="v num'+(bl.equity<0?" neg":"")+'">'+gbp(bl.equity)+'</div><div class="s">refinance value − all-in cost</div></div>'+
+      '<div><div class="k">Net rent / year</div><div class="v num'+(pNetM<0?" neg":"")+'">'+gbp(pNetM*12)+'</div><div class="s">property cash flow, before company costs</div></div>'+
+      '<div><div class="k">Blended return, year 1</div><div class="v num'+(bl.y1<0?" neg":"")+'">'+(isFinite(bl.y1)?pct(bl.y1):"–")+'</div><div class="s">equity created + net rent ÷ capital employed</div></div>'
+    : '<div><div class="k">Capital employed</div><div class="v num">'+gbp(r.capitalBase)+'</div><div class="s">cash the company has in the deal</div></div>'+
+      '<div><div class="k">Net ROI</div><div class="v num'+(nroi<0?" neg":"")+'">'+(isFinite(nroi)?pct(nroi):"–")+'</div><div class="s">net property cash flow ÷ capital employed</div></div>'+
+      '<div class="lead-growth"><div class="k">Capital growth over '+N+' years</div><div class="v num">'+gbp(bl.growthN)+'</div><label class="s" for="ds_growth">Growth <input id="ds_growth" data-k="blGrowth" inputmode="decimal" value="'+(num(S.blGrowth)?fmtIn(S.blGrowth):"")+'" placeholder="0"> % / yr</label></div>'
+    ) + '</div>';
+  h += '<div class="ds-grid">';
+  h += '<section class="ds-sec"><h4>Purchase &amp; works</h4>';
+  h += row("Purchase price", gbp(r.price), "", "price");
+  h += row("GDV", gbp(r.value), brrr ? "end value after works" : "same as purchase price", brrr ? "gdv" : "price");
+  h += row("Works cost", gbp(works), "refurb "+gbp(num(S.refurb))+" + contingency "+pct(num(S.contig),0).replace(/\.0$/,"")+(num(S.furnish)?" · furnishing "+gbp(num(S.furnish))+" extra":""), "refurb");
+  h += row("Total money in", gbp(r.grossCost), "purchase, SDLT, fees and works", "purchase");
+  h += '</section>';
+  h += '<section class="ds-sec"><h4>Funding</h4>';
+  if(r.bridgeOn) h += row("Bridge loan", gbp(r.G), "gross bridging loan", "bridge");
+  h += row(r.refi ? (brrr ? "Refinance loan" : "Mortgage (after bridge)") : "Mortgage", gbp(r.loan), (isFinite(r.mortLtv)?pct(r.mortLtv)+" of "+(brrr?"GDV":"price")+" · ":"")+pct(r.loanRate,2).replace(/\.00$/,"")+" · "+(r.io?"interest-only":"repayment"), "mort");
+  h += row(r.refi ? "Cash put in before refinance" : "Total cash required", gbp(r.totalCashIn), r.refi ? "" : "after mortgage", "finance");
+  h += row("Cash left in", gbp(r.capitalBase), r.refi ? "after refinance" : "same as cash required", "finance");
+  h += '</section>';
+  h += '<section class="ds-sec"><h4>Rent &amp; returns</h4>';
+  h += row("Gross rent / month", gbp(r.rent), gbp(r.rent*12)+" / year", "rent");
+  h += row("Monthly costs", gbp(runCosts), "property running costs"+(r.voidLoss?" and voids":"")+", excl. mortgage", "running");
+  h += row("Mortgage payment / month", gbp(r.mortPay,2), r.io?"interest-only":"capital &amp; interest", "mort");
+  h += row("Net monthly cash flow", gbp(pNetM), gbp(pNetM*12)+" / year, before company costs and tax", "running", pNetM<0?"neg":"");
+  h += row("Gross yield", pct(r.grossYield), "on purchase price", "rent");
+  h += row("Net yield", pct(r.netYield), "after running costs, on total money in", "running");
+  h += row("Net ROI", isFinite(nroi)?pct(nroi):"–", "annual net property cash flow ÷ capital employed", "returns", nroi<0?"neg":"");
+  if(!brrr){
+    h += row("Capital growth over "+N+" years", gbp(bl.growthN), "at "+pct(num(S.blGrowth))+" / yr"+(num(S.blGrowth)?"":" · enter a growth % in Returns"), "returns");
+  } else {
+    h += row("Equity created", gbp(bl.equity), "GDV "+gbp(r.value)+" − all-in cost "+gbp(r.grossCost), "gdv", bl.equity<0?"neg":"");
+  }
+  h += '</section>';
+  var cb = capitalBreakdown(S, r);
+  h += '<section class="ds-sec ds-ce"><h4>Capital employed</h4>';
+  cb.lines.forEach(function(l){ h += row(esc(l[0]), gbp(l[1]), "", "purchase"); });
+  h += '<div class="ds-row ds-static"><span class="l">Total all-in cost</span><span class="v num">'+gbp(cb.total)+'</span></div>';
+  cb.ded.forEach(function(l){ h += '<div class="ds-row ds-static"><span class="l">'+esc(l[0])+'</span><span class="v num">'+(l[1]<0?"−":"")+gbp(Math.abs(l[1]))+'</span></div>'; });
+  h += '<div class="ds-row ds-static ds-total"><span class="l">Capital employed<small>cash the company has in the deal after any refinance</small></span><span class="v num">'+gbp(cb.ce)+'</span></div>';
+  h += '</section></div>';
+  h += '<div class="ds-bl"><h4>Blended return</h4><div class="bl-box" id="dsBlended"></div></div>';
+  h += '<p class="ds-foot">Tap any figure to go to where it is set.</p>';
+  box.innerHTML = h;
+  var ce = el("dsCapital");
+}
+var DS_GO = {price:["purchase","in_price"], gdv:["finance","in_gdv"], refurb:["purchase","in_refurb"], purchase:["purchase","in_price"], bridge:["finance","in_bridgeOn"], mort:["finance","in_ltv"], finance:["finance",null], rent:["running","in_rent"], running:["running","in_voidPct"]};
+function bindDealSummary(){
+  var box = el("dealSummary"); if(!box) return;
+  box.addEventListener("click", function(e){
+    var b = e.target.closest(".ds-row"); if(!b) return;
+    var g = DS_GO[b.dataset.go] || ["purchase", null];
+    setSub(g[0]);
+    var t = g[1] && document.getElementById(g[1]);
+    if(t){ var d = t.closest("details"); if(d) d.open = true; try{ t.scrollIntoView({block:"center"}); }catch(x){} if(!t.readOnly && t.type!=="checkbox") setTimeout(function(){ try{ t.focus({preventScroll:true}); }catch(x){} }, 50); }
+  });
+}
+
+/* ================= v4: blended return ================= */
+function holdYears(s){ return Math.max(1, Math.round(num(s.blYears) || 10)); }
+function cgCounted(s){ return s.blCgSet ? !!s.blCg : s.mode!=="brrr"; }
+function blendedCalc(s, r){
+  var N = holdYears(s);
+  var g = num(s.blGrowth)/100;
+  var post = s.blTax !== "pre";
+  var coAdd = companyAnnualInDeal(s);
+  var cf1 = (post ? r.postAnnual : r.netAnnual) + coAdd;
+  var equity = r.value - r.grossCost;
+  var growth1 = r.value*g;
+  var pd1 = amortise(r.loan, r.loanRate, r.loanTerm, r.io, 12).capital;
+  var cfN = 0;
+  var rg = num(s.rentGrowth)/100, mRate = r.loanRate/100/12;
+  var pay = monthlyPayment(r.loan, r.loanRate, r.loanTerm, r.io);
+  var totalMonths = Math.round(r.loanTerm*12);
+  var bal2 = r.loan, mi = 0;
+  for(var y=1;y<=N;y++){
+    var f = Math.pow(1+rg, y-1);
+    var collected = r.collected*f, interest=0, paid=0;
+    for(var m=0;m<12;m++){
+      mi++;
+      if(bal2>0.005 && mi<=totalMonths){
+        var i = bal2*mRate; interest+=i;
+        var c = r.io ? 0 : Math.min(bal2, pay-i);
+        bal2 -= c; paid += i + c;
+      } else if(bal2>0.005 && r.io && mi>totalMonths){
+        var i3 = bal2*mRate; interest+=i3; paid += i3;
+      }
+    }
+    var pre = (collected - (r.mgmt+r.maint)*f - r.fixed)*12 - paid;
+    var taxable = (collected - (r.mgmt+r.maint)*f - r.fixed)*12 - interest;
+    cfN += (post ? pre - corpTax(taxable, s) : pre) + coAdd;
+  }
+  var growthN = r.value*(Math.pow(1+g, N) - 1);
+  var pdN = r.loan - amortise(r.loan, r.loanRate, r.loanTerm, r.io, N*12).balance;
+  var denom = s.blDenom === "putin" ? r.totalCashIn : r.capitalBase;
+  var cgOn = cgCounted(s);
+  function sum(cf, eq, gr, pd){ return (s.blCf?cf:0) + (s.blEq?eq:0) + (cgOn?gr:0) + (s.blPd?pd:0); }
+  var num1 = sum(cf1, equity, growth1, pd1);
+  var numN = sum(cfN, equity, growthN, pdN);
+  return {cgOn:cgOn, N:N, post:post, cf1:cf1, equity:equity, growth1:growth1, pd1:pd1, cfN:cfN, growthN:growthN, pdN:pdN,
+    denom:denom, num1:num1, numN:numN,
+    y1: denom>0 ? num1/denom*100 : NaN,
+    ann: denom>0 ? numN/N/denom*100 : NaN};
+}
+function blendedFormulaText(s){
+  var parts = [];
+  if(s.blCf) parts.push("year-1 net property cash flow "+(s.blTax!=="pre"?"after Corporation Tax":"before company costs and tax"));
+  if(s.blEq) parts.push("equity created");
+  if(cgCounted(s)) parts.push("capital growth");
+  if(s.blPd) parts.push("mortgage capital paydown");
+  return "(" + (parts.join(" + ") || "nothing selected") + ") &divide; " + (s.blDenom==="putin" ? "total cash put in" : "cash left in") + ". Equity created = GDV / end value &minus; total all-in cost.";
+}
+function blendedHtml(s, r, withControls){
+  var b = blendedCalc(s, r);
+  var pc = function(v){ return isFinite(v) ? pct(v) : (b.denom<=0 ? "No cash in" : "–"); };
+  var h = '<div class="bl-top"><div><div class="k">Blended return, year 1</div><div class="v num'+(b.y1<0?" neg":"")+'">'+pc(b.y1)+'</div></div>'+
+    '<div><div class="k">Annualised over '+b.N+' years</div><div class="v num'+(b.ann<0?" neg":"")+'">'+pc(b.ann)+'</div></div></div>'+
+    '<p class="bl-formula">'+blendedFormulaText(s)+' Annualised = the same components totalled over the hold period &divide; years &divide; denominator.</p>';
+  var rows = [
+    ["Net property cash flow "+(b.post?"after Corporation Tax":"before company costs and tax"), b.cf1, b.cfN, s.blCf],
+    ["Equity created (end value "+gbp(r.value)+" &minus; all-in cost "+gbp(r.grossCost)+")", b.equity, b.equity, s.blEq],
+    ["Capital growth at "+pct(num(s.blGrowth)), b.growth1, b.growthN, b.cgOn],
+    ["Mortgage capital paydown", b.pd1, b.pdN, s.blPd]
+  ];
+  h += '<div class="tbl-wrap"><table class="bl-table"><thead><tr><th>Component</th><th>Year 1</th><th>'+b.N+' years</th></tr></thead><tbody>'+
+    rows.map(function(x){ return '<tr'+(x[3]?"":' class="off"')+'><td>'+x[0]+(x[3]?"":' <small>(not counted)</small>')+'</td><td>'+gbp(x[1])+'</td><td>'+gbp(x[2])+'</td></tr>'; }).join("")+
+    '<tr class="total"><td>Total counted</td><td>'+gbp(b.num1)+'</td><td>'+gbp(b.numN)+'</td></tr>'+
+    '<tr><td>'+(s.blDenom==="putin"?"Total cash put in":"Cash left in")+'</td><td>'+gbp(b.denom)+'</td><td>'+gbp(b.denom)+'</td></tr>'+
+    '</tbody></table></div>';
+  if(withControls){
+    function sw(k, label){ return '<label class="switch"><input type="checkbox" data-k="'+k+'"'+(s[k]?" checked":"")+'><span>'+label+'</span></label>'; }
+    function seg(k, opts){ return '<div class="mini" role="group">'+opts.map(function(o){ return '<button type="button" data-tog="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(s[k]===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div>'; }
+    h += '<div class="bl-controls"><div class="bl-lab">What counts</div><div class="bl-switches">'+sw("blCf","Cash flow")+sw("blEq","Equity created")+'<label class="switch"><input type="checkbox" data-k="blCg" data-cgset="1"'+(cgCounted(s)?" checked":"")+'><span>Capital growth</span></label>'+sw("blPd","Mortgage capital paydown")+'</div>'+
+      '<div class="grid bl-grid">'+
+      '<div class="f"><label for="bl_growth">Annual capital growth for this return</label><div class="inp"><input id="bl_growth" data-k="blGrowth" inputmode="decimal" value="'+fmtIn(s.blGrowth)+'"><span class="post">% / yr</span></div></div>'+
+      '<div class="f"><label for="bl_years">Hold period</label><div class="inp"><input id="bl_years" data-k="blYears" inputmode="decimal" value="'+fmtIn(s.blYears)+'"><span class="post">years</span></div></div>'+
+      '<div class="f"><label>Cash flow tax basis</label>'+seg("blTax",[["post","After Corp Tax"],["pre","Before Corp Tax"]])+'</div>'+
+      '<div class="f"><label>Divided by</label>'+seg("blDenom",[["left","Cash left in"],["putin","Total cash put in"]])+'</div>'+
+      '</div></div>';
+  }
+  return {html:h, b:b};
+}
+function renderReturns(r){
+  var box = el("returnsBody"); if(!box) return;
+  var act = document.activeElement;
+  var keep = act && box.contains(act) && act.dataset && act.dataset.k ? {k:act.dataset.k, s:act.selectionStart, e:act.selectionEnd} : null;
+  box.innerHTML = blendedHtml(S, r, true).html;
+  if(keep){ var n = box.querySelector('input[data-k="'+keep.k+'"]'); if(n){ n.focus(); try{ n.setSelectionRange(keep.s, keep.e); }catch(x){} } }
+  var ds = el("dsBlended"); if(ds) ds.innerHTML = blendedHtml(S, r, false).html;
+}
+function bindReturns(){
+  var box = el("returnsBody"); if(!box) return;
+  box.addEventListener("input", function(e){ var t=e.target; if(t.dataset && t.dataset.k && t.type!=="checkbox"){ S[t.dataset.k]=num(t.value); render(); } });
+  box.addEventListener("change", function(e){ var t=e.target; if(t.dataset && t.dataset.k && t.type==="checkbox"){ S[t.dataset.k]=t.checked; if(t.dataset.cgset) S.blCgSet = true; refresh(); } });
+  box.addEventListener("click", function(e){ var b=e.target.closest("button[data-tog]"); if(!b) return; S[b.dataset.tog]=b.dataset.v; refresh(); });
+}
+
+/* ================= v4: refinance & hold ================= */
+function balAt(r, months){ return r.io ? r.loan : amortise(r.loan, r.loanRate, r.loanTerm, r.io, months).balance; }
+function renderHold(r){
+  if(!el("holdTable")) return;
+  var g = num(S.capGrowth)/100, tgt = num(S.relLtv)/100, N = holdYears(S);
+  el("holdRefiLine").innerHTML = (r.refi ? "Refinance loan <b>"+gbp(r.baseLoan)+"</b>" : "Mortgage <b>"+gbp(r.baseLoan)+"</b>") + (isFinite(r.mortLtv) ? " ("+pct(r.mortLtv)+" of "+(r.brrr?"GDV":"price")+")" : "") + " · monthly payment <b>"+gbp(r.mortPay,2)+"</b>" + (r.bridgeOn ? " · bridge repaid after <b>"+num(S.brTerm)+" months</b>, redemption <b>"+gbp(r.brRedeem)+"</b>" : (r.brrr ? " · cash purchase, refinanced onto the mortgage" : " · bought with a mortgage"));
+  var rmPay = monthlyPayment(r.loan, num(S.rmRate), r.loanTerm, r.io);
+  var fy = Math.max(0, num(S.fixedYears));
+  el("remortLine").innerHTML = "Fixed period <b>"+fy+" years</b> · at remortgage, assumed rate <b>"+pct(num(S.rmRate),2)+"</b> gives about <b>"+gbp(rmPay,2)+"</b>/month on the current balance" + (num(S.rmFee) ? " · product fee <b>"+gbp(num(S.rmFee))+"</b>" : "") + (num(S.ercPct)>0 ? " · ERC <b>"+pct(num(S.ercPct))+"</b> only if refinancing before year "+fy : " · no ERC set");
+  var h = "<thead><tr><th>Remortgage</th><th>Value</th><th>Debt</th><th>Loan at target LTV</th><th>Releasable equity</th></tr></thead><tbody>";
+  var any = false;
+  if(fy > 0){
+    for(var y=fy; y<=N; y+=fy){
+      var v = r.value*Math.pow(1+g, y), bal = balAt(r, y*12), tl = v*tgt, rel = Math.max(0, tl-bal);
+      any = true;
+      h += "<tr><td>Year "+y+"</td><td>"+gbp(v)+"</td><td>"+gbp(bal)+"</td><td>"+gbp(tl)+"</td><td>"+gbp(rel)+"</td></tr>";
+    }
+  }
+  if(!any) h += '<tr><td colspan="5">Set a fixed-rate period to see remortgage points.</td></tr>';
+  el("releaseTable").innerHTML = h + "</tbody>";
+  var t = "<thead><tr><th>Year</th><th>Value</th><th>Debt</th><th>Equity</th><th>LTV</th></tr></thead><tbody>";
+  for(var k=0;k<=N;k++){
+    var vv = r.value*Math.pow(1+g, k), bb = k===0 ? r.loan : balAt(r, k*12);
+    t += "<tr><td>"+(k===0?"Now":k)+"</td><td>"+gbp(vv)+"</td><td>"+gbp(bb)+"</td><td>"+gbp(vv-bb)+"</td><td>"+(vv>0?pct(bb/vv*100):"–")+"</td></tr>";
+  }
+  el("holdTable").innerHTML = t + "</tbody>";
+}
+
+/* portfolio: weighted blended return = sum of counted amounts / sum of denominators */
+function pfBlended(list){
+  var numr=0, den=0, used=0, skipped=0;
+  list.forEach(function(p){
+    if(p.inputs){
+      var st = Object.assign({}, DEFAULTS, p.inputs, {blCf:S.blCf, blEq:S.blEq, blCg:S.blCg, blPd:S.blPd, blGrowth:S.blGrowth, blYears:S.blYears, blTax:S.blTax, blDenom:S.blDenom});
+      var rr = compute(st), b = blendedCalc(st, rr);
+      if(b.denom>0){ numr += b.num1; den += b.denom; used++; } else skipped++;
+    } else {
+      var cf = pfNet(p)*12, eq = num(p.value) - num(p.price), d = num(p.cash);
+      var n1 = (S.blCf?cf:0) + (S.blEq?eq:0);
+      if(d>0){ numr += n1; den += d; used++; } else skipped++;
+    }
+  });
+  return {pct: den>0 ? numr/den*100 : NaN, used:used, skipped:skipped, numr:numr, den:den};
+}
+
+/* ================= v4: company level (Portfolio Manager / Overview) ================= */
+var CO_KEY = "spvBtlCalculator.company.v1";
+var CO_DEFAULTS = {accountancy:300, coOn:true, csFee:50, bankYr:0, ctRate:19, ctMarginal:false, splitA:50, divOn:true, payout:100, divAllow:500, divBandA:"higher", divBandB:"higher", divRateA:35.75, divRateB:35.75};
+var CO_BOOLS = ["coOn","ctMarginal","divOn"];
+var CO_STRINGS = ["divBandA","divBandB"];
+var CO = loadCompany();
+function loadCompany(){
+  var o = Object.assign({}, CO_DEFAULTS);
+  try{ var d = JSON.parse(localStorage.getItem(CO_KEY)||"null"); if(d && typeof d==="object") Object.assign(o, d); }catch(e){}
+  return o;
+}
+function saveCompany(){ try{ localStorage.setItem(CO_KEY, JSON.stringify(CO)); }catch(e){} }
+function companyFromDeal(s){
+  // old share links carry per-deal company costs; map them to the company-level settings
+  var hit = false;
+  Object.keys(CO_DEFAULTS).forEach(function(k){ if(k in s){ CO[k] = s[k]; hit = true; } });
+  if(hit) saveCompany();
+}
+function coSettings(){ return Object.assign({}, S, CO); }
+
+/* property-level annual net cash flow: excludes accountancy, Companies House, bank charges, Corporation Tax and dividend tax */
+function companyAnnualInDeal(s){ return num(s.accountancy) + (s.coOn ? num(s.csFee)+num(s.bankYr) : 0); }
+function propNetAnnual(s, r){ return r.netAnnual + companyAnnualInDeal(s); }
+function capitalEmployed(r){ return r.capitalBase; }
+function netRoiDeal(s, r){ var ce = capitalEmployed(r); return ce>0 ? propNetAnnual(s, r)/ce*100 : NaN; }
+function capitalBreakdown(s, r){
+  var lines = r.items.map(function(it){ return [it.label, it.amount]; });
+  var total = r.grossCost, ded = [];
+  if(r.bridgeOn){
+    ded.push(["Less net bridging advance", -r.brNet]);
+    ded.push(["Mortgage advance at refinance", r.baseLoan]);
+    ded.push(["Less bridge repaid (incl. rolled-up interest / added fees)", -r.brRedeem]);
+  } else if(r.brrr){
+    ded.push(["Less refinance advance", -r.baseLoan]);
+  } else {
+    ded.push(["Less mortgage advance", -r.baseLoan]);
+  }
+  return {lines:lines, total:total, ded:ded, ce:r.capitalBase};
+}
+function capitalHtml(s, r){
+  var c = capitalBreakdown(s, r), h = '<div class="tbl-wrap"><table class="ce-table"><tbody>';
+  c.lines.forEach(function(l){ h += '<tr><td>'+esc(l[0])+'</td><td>'+gbp(l[1])+'</td></tr>'; });
+  h += '<tr class="total"><td>Total all-in cost</td><td>'+gbp(c.total)+'</td></tr>';
+  c.ded.forEach(function(l){ h += '<tr><td>'+esc(l[0])+'</td><td>'+(l[1]<0?"−":"")+gbp(Math.abs(l[1]))+'</td></tr>'; });
+  h += '<tr class="total ce-total"><td>Capital employed</td><td>'+gbp(c.ce)+'</td></tr></tbody></table></div>';
+  h += '<p class="bl-formula">Capital employed = total cash the company has in the deal after any refinance: deposit / purchase cash + SDLT + fees + works + holding costs &minus; refinance proceeds used to clear the bridge or returned.</p>';
+  return h;
+}
+
+/* portfolio property: property-level cash flow and interest */
+function pfPropNetAnnual(p){
+  if(p.inputs){ var st = Object.assign({}, DEFAULTS, p.inputs); return propNetAnnual(st, compute(st)); }
+  return pfNet(p)*12;
+}
+function pfInterest(p){
+  if(p.inputs){ var st = Object.assign({}, DEFAULTS, p.inputs); return compute(st).annualInterest; }
+  return num(p.mort)*12; // manual property: mortgage payment treated as interest (interest-only assumed)
+}
+function companyOverview(list){
+  var t = pfTotals(list);
+  var propNet = 0, interest = 0, manual = 0;
+  list.forEach(function(p){ propNet += pfPropNetAnnual(p); interest += pfInterest(p); if(!p.inputs) manual++; });
+  var overhead = num(CO.accountancy) + (CO.coOn ? num(CO.csFee)+num(CO.bankYr) : 0);
+  var profit = propNet + (list.reduce(function(a,p){ return a + num(p.mort)*12; },0)) - interest - overhead;
+  var cs = coSettings();
+  var ct = corpTax(profit, cs);
+  var afterCt = propNet - overhead - ct;
+  var ce = t.cash;
+  var splitA = Math.min(100, Math.max(0, num(CO.splitA))), splitB = 100-splitA;
+  var payout = Math.min(100, Math.max(0, num(CO.payout)))/100;
+  var distrib = Math.max(0, afterCt)*payout;
+  function div(share, who){
+    var gross = distrib*share/100;
+    var allow = Math.min(gross, Math.max(0, num(CO.divAllow)));
+    var rate = divRate(cs, who);
+    var tax = Math.max(0, gross-allow)*rate/100;
+    return {gross:gross, tax:tax, net:gross-tax};
+  }
+  return {t:t, propNet:propNet, interest:interest, overhead:overhead, profit:profit, ct:ct, afterCt:afterCt, ce:ce,
+    roi: ce>0 ? afterCt/ce*100 : NaN, splitA:splitA, splitB:splitB, dvA:div(splitA,"A"), dvB:div(splitB,"B"), manual:manual, distrib:distrib};
+}
+
+function coField(k, label, pre, post){
+  return '<div class="f"><label for="co_'+k+'">'+label+'</label><div class="inp">'+(pre?'<span class="pre">£</span>':'')+'<input id="co_'+k+'" data-co="'+k+'" inputmode="decimal" value="'+fmtIn(CO[k])+'">'+(post?'<span class="post">'+post+'</span>':'')+'</div></div>';
+}
+function coSwitch(k, label){
+  return '<label class="switch"><input type="checkbox" data-co="'+k+'"'+(CO[k]?" checked":"")+'><span>'+label+'</span></label>';
+}
+function coSeg(k, label, opts){
+  return '<div class="f"><label>'+label+'</label><div class="mini" role="group">'+opts.map(function(o){ return '<button type="button" data-coseg="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(CO[k]===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>';
+}
+function renderOverview(){
+  var box = el("overviewBody"); if(!box) return;
+  var list = loadPf(), o = companyOverview(list), t = o.t;
+  var act = document.activeElement, keep = act && box.contains(act) && act.dataset && act.dataset.co ? {k:act.dataset.co, s:act.selectionStart, e:act.selectionEnd} : null;
+  function cell(k, v, s, cls){ return '<div'+(cls?' class="'+cls+'"':'')+'><div class="k">'+k+'</div><div class="v'+(typeof v==="number"&&v<0?" neg":"")+'">'+(typeof v==="number"?gbp(v):v)+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; }
+  var pb = pfBlended(list);
+  var mortYr = list.reduce(function(a,p){ return a + num(p.mort)*12; },0);
+  var h = '<div class="totals">';
+  if(!list.length) h += '<div class="empty-line">No properties in the portfolio yet. Totals will show once a property is added.</div>';
+  h += '<div class="tg">'+
+    cell("Properties", String(t.n), "", "lead") +
+    cell("Total value", t.value, "current values") +
+    cell("Total debt", t.debt, "loans outstanding") +
+    cell("Total equity", t.equity, "value less debt") +
+    cell("LTV", pct(t.ltv), "debt ÷ value") +
+    '<div class="sep"></div>' +
+    cell("Gross rent / month", t.rent, gbp(t.rent*12)+" / year") +
+    cell("Property cash flow / month", o.propNet/12, "before company costs and tax") +
+    cell("Capital employed", t.cash, "cash left in across properties") +
+    cell("Gross yield", pct(t.grossYield), "annual rent ÷ value") +
+    cell("Net yield", pct(t.netYield), "after running costs, on value") +
+    cell("Blended return", isFinite(pb.pct)?pct(pb.pct):"–", "weighted, year 1") +
+    '</div></div>';
+
+  h += '<div class="results ov-grid">';
+  h += '<section class="panel"><div class="ph"><h3>Company running costs &amp; overheads</h3><span class="sub">entered once</span></div><div class="pb"><div class="grid co-grid">'+
+    coField("accountancy","SPV accountancy / bookkeeping",true,"/ yr") +
+    '<div class="f full">'+coSwitch("coOn","Include company running costs")+'</div>' +
+    (CO.coOn ? coField("csFee","Companies House confirmation statement",true,"/ yr") + coField("bankYr","Business bank charges",true,"/ yr") : "") +
+    '</div><p class="note">Total company overheads <b>'+gbp(o.overhead)+'</b> / year. These are not deducted from individual deals.</p></div></section>';
+
+  h += '<section class="panel"><div class="ph"><h3>Company result</h3><span class="sub">per year</span></div><div class="pb tbl-wrap"><table class="ce-table"><tbody>'+
+    '<tr><td>Property cash flow before mortgage interest</td><td>'+gbp(o.propNet + mortYr)+'</td></tr>'+
+    '<tr><td>Less mortgage interest</td><td>−'+gbp(o.interest)+'</td></tr>'+
+    '<tr><td>Less company overheads</td><td>−'+gbp(o.overhead)+'</td></tr>'+
+    '<tr class="total"><td>Profit for Corporation Tax</td><td>'+gbp(o.profit)+'</td></tr>'+
+    '<tr><td>Corporation Tax</td><td>−'+gbp(o.ct)+'</td></tr>'+
+    '<tr class="total"><td>After Corporation Tax</td><td>'+gbp(o.afterCt)+'</td></tr>'+
+    '</tbody></table>'+
+    '<div class="co-roi"><div class="k">Company net ROI</div><div class="v num'+(o.roi<0?" neg":"")+'">'+(isFinite(o.roi)?pct(o.roi):"–")+'</div><div class="s">after company overheads and Corporation Tax, ÷ capital employed '+gbp(o.ce)+'</div></div>'+
+    '<div class="grid co-grid" style="margin-top:10px">'+coField("ctRate","Corporation Tax rate",false,"%")+'<div class="f full">'+coSwitch("ctMarginal","Apply marginal relief bands")+'</div></div>'+
+    (o.manual ? '<p class="note">'+o.manual+' manually added '+(o.manual===1?"property uses":"properties use")+' the mortgage payment as interest.</p>' : "")+
+    '</div></section>';
+
+  h += '<section class="panel"><div class="ph"><h3>Dividend split</h3><span class="sub">Sammie &amp; Daniel</span></div><div class="pb tbl-wrap"><table class="ce-table"><thead><tr><th></th><th>Sammie '+pct(o.splitA,0)+'</th><th>Daniel '+pct(o.splitB,0)+'</th></tr></thead><tbody>'+
+    '<tr><td>Gross dividend</td><td>'+gbp(o.dvA.gross)+'</td><td>'+gbp(o.dvB.gross)+'</td></tr>'+
+    (CO.divOn ? '<tr><td>Dividend tax</td><td>−'+gbp(o.dvA.tax)+'</td><td>−'+gbp(o.dvB.tax)+'</td></tr><tr class="total"><td>Net dividend</td><td>'+gbp(o.dvA.net)+'</td><td>'+gbp(o.dvB.net)+'</td></tr>' : '')+
+    '<tr><td>Share of cash flow after Corp Tax</td><td>'+gbp(o.afterCt*o.splitA/100)+'</td><td>'+gbp(o.afterCt*o.splitB/100)+'</td></tr>'+
+    '</tbody></table><div class="grid co-grid" style="margin-top:10px">'+coField("splitA","Sammie's share",false,"%")+
+    '<div class="f full">'+coSwitch("divOn","Estimate dividend tax")+'</div>'+
+    (CO.divOn ? coField("payout","Share of post-tax cash flow paid out",false,"%")+coField("divAllow","Dividend allowance (each)",true,"/ yr")+
+      coSeg("divBandA","Sammie's dividend tax band",[["basic","Basic"],["higher","Higher"],["additional","Additional"],["custom","Custom"]])+
+      (CO.divBandA==="custom"?coField("divRateA","Sammie's dividend tax rate",false,"%"):"")+
+      coSeg("divBandB","Daniel's dividend tax band",[["basic","Basic"],["higher","Higher"],["additional","Additional"],["custom","Custom"]])+
+      (CO.divBandB==="custom"?coField("divRateB","Daniel's dividend tax rate",false,"%"):"") : "")+
+    '</div><p class="note">Estimate only, not tax advice.</p></div></section>';
+
+  var deals = loadDeals();
+  h += '<section class="panel"><div class="ph"><h3>Pipeline</h3><span class="sub">saved deals by stage</span></div><div class="pb"><div class="stage-strip ov-stages">'+
+    STAGES.map(function(s){ var n = deals.filter(function(d){ return stageOf(d)===s[0]; }).length; return '<div><b class="num">'+n+'</b><span>'+s[1]+'</span></div>'; }).join("")+
+    '</div>'+(deals.length?'':'<p class="note">No saved deals yet.</p>')+'</div></section>';
+  h += '</div>';
+  box.innerHTML = h;
+  if(keep){ var n = box.querySelector('[data-co="'+keep.k+'"]'); if(n){ n.focus(); try{ n.setSelectionRange(keep.s, keep.e); }catch(x){} } }
+}
+function bindCompany(){
+  var box = el("overviewBody"); if(!box) return;
+  box.addEventListener("input", function(e){ var t=e.target; if(t.dataset && t.dataset.co && t.type!=="checkbox"){ CO[t.dataset.co]=num(t.value); saveCompany(); renderOverview(); } });
+  box.addEventListener("change", function(e){ var t=e.target; if(t.dataset && t.dataset.co && t.type==="checkbox"){ CO[t.dataset.co]=t.checked; saveCompany(); renderOverview(); } });
+  box.addEventListener("focusout", function(e){ var t=e.target; if(t.dataset && t.dataset.co && t.type!=="checkbox"){ renderOverview(); } });
+  box.addEventListener("click", function(e){ var b=e.target.closest("button[data-coseg]"); if(!b) return; CO[b.dataset.coseg]=b.dataset.v; saveCompany(); renderOverview(); });
+}
+
+/* ================= v4: Areas ================= */
+var AREA_KEY = "spvBtlCalculator.areas.v1";
+var AREA_DEFAULTS = {basis:"both", gPrice:3, aPrice:0, gRent:3, aRent:0};
+var areaCfg = (function(){ var o = Object.assign({}, AREA_DEFAULTS); try{ var d=JSON.parse(localStorage.getItem(AREA_KEY)||"null"); if(d) Object.assign(o,d); }catch(e){} return o; })();
+var areaData = null, areaState = "loading", areaSort = {k:"", dir:1};
+function saveAreaCfg(){ try{ localStorage.setItem(AREA_KEY, JSON.stringify(areaCfg)); }catch(e){} }
+function loadAreas(){
+  return fetch("data/areas.json", {cache:"no-store"}).then(function(res){ if(!res.ok) throw new Error("missing"); return res.json(); })
+    .then(function(j){ if(!j || !Array.isArray(j.areas)) throw new Error("bad"); areaData = j; areaState = "ok"; })
+    .catch(function(){ areaData = null; areaState = "missing"; })
+    .then(function(){ renderAreas(); });
+}
+function isNum(v){ return typeof v==="number" && isFinite(v); }
+function ragOne(v, g, a){ if(!isNum(v)) return ""; if(v >= g) return "green"; if(v >= a) return "amber"; return "red"; }
+function areaRag(x){
+  var p = ragOne(x.price_yoy_pct, num(areaCfg.gPrice), num(areaCfg.aPrice));
+  var r = ragOne(x.rent_yoy_pct, num(areaCfg.gRent), num(areaCfg.aRent));
+  if(areaCfg.basis==="price") return p;
+  if(areaCfg.basis==="rent") return r;
+  if(!p || !r) return "";
+  if(p==="red" || r==="red") return "red";
+  if(p==="green" && r==="green") return "green";
+  return "amber";
+}
+function monthLabel(m){ if(!m) return "–"; var p=String(m).split("-"); if(p.length<2) return esc(m); var d=new Date(+p[0], +p[1]-1, 1); return isNaN(d)?esc(m):d.toLocaleDateString("en-GB",{month:"short",year:"numeric"}); }
+function areaSource(x){
+  if(x.source_url) return '<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name||"Source")+'</a>';
+  var src = (areaData && Array.isArray(areaData.sources)) ? areaData.sources : [];
+  var hpi = src.filter(function(s){ return /house price|HPI/i.test(s.name); })[0];
+  var ons = src.filter(function(s){ return /private rents|PIPR/i.test(s.name); })[0];
+  var out = [];
+  if(hpi) out.push('<a href="'+esc(hpi.url)+'" target="_blank" rel="noopener">UK HPI</a>');
+  if(ons) out.push('<a href="'+esc(ons.url)+'" target="_blank" rel="noopener">ONS rents</a>');
+  return out.length ? out.join(" · ") : "–";
+}
+function renderAreas(){
+  var box = el("areasBody"); if(!box) return;
+  if(areaState!=="ok"){ box.innerHTML = '<div class="empty areas-empty">Area data loading soon</div>'; return; }
+  var act = document.activeElement, keep = act && box.contains(act) && act.dataset && act.dataset.area ? act.dataset.area : null;
+  var rows = areaData.areas.slice();
+  var k = areaSort.k, dir = areaSort.dir;
+  function isBench(x){ return /benchmark/i.test(x.name||"") || /^E12/.test(x.la||"") || /regional benchmark/i.test(x.notes||""); }
+  rows.sort(function(a,b){
+    var ba = isBench(a), bb = isBench(b);
+    if(ba!==bb) return ba ? 1 : -1;
+    if(!k) return 0;
+    var va = k==="rag" ? ({green:3,amber:2,red:1}[areaRag(a)]||0) : a[k], vb = k==="rag" ? ({green:3,amber:2,red:1}[areaRag(b)]||0) : b[k];
+    if(typeof va==="string" || typeof vb==="string" || k==="name") return dir*String(va||"").localeCompare(String(vb||""),"en-GB");
+    var na = isNum(va), nb = isNum(vb);
+    if(!na && !nb) return 0; if(!na) return 1; if(!nb) return -1;
+    return dir*(va-vb);
+  });
+  function th(key, label){ var on = areaSort.k===key; return '<th'+(on?' aria-sort="'+(dir>0?"ascending":"descending")+'"':'')+'><button type="button" data-sort="'+key+'">'+label+(on?(dir>0?" ↑":" ↓"):"")+'</button></th>'; }
+  function pc(v){ return isNum(v) ? (v>0?"+":"") + pct(v) : "–"; }
+  var h = '<div class="areas-controls">'+
+    '<div class="f"><label>Colour by</label><div class="mini" role="group">'+[["price","House price growth"],["rent","Rent growth"],["both","Both combined"]].map(function(o){ return '<button type="button" data-basis="'+o[0]+'" aria-pressed="'+(areaCfg.basis===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'+
+    '<div class="thr"><span>House price growth</span><label>green from <input data-area="gPrice" inputmode="decimal" value="'+fmtIn(areaCfg.gPrice)+'">%</label><label>amber from <input data-area="aPrice" inputmode="decimal" value="'+fmtIn(areaCfg.aPrice)+'">%</label></div>'+
+    '<div class="thr"><span>Rent growth</span><label>green from <input data-area="gRent" inputmode="decimal" value="'+fmtIn(areaCfg.gRent)+'">%</label><label>amber from <input data-area="aRent" inputmode="decimal" value="'+fmtIn(areaCfg.aRent)+'">%</label></div>'+
+    '</div>'+
+    '<div class="legend"><span><i class="rag green"></i>At or above the green threshold</span><span><i class="rag amber"></i>Between amber and green</span><span><i class="rag red"></i>Below the amber threshold</span><span><i class="rag"></i>No data</span>'+(areaCfg.basis==="both"?'<span>Both combined: green only if both are green; red if either is red.</span>':'')+'</div>';
+  h += '<div class="tbl-wrap"><table class="areas"><thead><tr>'+th("rag","")+''+th("name","Area")+th("avg_price","Avg house price")+th("price_yoy_pct","Price change YoY")+th("avg_rent","Avg rent / month")+th("rent_yoy_pct","Rent change YoY")+'<th>Data month</th><th>Source</th></tr></thead><tbody>';
+  if(!rows.length) h += '<tr><td colspan="9">No areas in the data file.</td></tr>';
+  rows.forEach(function(x){
+    var rag = areaRag(x);
+    var months = [];
+    if(x.price_month) months.push("Price "+monthLabel(x.price_month));
+    if(x.rent_month) months.push("Rent "+monthLabel(x.rent_month));
+    h += '<tr><td class="ragcell"><i class="rag '+rag+'" title="'+(rag||"no data")+'"></i></td><td class="nm">'+esc(x.name||"")+(x.notes?' <button type="button" class="tip note-tip" data-note="'+esc(x.notes)+'" aria-label="Note: '+esc(x.notes)+'" title="'+esc(x.notes)+'">i</button>':'')+(isBench(x)?'<small><span class="bench">Benchmark</span></small>':(x.region?'<small>'+esc(x.region)+'</small>':''))+'</td>'+
+      '<td>'+(isNum(x.avg_price)?gbp(x.avg_price):"–")+'</td><td>'+pc(x.price_yoy_pct)+'</td><td>'+(isNum(x.avg_rent)?gbp(x.avg_rent):"–")+'</td><td>'+pc(x.rent_yoy_pct)+'</td>'+
+      '<td>'+(months.join("<br>")||"–")+'</td><td class="src">'+areaSource(x)+'</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  var srcs = Array.isArray(areaData.sources)?areaData.sources:[];
+  var pm = {}, rm = {};
+  areaData.areas.forEach(function(x){ if(x.price_month) pm[x.price_month]=1; if(x.rent_month) rm[x.rent_month]=1; });
+  h += '<p class="note areas-foot">House prices: UK House Price Index, '+Object.keys(pm).map(monthLabel).join(", ")+'. Rents: ONS Price Index of Private Rents, '+Object.keys(rm).map(monthLabel).join(", ")+'. '+(areaData.updated?"Updated "+esc(areaData.updated)+". ":"")+(srcs.length?"Sources: "+srcs.map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'; }).join(", ")+".":"")+'</p>';
+  box.innerHTML = h;
+  if(keep){ var n = box.querySelector('[data-area="'+keep+'"]'); if(n) n.focus(); }
+}
+function bindAreas(){
+  var box = el("areasBody"); if(!box) return;
+  box.addEventListener("click", function(e){
+    var nt = e.target.closest("button.note-tip");
+    if(nt){ var old = box.querySelector(".note-pop"); var same = old && old.dataset.for===nt.dataset.note; if(old) old.remove(); if(!same){ var pop=document.createElement("div"); pop.className="note-pop"; pop.dataset.for=nt.dataset.note; pop.textContent=nt.dataset.note; nt.closest("td").appendChild(pop); } return; }
+    var b = e.target.closest("button[data-sort]");
+    if(b){ var k=b.dataset.sort; if(areaSort.k===k) areaSort.dir=-areaSort.dir; else { areaSort.k=k; areaSort.dir = (k==="name")?1:-1; } renderAreas(); return; }
+    var c = e.target.closest("button[data-basis]"); if(c){ areaCfg.basis=c.dataset.basis; saveAreaCfg(); renderAreas(); }
+  });
+  box.addEventListener("input", function(e){ var t=e.target; if(t.dataset && t.dataset.area){ areaCfg[t.dataset.area]=num(t.value); saveAreaCfg(); renderAreas(); } });
+}
+
+bindAreas();
+loadAreas();
+if(fromUrl) companyFromDeal(fromUrl);
+bindCompany();
+bindAreas();
+loadAreas();
+var h0 = location.hash.slice(1);
+setTab(h0 || (fromUrl ? "deals" : "overview"));
+
+/* ================= v4: address & GDV from comparables ================= */
+var COMPS_KEY = "spvBtlCalculator.comps.current.v1";
+var COMP_DEFAULTS = {address:"", postcode:"", scope:"auto", radiusKm:0.5, months:24, ourSqm:"", damp:1, condInf:10, condSup:-10, laCode:"", laName:"", lat:null, lon:null, gdvFromComps:false, gdvCompsValue:null, rows:[]};
+var CMPS = loadCompsCurrent();
+var HPI = null;
+function loadCompsCurrent(){ var o = JSON.parse(JSON.stringify(COMP_DEFAULTS)); try{ var d=JSON.parse(localStorage.getItem(COMPS_KEY)||"null"); if(d && typeof d==="object") Object.assign(o,d); }catch(e){} if(!Array.isArray(o.rows)) o.rows=[]; return o; }
+function saveCompsCurrent(){ try{ localStorage.setItem(COMPS_KEY, JSON.stringify(CMPS)); }catch(e){} }
+function loadHpi(){ if(HPI) return Promise.resolve(HPI); return fetch("data/hpi-monthly.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("no hpi"); return r.json(); }).then(function(j){ HPI = j; return j; }).catch(function(){ HPI = {areas:{}}; return HPI; }); }
+
+function normPc(pc){ pc = String(pc||"").toUpperCase().replace(/\s+/g,""); if(pc.length<5) return pc; return pc.slice(0,-3)+" "+pc.slice(-3); }
+function pcSector(pc){ pc = normPc(pc); var i = pc.indexOf(" "); return i>0 ? pc.slice(0, i+2) : pc; }
+function ym(d){ return String(d||"").slice(0,7); }
+function monthsBetween(a, b){ var pa=String(a).split("-"), pb=String(b).split("-"); return (+pb[0]-+pa[0])*12 + (+pb[1]-+pa[1]); }
+function haversine(lat1, lon1, lat2, lon2){
+  if([lat1,lon1,lat2,lon2].some(function(v){ return v==null || v==="" || !isFinite(v); })) return null;
+  var R=6371000, toR=Math.PI/180, dLat=(lat2-lat1)*toR, dLon=(lon2-lon1)*toR;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+
+/* time index: monthly UK HPI index for the local authority, sale month -> latest month */
+function hpiFactor(dateStr){
+  var la = HPI && HPI.areas && HPI.areas[CMPS.laCode];
+  if(!la || !dateStr) return null;
+  var idx = la.index, keys = Object.keys(idx).sort();
+  if(!keys.length) return null;
+  var m = ym(dateStr), latest = keys[keys.length-1];
+  var saleKey = idx[m] != null ? m : null;
+  if(!saleKey){ for(var i=keys.length-1;i>=0;i--){ if(keys[i] <= m){ saleKey = keys[i]; break; } } }
+  if(!saleKey || !idx[saleKey]) return null;
+  return {factor: idx[latest]/idx[saleKey], from: saleKey, to: latest};
+}
+
+function compCalc(c){
+  var price = num(c.price);
+  var t = c.timeOv !== "" && c.timeOv != null ? null : hpiFactor(c.date);
+  var timeAdj = (c.timeOv !== "" && c.timeOv != null) ? num(c.timeOv) : (t ? price*(t.factor-1) : 0);
+  var p1 = price + timeAdj;
+  var ourSqm = num(CMPS.ourSqm), cSqm = num(c.sqm);
+  var damp = (c.damp !== "" && c.damp != null) ? num(c.damp) : num(CMPS.damp);
+  var sizeAdj = 0, sizeOk = ourSqm>0 && cSqm>0;
+  if(sizeOk) sizeAdj = damp * (p1/cSqm) * (ourSqm - cSqm);
+  var p2 = p1 + sizeAdj;
+  var condPct;
+  if(c.condPct !== "" && c.condPct != null) condPct = num(c.condPct);
+  else if(c.condition==="inferior") condPct = num(CMPS.condInf);
+  else if(c.condition==="superior") condPct = num(CMPS.condSup);
+  else condPct = 0;
+  var condAdj = p2*condPct/100;
+  var typePct = num(c.typePct);
+  var typeAdj = (p2+condAdj)*typePct/100;
+  var adjusted = p2 + condAdj + typeAdj;
+  // default weight: closeness of size x recency
+  var w;
+  if(c.weight !== "" && c.weight != null) w = num(c.weight);
+  else {
+    var sizeMatch = sizeOk ? 1/(1 + Math.abs(cSqm-ourSqm)/ourSqm) : 1;
+    var age = c.date ? Math.max(0, monthsBetween(ym(c.date), new Date().toISOString().slice(0,7))) : 12;
+    w = sizeMatch * (1/(1 + age/24));
+  }
+  return {price:price, timeAdj:timeAdj, timeInfo:t, sizeAdj:sizeAdj, sizeOk:sizeOk, condPct:condPct, condAdj:condAdj, typePct:typePct, typeAdj:typeAdj, adjusted:adjusted, weight:w, psm: ourSqm>0 ? adjusted/ourSqm : (cSqm>0 ? adjusted/cSqm : NaN)};
+}
+function compsSummary(){
+  var inc = CMPS.rows.filter(function(c){ return c.include !== false && num(c.price)>0; }).map(function(c){ return compCalc(c); });
+  if(!inc.length) return {n:0};
+  var sw = inc.reduce(function(a,x){ return a + Math.max(0,x.weight); },0);
+  var gdv = sw>0 ? inc.reduce(function(a,x){ return a + x.adjusted*Math.max(0,x.weight); },0)/sw : inc.reduce(function(a,x){ return a + x.adjusted; },0)/inc.length;
+  var vals = inc.map(function(x){ return x.adjusted; });
+  var ourSqm = num(CMPS.ourSqm);
+  return {n:inc.length, gdv:gdv, min:Math.min.apply(null, vals), max:Math.max.apply(null, vals), psm: ourSqm>0 ? gdv/ourSqm : NaN, equalWeights: sw<=0};
+}
+
+/* ---------- data fetching ---------- */
+function geocode(){
+  var pc = normPc(CMPS.postcode || (String(CMPS.address).match(/[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i)||[""])[0]);
+  if(!pc) return Promise.reject(new Error("Enter a postcode"));
+  return fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(pc)).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || j.status!==200 || !j.result) throw new Error("Postcode not found");
+    var d = j.result;
+    CMPS.postcode = d.postcode; CMPS.lat = d.latitude; CMPS.lon = d.longitude;
+    CMPS.laCode = d.codes && d.codes.admin_district || ""; CMPS.laName = d.admin_district || "";
+    saveCompsCurrent();
+    return d;
+  });
+}
+function sparqlFor(filter, since){
+  return "PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/>\nPREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n"+
+  "SELECT ?paon ?saon ?street ?town ?postcode ?amount ?date ?ptype ?estate ?newBuild WHERE {\n"+
+  "  ?addr lrcommon:postcode ?postcode . "+filter+"\n"+
+  "  ?transx lrppi:propertyAddress ?addr ; lrppi:pricePaid ?amount ; lrppi:transactionDate ?date .\n"+
+  "  FILTER(?date >= \""+since+"\"^^<http://www.w3.org/2001/XMLSchema#date>)\n"+
+  "  OPTIONAL {?addr lrcommon:paon ?paon} OPTIONAL {?addr lrcommon:saon ?saon} OPTIONAL {?addr lrcommon:street ?street} OPTIONAL {?addr lrcommon:town ?town}\n"+
+  "  OPTIONAL {?transx lrppi:propertyType ?pt . ?pt skos:prefLabel ?ptype}\n"+
+  "  OPTIONAL {?transx lrppi:estateType ?et . ?et skos:prefLabel ?estate}\n"+
+  "  OPTIONAL {?transx lrppi:newBuild ?newBuild}\n} ORDER BY DESC(?date) LIMIT 500";
+}
+function runSparql(q){
+  return fetch("https://landregistry.data.gov.uk/landregistry/query", {method:"POST", headers:{"Accept":"application/sparql-results+json","Content-Type":"application/x-www-form-urlencoded"}, body:"query="+encodeURIComponent(q)})
+    .then(function(r){ if(!r.ok) throw new Error("Land Registry returned "+r.status); return r.json(); })
+    .then(function(j){
+      return j.results.bindings.map(function(b){
+        var g=function(k){ return b[k] ? b[k].value : ""; };
+        var addr = [g("saon"), g("paon"), g("street")].filter(Boolean).join(", ");
+        return {address: addr, postcode: g("postcode"), price: num(g("amount")), date: g("date").slice(0,10), type: g("ptype"), tenure: g("estate"), newBuild: g("newBuild")==="true"};
+      });
+    });
+}
+function sinceDate(months){ var d = new Date(); d.setMonth(d.getMonth() - Math.max(1, Math.round(num(months)||24))); return d.toISOString().slice(0,10); }
+function nearbyPostcodes(radiusM){
+  return fetch("https://api.postcodes.io/postcodes?lon="+CMPS.lon+"&lat="+CMPS.lat+"&radius="+Math.min(2000, Math.round(radiusM))+"&limit=100").then(function(r){ return r.json(); }).then(function(j){ return (j.result||[]).map(function(p){ return p.postcode; }); });
+}
+function fetchComparables(){
+  var since = sinceDate(CMPS.months), scope = CMPS.scope, pc = normPc(CMPS.postcode);
+  var status = el("cmpStatus");
+  function say(t){ CMPS.statusMsg = t; if(status) status.textContent = t; }
+  say("Looking up the postcode…");
+  return geocode().then(loadHpi).then(function(){
+    if(scope==="radius"){
+      say("Finding postcodes within "+num(CMPS.radiusKm)+" km…");
+      return nearbyPostcodes(num(CMPS.radiusKm)*1000).then(function(list){
+        if(list.indexOf(pc)<0) list.push(pc);
+        var vals = list.map(function(p){ return '"'+p+'"'; }).join(" ");
+        return runSparql(sparqlFor("VALUES ?postcode { "+vals+" }", since)).then(function(rows){ return {rows:rows, used:"within "+num(CMPS.radiusKm)+" km ("+list.length+" postcodes)"}; });
+      });
+    }
+    if(scope==="sector") return runSparql(sparqlFor('FILTER(STRSTARTS(?postcode, "'+pcSector(pc)+'"))', since)).then(function(rows){ return {rows:rows, used:"postcode sector "+pcSector(pc)}; });
+    return runSparql(sparqlFor('FILTER(?postcode = "'+pc+'")', since)).then(function(rows){
+      if(rows.length || scope==="postcode") return {rows:rows, used:"postcode "+pc};
+      say("No sales in "+pc+"; widening to sector "+pcSector(pc)+"…");
+      return runSparql(sparqlFor('FILTER(STRSTARTS(?postcode, "'+pcSector(pc)+'"))', since)).then(function(r2){ return {rows:r2, used:"postcode sector "+pcSector(pc)+" (none in "+pc+")"}; });
+    });
+  }).then(function(res){
+    var added = addFoundRows(res.rows);
+    say(res.rows.length+" sales found for "+res.used+" in the last "+num(CMPS.months)+" months; "+added+" added"+(res.rows.length-added>0?" ("+(res.rows.length-added)+" already listed)":"")+". Source: HM Land Registry Price Paid.");
+    var msg = CMPS.statusMsg;
+    return fillDistances().then(function(){ CMPS.statusMsg = msg; renderComps(); });
+  }).catch(function(e){
+    say("Could not fetch sold prices: "+(e && e.message || e)+". You can paste or upload a Price Paid CSV instead.");
+  });
+}
+function fillDistances(){
+  var pcs = [];
+  CMPS.rows.forEach(function(c){ var p=normPc(c.postcode); if(p && pcs.indexOf(p)<0) pcs.push(p); });
+  if(!pcs.length || CMPS.lat==null) return Promise.resolve();
+  var chunks = []; for(var i=0;i<pcs.length;i+=100) chunks.push(pcs.slice(i,i+100));
+  return Promise.all(chunks.map(function(ch){ return fetch("https://api.postcodes.io/postcodes", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({postcodes:ch})}).then(function(r){ return r.json(); }).then(function(j){ return j.result||[]; }).catch(function(){ return []; }); })).then(function(res){
+    var map = {};
+    res.forEach(function(list){ list.forEach(function(x){ if(x && x.result) map[normPc(x.query)] = x.result; }); });
+    CMPS.rows.forEach(function(c){ var g = map[normPc(c.postcode)]; if(g){ var d = haversine(CMPS.lat, CMPS.lon, g.latitude, g.longitude); if(d!=null) c.distance = fmtM(d); } });
+    saveCompsCurrent();
+  });
+}
+function addFoundRows(rows){
+  var added = 0;
+  rows.forEach(function(f){
+    var key = (f.address+"|"+f.postcode+"|"+f.date+"|"+f.price).toUpperCase();
+    if(CMPS.rows.some(function(c){ return c.key===key; })) return;
+    CMPS.rows.push({key:key, include:false, address:f.address, postcode:f.postcode, price:f.price, date:f.date, type:(f.type||"")+(f.newBuild?" (new build)":""), tenure:f.tenure||"", beds:"", sqm:"", condition:"similar", era:"", distance:"", damp:"", condPct:"", typePct:"", timeOv:"", weight:"", note:""});
+    added++;
+  });
+  saveCompsCurrent();
+  return added;
+}
+/* Price Paid CSV: standard 16 columns, no header */
+function parsePpdCsv(text){
+  var out = [], since = sinceDate(CMPS.months);
+  text.split(/\r?\n/).forEach(function(line){
+    if(!line.trim()) return;
+    var cols = [], cur = "", q = false;
+    for(var i=0;i<line.length;i++){ var ch=line[i]; if(ch==='"'){ q=!q; } else if(ch==="," && !q){ cols.push(cur); cur=""; } else cur+=ch; }
+    cols.push(cur);
+    if(cols.length < 12 || !/^\d+$/.test(cols[1])) return;
+    var pc = normPc(cols[3]); if(!pc) return;
+    var date = cols[2].slice(0,10); if(date < since) return;
+    var scope = CMPS.scope, mine = normPc(CMPS.postcode);
+    if(mine){ if(scope==="sector" || scope==="auto" || scope==="radius"){ if(pcSector(pc)!==pcSector(mine)) return; } else if(pc!==mine) return; }
+    out.push({address:[cols[8],cols[7],cols[9]].filter(Boolean).join(", "), postcode:pc, price:num(cols[1]), date:date, type:({D:"detached",S:"semi-detached",T:"terraced",F:"flat-maisonette",O:"other"}[cols[4]]||cols[4]), tenure:cols[6]==="F"?"Freehold":(cols[6]==="L"?"Leasehold":""), newBuild:cols[5]==="Y"});
+  });
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function fmtM(v){ return v==null || v==="" || !isFinite(v) ? "–" : (v<1000 ? Math.round(v)+" m" : (v/1000).toFixed(1)+" km"); }
+function compInput(i, k, val, attrs){ return '<input data-ci="'+i+'" data-ck="'+k+'" value="'+esc(val==null?"":String(val))+'" '+(attrs||"")+' autocomplete="off">'; }
+function renderComps(){
+  var box = el("compsPanel"); if(!box) return;
+  var act = document.activeElement;
+  var keep = act && box.contains(act) && act.dataset && (act.dataset.ck || act.dataset.cs) ? {ci:act.dataset.ci, ck:act.dataset.ck, cs:act.dataset.cs, s:act.selectionStart} : null;
+  var h = '<div class="ph"><h3>Address &amp; GDV from comparables</h3><span class="sub">HM Land Registry sold prices</span></div><div class="pb">';
+  h += '<div class="grid cmp-top">'+
+    '<div class="f"><label for="cmp_address">Property address</label><div class="inp txt"><input id="cmp_address" data-cs="address" value="'+esc(CMPS.address)+'" autocomplete="off"></div></div>'+
+    '<div class="f"><label for="cmp_postcode">Postcode</label><div class="inp txt"><input id="cmp_postcode" data-cs="postcode" value="'+esc(CMPS.postcode)+'" autocomplete="off"></div></div>'+
+    '<div class="f"><label for="cmp_sqm">Our floor area (after works)</label><div class="inp"><input id="cmp_sqm" data-cs="ourSqm" inputmode="decimal" value="'+esc(CMPS.ourSqm)+'"><span class="post">sqm</span></div></div>'+
+    '<div class="f"><label>Search area</label><div class="mini" role="group">'+[["auto","Postcode, then sector"],["postcode","Same postcode"],["sector","Postcode sector"],["radius","Radius"]].map(function(o){ return '<button type="button" data-cscope="'+o[0]+'" aria-pressed="'+(CMPS.scope===o[0])+'">'+o[1]+'</button>'; }).join("")+'</div></div>'+
+    (CMPS.scope==="radius" ? '<div class="f"><label for="cmp_radius">Radius</label><div class="inp"><input id="cmp_radius" data-cs="radiusKm" inputmode="decimal" value="'+esc(CMPS.radiusKm)+'"><span class="post">km</span></div></div>' : '')+
+    '<div class="f"><label for="cmp_months">Sold within</label><div class="inp"><input id="cmp_months" data-cs="months" inputmode="decimal" value="'+esc(CMPS.months)+'"><span class="post">months</span></div></div>'+
+    '</div>';
+  h += '<div class="rowbtns cmp-actions"><button type="button" class="btn small" id="cmpFetch">Find sold prices</button><button type="button" class="btn ghost small" id="cmpAddManual">Add comparable</button><button type="button" class="btn ghost small" id="cmpCsvBtn">Paste / upload PPD CSV</button><input type="file" id="cmpCsvFile" accept=".csv,text/csv" hidden></div>';
+  h += '<p class="note" id="cmpStatus">'+(CMPS.statusMsg ? esc(CMPS.statusMsg) : CMPS.laName ? esc(CMPS.postcode)+" · "+esc(CMPS.laName) : "Enter the postcode and choose Find sold prices. Found sales start unticked; tick the ones that are comparable.")+'</p>';
+  h += '<details class="cmp-csv" id="cmpCsvBox" hidden><summary>Price Paid CSV</summary><textarea id="cmpCsvText" rows="4" placeholder="Paste Price Paid rows"></textarea><div class="rowbtns"><button type="button" class="btn small" id="cmpCsvUse">Use pasted rows</button></div></details>';
+  h += '<div class="grid cmp-settings"><div class="f"><label for="cmp_damp">Size adjustment dampening</label><div class="inp"><input id="cmp_damp" data-cs="damp" inputmode="decimal" value="'+esc(CMPS.damp)+'"></div></div>'+
+    '<div class="f"><label for="cmp_cinf">Comparable inferior: adjust by</label><div class="inp"><input id="cmp_cinf" data-cs="condInf" inputmode="decimal" value="'+esc(CMPS.condInf)+'"><span class="post">%</span></div></div>'+
+    '<div class="f"><label for="cmp_csup">Comparable superior: adjust by</label><div class="inp"><input id="cmp_csup" data-cs="condSup" inputmode="decimal" value="'+esc(CMPS.condSup)+'"><span class="post">%</span></div></div></div>';
+
+  if(!CMPS.rows.length) h += '<div class="empty">No comparables yet.</div>';
+  else {
+    h += '<div class="tbl-wrap"><table class="cmp-table"><thead><tr><th>Use</th><th>Comparable</th><th>Sold</th><th>Price</th><th>Type</th><th>Beds</th><th>Sqm</th><th>Condition vs ours</th><th>Era / style</th><th>Distance</th><th>Time adj.</th><th>Size adj.</th><th>Condition adj.</th><th>Type / era / layout %</th><th>Adjusted value</th><th>Weight</th><th>Justification</th><th></th></tr></thead><tbody>';
+    CMPS.rows.forEach(function(c, i){
+      var x = compCalc(c);
+      var epc = "https://find-energy-certificate.service.gov.uk/find-a-certificate/search-by-postcode?postcode="+encodeURIComponent(c.postcode||CMPS.postcode||"");
+      h += '<tr data-i="'+i+'"'+(c.include===false?' class="off"':'')+'>'+
+        '<td><input type="checkbox" data-ci="'+i+'" data-ck="include"'+(c.include!==false?" checked":"")+' aria-label="Include"></td>'+
+        '<td class="nm">'+(String(c.key||"").indexOf("m")===0 ? compInput(i,"address",c.address,'placeholder="Address"') : esc(c.address||""))+'<small>'+esc(c.postcode||"")+(c.tenure?" · "+esc(c.tenure):"")+'</small></td>'+
+        '<td>'+(c.date?esc(c.date):compInput(i,"date","","type=\"date\""))+'</td>'+
+        '<td>'+compInput(i,"price",c.price,'inputmode="decimal" class="n"')+'</td>'+
+        '<td>'+compInput(i,"type",c.type)+'</td>'+
+        '<td>'+compInput(i,"beds",c.beds,'inputmode="numeric" class="n"')+'</td>'+
+        '<td>'+compInput(i,"sqm",c.sqm,'inputmode="decimal" class="n"')+' <a class="epc" href="'+epc+'" target="_blank" rel="noopener">find on EPC register</a></td>'+
+        '<td><select data-ci="'+i+'" data-ck="condition">'+[["inferior","Inferior"],["similar","Similar"],["superior","Superior"]].map(function(o){ return '<option value="'+o[0]+'"'+(c.condition===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select></td>'+
+        '<td>'+compInput(i,"era",c.era)+'</td>'+
+        '<td>'+(c.distance!=="" && c.distance!=null ? esc(c.distance) : "–")+'</td>'+
+        '<td class="adj">'+(x.timeAdj<0?"−":"+")+gbp(Math.abs(x.timeAdj))+'<small>'+(x.timeInfo ? "HPI "+esc(x.timeInfo.from)+" → "+esc(x.timeInfo.to) : (c.timeOv!==""&&c.timeOv!=null ? "entered" : "no index"))+'</small>'+compInput(i,"timeOv",c.timeOv,'inputmode="decimal" class="n" placeholder="override £"')+'</td>'+
+        '<td class="adj">'+(x.sizeOk ? (x.sizeAdj<0?"−":"+")+gbp(Math.abs(x.sizeAdj)) : '<small>needs both sqm</small>')+'</td>'+
+        '<td class="adj">'+(x.condAdj<0?"−":"+")+gbp(Math.abs(x.condAdj))+'<small>'+pct(x.condPct)+'</small>'+compInput(i,"condPct",c.condPct,'inputmode="decimal" class="n" placeholder="override %"')+'</td>'+
+        '<td>'+compInput(i,"typePct",c.typePct,'inputmode="decimal" class="n" placeholder="0"')+'<small>'+(x.typeAdj<0?"−":"+")+gbp(Math.abs(x.typeAdj))+'</small></td>'+
+        '<td class="adj"><b>'+gbp(x.adjusted)+'</b>'+(isFinite(x.psm)?'<small>'+gbp(x.psm)+'/sqm</small>':'')+'</td>'+
+        '<td>'+compInput(i,"weight",c.weight,'inputmode="decimal" class="n" placeholder="'+x.weight.toFixed(2)+'"')+'</td>'+
+        '<td>'+compInput(i,"note",c.note,'class="note-in" placeholder="Reason for adjustments"')+'</td>'+
+        '<td><button type="button" class="btn ghost small" data-cdel="'+i+'">Remove</button></td></tr>';
+    });
+    h += '</tbody></table></div>';
+    var s = compsSummary();
+    if(s.n){
+      h += '<div class="cmp-out"><div><div class="k">Estimated GDV</div><div class="v num">'+gbp(s.gdv)+'</div><div class="s">weighted average of '+s.n+' adjusted comparable'+(s.n===1?"":"s")+(s.equalWeights?" (equal weights)":"")+'</div></div>'+
+        '<div><div class="k">Range</div><div class="v num">'+gbp(s.min)+' – '+gbp(s.max)+'</div><div class="s">lowest to highest adjusted value</div></div>'+
+        '<div><div class="k">£/sqm</div><div class="v num">'+(isFinite(s.psm)?gbp(s.psm):"–")+'</div><div class="s">'+(isFinite(s.psm)?"estimated GDV ÷ our floor area":"enter our floor area")+'</div></div>'+
+        '<div class="cmp-use"><button type="button" class="btn small" id="cmpUseGdv">Use as GDV</button>'+(CMPS.gdvFromComps?'<span class="gdv-flag">GDV from comparables · '+gbp(CMPS.gdvCompsValue)+'</span>':'')+'</div></div>';
+    }
+  }
+  h += '<p class="note">Floor areas are not in Price Paid data; enter each comparable’s sqm from the EPC register. Adjustments: time indexes the sale to the latest UK HPI month for '+(CMPS.laName?esc(CMPS.laName):"the local authority")+'; size uses the comparable’s £/sqm × the sqm difference × dampening; condition and type are % adjustments. Weights default to size match × recency.</p>';
+  h += '</div>';
+  box.innerHTML = h;
+  if(keep){ var sel = keep.ck ? 'input[data-ci="'+keep.ci+'"][data-ck="'+keep.ck+'"]' : '[data-cs="'+keep.cs+'"]'; var n = box.querySelector(sel); if(n){ n.focus(); try{ if(keep.s!=null && n.type!=="date") n.setSelectionRange(keep.s, keep.s); }catch(e){} } }
+  renderGdvFlag();
+}
+function renderGdvFlag(){
+  if(typeof CMPS==="undefined" || !CMPS) return;
+  document.querySelectorAll(".gdv-from-comps").forEach(function(e){ e.remove(); });
+  if(!CMPS.gdvFromComps) return;
+  var g = document.getElementById("in_gdv");
+  if(g && Math.round(num(S.gdv)) !== Math.round(num(CMPS.gdvCompsValue))) CMPS.gdvFromComps = false;
+  if(!CMPS.gdvFromComps) return;
+  ["in_gdv"].forEach(function(id){ var i=document.getElementById(id); if(i){ var f=i.closest(".f"); if(f){ var t=document.createElement("span"); t.className="hint gdv-from-comps"; t.textContent="GDV from comparables"; f.appendChild(t); } } });
+  var row = document.querySelector('.ds-row[data-go="gdv"] .l');
+  if(row && !row.querySelector(".gdv-from-comps")){ var s=document.createElement("small"); s.className="gdv-from-comps"; s.textContent="GDV from comparables"; row.appendChild(s); }
+}
+function bindComps(){
+  var host = el("inputs");
+  var panel = document.createElement("section"); panel.className = "panel wide comps-panel"; panel.id = "compsPanel";
+  var pg = host.querySelector('[data-igroup="purchase"]'); if(pg) pg.appendChild(panel); else host.appendChild(panel);
+  loadHpi().then(function(){ renderComps(); });
+  renderComps();
+  panel.addEventListener("input", function(e){
+    var t = e.target;
+    if(t.dataset.cs){ CMPS[t.dataset.cs] = (t.dataset.cs==="address"||t.dataset.cs==="postcode"||t.dataset.cs==="ourSqm") ? t.value : (t.value===""&&t.dataset.cs==="ourSqm" ? "" : t.value); saveCompsCurrent(); if(t.dataset.cs!=="address" && t.dataset.cs!=="postcode") renderComps(); return; }
+    if(t.dataset.ck && t.type!=="checkbox" && t.tagName!=="SELECT"){ var c = CMPS.rows[+t.dataset.ci]; if(!c) return; c[t.dataset.ck] = t.value; saveCompsCurrent(); }
+  });
+  panel.addEventListener("change", function(e){
+    var t = e.target;
+    if(t.id==="cmpCsvFile"){ var f=t.files&&t.files[0]; if(f){ f.text().then(function(txt){ var rows=parsePpdCsv(txt); var n=addFoundRows(rows); var st=el("cmpStatus"); renderComps(); el("cmpStatus").textContent = rows.length+" rows matched in the CSV; "+n+" added."; }); } return; }
+    if(t.dataset.ck){ var c = CMPS.rows[+t.dataset.ci]; if(!c) return; c[t.dataset.ck] = t.type==="checkbox" ? t.checked : t.value; saveCompsCurrent(); renderComps(); return; }
+    if(t.dataset.cs){ saveCompsCurrent(); renderComps(); }
+  });
+  panel.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.cscope){ CMPS.scope = b.dataset.cscope; saveCompsCurrent(); renderComps(); }
+    else if(b.id==="cmpFetch"){ fetchComparables(); }
+    else if(b.id==="cmpAddManual"){ CMPS.rows.push({key:"m"+Date.now(), include:true, address:"", postcode:CMPS.postcode, price:"", date:"", type:"", beds:"", sqm:"", condition:"similar", era:"", distance:"", damp:"", condPct:"", typePct:"", timeOv:"", weight:"", note:""}); saveCompsCurrent(); renderComps(); }
+    else if(b.id==="cmpCsvBtn"){ var bx=el("cmpCsvBox"); bx.hidden=false; bx.open=true; el("cmpCsvFile").click(); }
+    else if(b.id==="cmpCsvUse"){ var rows=parsePpdCsv(el("cmpCsvText").value); var n=addFoundRows(rows); renderComps(); el("cmpStatus").textContent = rows.length+" rows matched in the CSV; "+n+" added."; }
+    else if(b.dataset.cdel!=null){ CMPS.rows.splice(+b.dataset.cdel,1); saveCompsCurrent(); renderComps(); }
+    else if(b.id==="cmpUseGdv"){
+      var s = compsSummary(); if(!s.n) return;
+      var v = Math.round(s.gdv);
+      S.gdv = v; CMPS.gdvFromComps = true; CMPS.gdvCompsValue = v; saveCompsCurrent(); refresh();
+      toast(S.mode==="brrr" ? "GDV set to "+gbp(v)+" from comparables" : "GDV from comparables saved as "+gbp(v)+". In Turnkey the loan is based on the purchase price, so the figures are unchanged.");
+    }
+  });
+}
+
+bindComps();
+
+/* ================= v4: glossary info notes (edit notes here) ================= */
+var GLOSSARY = {
+  icr: "ICR stress test: lender checks rent against interest at a higher stressed rate (often about 5.5%), usually needing at least 125% cover for a Ltd company, and shows pass, borderline or fail and the maximum loan the rent supports; the stress rate and cover are editable as they vary by lender.",
+  ltv: "LTV: the loan as a percentage of the property value (purchase price or GDV).",
+  gdv: "GDV: the estimated value of the property once the works are finished.",
+  capitalEmployed: "Capital employed: total cash the company has in the deal after any refinance, i.e. purchase cash, SDLT, fees, works and holding costs, less refinance money returned.",
+  netRoi: "Net ROI: yearly net rent after property costs and mortgage, divided by capital employed.",
+  blended: "Blended return: year-1 net property cash flow plus equity created, divided by capital employed.",
+  equityCreated: "Equity created: GDV or end value minus the total all-in cost.",
+  btl: "BTL (BRRR): bought with cash or bridging, some works, then refinanced onto a mortgage; the return is capital uplift plus rent.",
+  turnkey: "Turnkey: bought with a mortgage, with some works paid in cash, so less cash goes in and the gain comes mainly from growth over time.",
+  bridge: "Bridging: a short-term loan used to buy, repaid when the mortgage or refinance completes.",
+  retained: "Retained interest: bridging interest taken off the advance at the start.",
+  serviced: "Serviced interest: bridging interest paid monthly in cash.",
+  rolled: "Rolled-up interest: bridging interest added to the loan and repaid at the end.",
+  arrangementFee: "Arrangement fee: a lender fee for setting up the loan, often a percentage of the loan.",
+  exitFee: "Exit fee: a bridging lender fee charged when the bridge is repaid.",
+  erc: "ERC: a charge for repaying or refinancing a mortgage during its fixed period.",
+  productFee: "Product fee: the mortgage lender's fee for the chosen deal, paid upfront or added to the loan.",
+  io: "Interest-only: the payment covers interest only, so the loan balance stays the same.",
+  repayment: "Repayment: the payment covers interest and capital, so the loan balance falls over time.",
+  fixed: "Fixed period: the time the mortgage rate is fixed; refinancing within it can trigger an ERC.",
+  sdlt: "SDLT: stamp duty on the purchase; limited companies pay higher rates, which include a surcharge.",
+  voids: "Voids: an allowance for time the property is empty between tenants, as a percentage of rent.",
+  rgi: "RGI: rent guarantee insurance, which pays the rent if the tenant stops paying.",
+  dla: "Directors' loans: money Sammie and Daniel put into the company, which can be repaid from company cash.",
+  dividends: "Dividends: payments of company profit to shareholders after Corporation Tax.",
+  compTime: "Time adjustment: updates the sale price from its sale date to today using the local authority's monthly UK HPI.",
+  compSize: "Size adjustment: the comparable's £/sqm times the difference between our sqm and its sqm, times the dampening factor.",
+  compDamp: "Dampening: scales the size adjustment; 1 applies all of it, below 1 applies part.",
+  compCondition: "Condition adjustment: a percentage; a comparable in worse condition than ours is adjusted up, a better one down.",
+  compType: "Type/era/layout adjustment: a percentage for differences in property type, build era or layout.",
+  compWeight: "Weight: how much a comparable counts in the estimated GDV; defaults to size match times recency.",
+  compJustification: "Justification: a short note giving the reason for each adjustment.",
+  ragPrice: "House price growth: colours each area by its house price change over the last year against the thresholds.",
+  ragRent: "Rent growth: colours each area by its rent change over the last year against the thresholds.",
+  ragBoth: "Both combined: green only if price and rent growth are both green, red if either is red.",
+  corpTax: "Corporation Tax: tax on company profit after allowable costs and mortgage interest.",
+  companyOverheads: "Company overheads: company-level costs such as accountancy, Companies House and bank charges, entered once.",
+  companyRoi: "Company net ROI: company cash flow after overheads and Corporation Tax, divided by total capital employed.",
+  yieldGross: "Gross yield: annual rent divided by the purchase price.",
+  yieldNet: "Net yield: annual rent after running costs, divided by total money in.",
+  lr: "Land Registry fee: HM Land Registry's fee for registering the purchase, set by price band on its Scale 1.",
+  loanSetBy: "Loan set by: choose whether the loan is set by LTV or entered as a gross loan amount.",
+  holdCosts: "Holding costs: costs while the property is empty during works, monthly amount times months empty.",
+  licensing: "Licensing fee: selective or additional licensing fee, shown spread over the licence term as a yearly running cost.",
+  saleYear: "Sale year: the year used only in the optional 'If ever sold' estimate.",
+  areaNote: "",
+  cashFlow: "Net cash flow: rent minus property running costs and the mortgage payment, before company costs and tax."
+};
+var GLOSS_MATCH = [
+  ["icr", /^(lender icr stress test|icr\b)/i],
+  ["capitalEmployed", /^capital employed/i],
+  ["netRoi", /^net roi/i],
+  ["companyRoi", /^company net roi/i],
+  ["blended", /^blended return/i],
+  ["equityCreated", /^equity created/i],
+  ["gdv", /^(gdv|refinance value \(gdv\)|post-works value \(gdv\)|estimated gdv)/i],
+  ["ltv", /\bltv\b/i],
+  ["retained", /^retained$/i],
+  ["serviced", /^serviced$/i],
+  ["rolled", /^rolled-up$/i],
+  ["bridge", /^(bridge loan|use bridging finance|bridging)/i],
+  ["arrangementFee", /arrangement fee/i],
+  ["exitFee", /^exit fee/i],
+  ["erc", /early repayment charge/i],
+  ["productFee", /product (\/ arrangement )?fee/i],
+  ["io", /^interest-only$/i],
+  ["repayment", /^repayment$/i],
+  ["fixed", /fixed(-rate)? period/i],
+  ["sdlt", /^sdlt/i],
+  ["voids", /^void/i],
+  ["rgi", /rent guarantee/i],
+  ["dla", /directors. loan/i],
+  ["dividends", /dividend/i],
+  ["corpTax", /corporation tax rate/i],
+  ["companyOverheads", /^company running costs/i],
+  ["yieldGross", /^gross yield/i],
+  ["yieldNet", /^net yield/i],
+  ["cashFlow", /^(net monthly cash flow|monthly net cash flow|property cash flow)/i],
+  ["compTime", /^time adj/i],
+  ["compSize", /^size adj/i],
+  ["compDamp", /dampening/i],
+  ["compCondition", /^(condition adj|condition vs ours|comparable (inferior|superior))/i],
+  ["compType", /^type \/ era \/ layout/i],
+  ["compWeight", /^weight$/i],
+  ["compJustification", /^justification$/i],
+  ["ragPrice", /^house price growth$/i],
+  ["ragRent", /^rent growth$/i],
+  ["ragBoth", /^both combined$/i]
+];
+function glossKey(text){
+  text = String(text||"").replace(/\s+/g," ").trim();
+  for(var i=0;i<GLOSS_MATCH.length;i++){ if(GLOSS_MATCH[i][1].test(text)) return GLOSS_MATCH[i][0]; }
+  return null;
+}
+function markTerm(t, key){
+  if(!key || t.dataset.g===key) return;
+  t.dataset.g = key; t.classList.add("gterm");
+}
+function applyGlossary(root){
+  root = root || document.body;
+  var targets = root.querySelectorAll("label, th, .k, h3, h4, .ds-row .l, .mini button, .seg button, th button, .ds-mode");
+  Array.prototype.forEach.call(targets, function(t){
+    var clone = t.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll(".hint, small, .tip, .ginfo"), function(x){ x.remove(); });
+    var key;
+    if(t.dataset && t.dataset.mode && t.closest(".modebar")) key = t.dataset.mode==="brrr" ? "btl" : "turnkey";
+    else if(t.classList.contains("ds-mode")) key = /BTL/.test(t.textContent) ? "btl" : "turnkey";
+    else key = glossKey(clone.textContent);
+    if(!key) return;
+    markTerm(t, key);
+    var v = null;
+    if(t.classList.contains("k") && t.parentNode) v = t.parentNode.querySelector(":scope > .v, :scope > .big");
+    else if(t.classList.contains("l")) v = t.parentNode.querySelector(":scope > .v");
+    if(v) markTerm(v, key);
+  });
+  var hk = document.getElementById("heroK"), hv = document.getElementById("heroV");
+  if(hk) markTerm(hk, "capitalEmployed");
+  if(hv) markTerm(hv, "capitalEmployed");
+  Array.prototype.forEach.call(root.querySelectorAll(".tip[data-tip]"), function(b){
+    var lab = b.closest("label"); if(!lab) return;
+    var id = b.dataset.tip;
+    var map = {lr:"lr", mort:"loanSetBy", hold:"holdCosts", lic:"licensing", co:"companyOverheads", div:"dividends", exit:"saleYear", bridge:"bridge", sdlt:"sdlt", erc:"fixed", icr:"icr"};
+    if(!lab.dataset.g && map[id]) markTerm(lab, map[id]);
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("#areasBody td.nm"), function(td){
+    var nt = td.querySelector("button.note-tip"); if(!nt) return;
+    td.dataset.g = "areaNote"; td.dataset.note = nt.dataset.note; td.classList.add("gterm");
+  });
+  root.querySelectorAll(".ginfo").forEach(function(b){ b.remove(); });
+  root.querySelectorAll("button.tip").forEach(function(b){ b.remove(); });
+}
+var glossPop = null;
+function showGloss(elm){
+  var key = elm.dataset.g; if(!(key in GLOSSARY)) return;
+  if(!glossPop){ glossPop = document.createElement("div"); glossPop.className = "gloss-pop"; glossPop.setAttribute("role","tooltip"); document.body.appendChild(glossPop); }
+  glossPop.textContent = key==="areaNote" ? (elm.dataset.note||"") : GLOSSARY[key];
+  if(!glossPop.textContent) return;
+  glossPop.hidden = false;
+  var r = elm.getBoundingClientRect();
+  var w = Math.min(300, window.innerWidth - 16);
+  glossPop.style.width = w + "px";
+  var left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
+  glossPop.style.left = (left + window.scrollX) + "px";
+  glossPop.style.top = (r.bottom + 6 + window.scrollY) + "px";
+  glossPop._btn = elm;
+}
+function hideGloss(){ if(glossPop){ glossPop.hidden = true; glossPop._btn = null; } }
+
+function bindGlossary(){
+  var hoverOk = !(window.matchMedia && window.matchMedia("(hover: none)").matches);
+  var touchTap = false;
+  function termOf(e){
+    var t = e.target.closest && e.target.closest("[data-g]");
+    if(!t) return null;
+    if(e.target.closest("input, select, textarea")) return null;
+    var inner = e.target.closest("button, a");
+    if(inner && inner !== t && t.contains(inner)) return null;
+    return t;
+  }
+  document.addEventListener("click", function(e){
+    var t = termOf(e);
+    if(t){
+      var lab = t.closest("label");
+      var isBtn = t.tagName==="BUTTON";
+      if(lab && !isBtn){ e.preventDefault(); }
+      if(!isBtn && (!t.closest(".ds-row") || t.classList.contains("l"))) e.stopPropagation();
+      var touch = !hoverOk || touchTap;
+      if(touch && glossPop && !glossPop.hidden && glossPop._btn===t){ hideGloss(); return; }
+      showGloss(t); return;
+    }
+    if(!(e.target.closest && e.target.closest(".gloss-pop"))) hideGloss();
+  }, true);
+  document.addEventListener("pointerdown", function(e){ touchTap = e.pointerType==="touch"; }, true);
+  if(hoverOk){
+    document.addEventListener("mouseover", function(e){ var t = e.target.closest && e.target.closest("[data-g]"); if(t && !touchTap) showGloss(t); });
+    document.addEventListener("mouseout", function(e){ var t = e.target.closest && e.target.closest("[data-g]"); if(t && !(e.relatedTarget && t.contains(e.relatedTarget))) hideGloss(); });
+  }
+  document.addEventListener("focusin", function(e){ var t = e.target.closest && e.target.closest("[data-g]"); var kb=false; try{ kb = e.target.matches(":focus-visible"); }catch(x){} if(t && t===e.target && kb) showGloss(t); });
+  document.addEventListener("focusout", function(e){ if(e.target && e.target.closest && e.target.closest("[data-g]") && !(glossPop && glossPop._btn && glossPop._btn.closest && glossPop._btn.closest(".ds-row"))) hideGloss(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") hideGloss(); });
+  window.addEventListener("scroll", function(){ if(glossPop && !glossPop.hidden && glossPop._btn){ var rr = glossPop._btn.getBoundingClientRect(); if(rr.bottom < 0 || rr.top > window.innerHeight) hideGloss(); } }, {passive:true});
+  var pending = false;
+  function withFocus(){ applyGlossary(document.body); document.querySelectorAll("[data-g]").forEach(function(x){ if(!x.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT|SELECT)$/.test(x.tagName)) x.setAttribute("tabindex","0"); }); }
+  var mo = new MutationObserver(function(){ if(pending) return; pending = true; requestAnimationFrame(function(){ pending = false; withFocus(); }); });
+  mo.observe(document.body, {childList:true, subtree:true});
+  withFocus();
+}
+
+bindGlossary();
 })();
 </script>
 </body>

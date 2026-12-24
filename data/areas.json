@@ -1,0 +1,215 @@
+{
+  "updated": "2026-12-24",
+  "sources": [
+    {
+      "name": "HM Land Registry / ONS UK House Price Index, full file, October 2026 data (published 16 December 2026)",
+      "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-10.csv"
+    },
+    {
+      "name": "UK House Price Index: data downloads October 2026 (GOV.UK)",
+      "url": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-october-2026"
+    },
+    {
+      "name": "ONS Price Index of Private Rents, UK: monthly price statistics, 16 December 2026 edition (data to November 2026)",
+      "url": "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx"
+    },
+    {
+      "name": "ONS Price Index of Private Rents, UK: monthly price statistics (dataset page)",
+      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics"
+    }
+  ],
+  "areas": [
+    {
+      "name": "City of York",
+      "region": "Yorkshire and The Humber",
+      "la": "E06000014",
+      "avg_price": 302945,
+      "price_yoy_pct": -0.8,
+      "price_month": "2026-10",
+      "avg_rent": 1216,
+      "rent_yoy_pct": 6.2,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "North Yorkshire",
+      "region": "Yorkshire and The Humber",
+      "la": "E06000065",
+      "avg_price": 276013,
+      "price_yoy_pct": 2.2,
+      "price_month": "2026-10",
+      "avg_rent": 857,
+      "rent_yoy_pct": 3.0,
+      "rent_month": "2026-11",
+      "notes": "Former districts Richmondshire, Hambleton and Harrogate are not published separately in either the UK HPI or PIPR datasets, so no separate figures are given. UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Darlington",
+      "region": "North East",
+      "la": "E06000005",
+      "avg_price": 161909,
+      "price_yoy_pct": 4.4,
+      "price_month": "2026-10",
+      "avg_rent": 697,
+      "rent_yoy_pct": 6.0,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Stockton-on-Tees",
+      "region": "North East",
+      "la": "E06000004",
+      "avg_price": 173346,
+      "price_yoy_pct": 2.2,
+      "price_month": "2026-10",
+      "avg_rent": 737,
+      "rent_yoy_pct": 2.6,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Middlesbrough",
+      "region": "North East",
+      "la": "E06000002",
+      "avg_price": 138071,
+      "price_yoy_pct": 1.0,
+      "price_month": "2026-10",
+      "avg_rent": 697,
+      "rent_yoy_pct": 3.0,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Redcar and Cleveland",
+      "region": "North East",
+      "la": "E06000003",
+      "avg_price": 155153,
+      "price_yoy_pct": 2.9,
+      "price_month": "2026-10",
+      "avg_rent": 652,
+      "rent_yoy_pct": 3.4,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Hartlepool",
+      "region": "North East",
+      "la": "E06000001",
+      "avg_price": 140517,
+      "price_yoy_pct": 9.0,
+      "price_month": "2026-10",
+      "avg_rent": 574,
+      "rent_yoy_pct": 2.7,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "County Durham",
+      "region": "North East",
+      "la": "E06000047",
+      "avg_price": 141956,
+      "price_yoy_pct": 4.7,
+      "price_month": "2026-10",
+      "avg_rent": 659,
+      "rent_yoy_pct": 6.3,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Sunderland",
+      "region": "North East",
+      "la": "E08000024",
+      "avg_price": 148990,
+      "price_yoy_pct": 6.1,
+      "price_month": "2026-10",
+      "avg_rent": 718,
+      "rent_yoy_pct": 3.8,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "South Tyneside",
+      "region": "North East",
+      "la": "E08000023",
+      "avg_price": 167917,
+      "price_yoy_pct": 6.3,
+      "price_month": "2026-10",
+      "avg_rent": 752,
+      "rent_yoy_pct": 6.4,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Gateshead",
+      "region": "North East",
+      "la": "E08000037",
+      "avg_price": 160311,
+      "price_yoy_pct": 5.7,
+      "price_month": "2026-10",
+      "avg_rent": 816,
+      "rent_yoy_pct": 5.0,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Newcastle upon Tyne",
+      "region": "North East",
+      "la": "E08000021",
+      "avg_price": 213968,
+      "price_yoy_pct": 7.9,
+      "price_month": "2026-10",
+      "avg_rent": 1231,
+      "rent_yoy_pct": 5.3,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "North Tyneside",
+      "region": "North East",
+      "la": "E08000022",
+      "avg_price": 201740,
+      "price_yoy_pct": 1.1,
+      "price_month": "2026-10",
+      "avg_rent": 866,
+      "rent_yoy_pct": 5.6,
+      "rent_month": "2026-11",
+      "notes": "UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Northumberland",
+      "region": "North East",
+      "la": "E06000057",
+      "avg_price": 214402,
+      "price_yoy_pct": 4.3,
+      "price_month": "2026-10",
+      "avg_rent": 700,
+      "rent_yoy_pct": 6.7,
+      "rent_month": "2026-11",
+      "notes": "Blyth is in Northumberland; figures are for the whole of Northumberland, as neither dataset publishes Blyth separately. UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "North East (region benchmark)",
+      "region": "North East",
+      "la": "E12000001",
+      "avg_price": 168230,
+      "price_yoy_pct": 4.9,
+      "price_month": "2026-10",
+      "avg_rent": 797,
+      "rent_yoy_pct": 5.1,
+      "rent_month": "2026-11",
+      "notes": "Regional benchmark. UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    },
+    {
+      "name": "Yorkshire and The Humber (region benchmark)",
+      "region": "Yorkshire and The Humber",
+      "la": "E12000003",
+      "avg_price": 210967,
+      "price_yoy_pct": 2.7,
+      "price_month": "2026-10",
+      "avg_rent": 880,
+      "rent_yoy_pct": 5.1,
+      "rent_month": "2026-11",
+      "notes": "Regional benchmark. UK HPI figures for the latest two months are provisional and subject to revision. Rent annual % change rounded to 1 decimal place, as ONS displays it."
+    }
+  ]
+}
