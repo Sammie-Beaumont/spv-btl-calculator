@@ -1318,6 +1318,16 @@ details.pf-more[open]>*:not(summary){display:inline-flex}
   #pfTable .acts .btn{padding:3px 8px;font-size:12px}
   #pfTable th,#pfTable td{padding-left:5px;padding-right:5px}
 }
+
+/* suggested rent */
+.rent-est{grid-column:1/-1;margin:6px 0 2px;font-size:13px}
+.rent-est-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rent-est-top label{font-size:13px}
+.rent-est select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.rent-est-line{margin:2px 0}
+.rent-est-src{color:var(--muted,#5b6b72)}
+.rent-est-note{margin:2px 0 0;font-size:12px;color:var(--muted,#5b6b72)}
+.rent-est .btn{margin-left:6px}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -4646,6 +4656,72 @@ function declutterPortfolio(){
   try{ renderComps(); }catch(e){}
   try{ renderOverview(); }catch(e){}
   declutterPartners(); declutterPortfolio();
+})();
+
+
+
+/* ---------- suggested rent: ONS PIPR average by local authority and bedrooms ---------- */
+var RENT_BEDS = {"E12000001":{"name":"North East","month":"2026-11","all":797,"b1":560,"b2":705,"b3":845,"b4":1230},"E12000003":{"name":"Yorkshire and The Humber","month":"2026-11","all":880,"b1":624,"b2":783,"b3":931,"b4":1344},"E06000001":{"name":"Hartlepool","month":"2026-11","all":574,"b1":411,"b2":523,"b3":625,"b4":826},"E06000002":{"name":"Middlesbrough","month":"2026-11","all":697,"b1":497,"b2":633,"b3":753,"b4":987},"E06000003":{"name":"Redcar and Cleveland","month":"2026-11","all":652,"b1":461,"b2":617,"b3":733,"b4":1069},"E06000004":{"name":"Stockton-on-Tees","month":"2026-11","all":737,"b1":537,"b2":671,"b3":801,"b4":1170},"E06000005":{"name":"Darlington","month":"2026-11","all":697,"b1":500,"b2":637,"b3":776,"b4":1104},"E06000014":{"name":"York","month":"2026-11","all":1216,"b1":886,"b2":1097,"b3":1298,"b4":1771},"E06000047":{"name":"County Durham","month":"2026-11","all":659,"b1":463,"b2":589,"b3":705,"b4":1014},"E06000057":{"name":"Northumberland","month":"2026-11","all":700,"b1":498,"b2":634,"b3":773,"b4":1140},"E06000065":{"name":"North Yorkshire","month":"2026-11","all":857,"b1":598,"b2":776,"b3":951,"b4":1370},"E08000021":{"name":"Newcastle upon Tyne","month":"2026-11","all":1231,"b1":823,"b2":1019,"b3":1211,"b4":1860},"E08000022":{"name":"North Tyneside","month":"2026-11","all":866,"b1":596,"b2":744,"b3":915,"b4":1233},"E08000023":{"name":"South Tyneside","month":"2026-11","all":752,"b1":526,"b2":654,"b3":786,"b4":1040},"E08000024":{"name":"Sunderland","month":"2026-11","all":718,"b1":530,"b2":658,"b3":786,"b4":1095},"E08000037":{"name":"Gateshead","month":"2026-11","all":816,"b1":598,"b2":734,"b3":857,"b4":1214}};
+var RENT_EST = {beds:"", la:null, laName:"", pc:"", msg:"", loading:false};
+try{ var _re = JSON.parse(localStorage.getItem("spvBtlCalculator.rentEst.v1")||"null"); if(_re){ RENT_EST.beds = _re.beds||""; } }catch(e){}
+function rentEstSave(){ try{ localStorage.setItem("spvBtlCalculator.rentEst.v1", JSON.stringify({beds:RENT_EST.beds})); }catch(e){} }
+function rentEstPostcode(){
+  var pc = normPc(CMPS.postcode || (String(CMPS.address||"").match(/[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i)||[""])[0]);
+  return pc || "";
+}
+function rentEstMonth(m){ var M=["January","February","March","April","May","June","July","August","September","October","November","December"]; var p=String(m).split("-"); return M[+p[1]-1]+" "+p[0]; }
+function rentEstLookup(){
+  var pc = rentEstPostcode();
+  if(!pc){ RENT_EST.la = null; RENT_EST.msg = "Add the property address or postcode in Address & GDV from comparables to get a suggested rent."; renderRentEst(); return; }
+  if(RENT_EST.pc === pc && RENT_EST.la){ renderRentEst(); return; }
+  RENT_EST.loading = true; RENT_EST.msg = ""; renderRentEst();
+  fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(pc)).then(function(r){ return r.json(); }).then(function(j){
+    RENT_EST.loading = false;
+    if(!j || j.status!==200 || !j.result){ RENT_EST.la = null; RENT_EST.msg = "Postcode not found."; renderRentEst(); return; }
+    var code = j.result.codes && j.result.codes.admin_district || "";
+    RENT_EST.pc = pc; RENT_EST.laName = j.result.admin_district || "";
+    RENT_EST.la = RENT_BEDS[code] ? code : null;
+    if(!RENT_EST.la) RENT_EST.msg = (RENT_EST.laName||"This area")+" is outside the areas covered by the saved ONS rent data.";
+    renderRentEst();
+  }).catch(function(){ RENT_EST.loading = false; RENT_EST.msg = "Could not look up the postcode."; renderRentEst(); });
+}
+function rentEstValue(){
+  var a = RENT_EST.la && RENT_BEDS[RENT_EST.la]; if(!a) return null;
+  var b = RENT_EST.beds, key = b==="1"?"b1":b==="2"?"b2":b==="3"?"b3":b==="4"?"b4":"all";
+  var v = a[key], label = b ? (b==="4"?"4+":b)+"-bed" : "all sizes";
+  if(v==null){ v = a.all; label = "all sizes"; }
+  return v==null ? null : {v:v, label:label, a:a};
+}
+function rentEstHtml(){
+  var h = '<div class="rent-est" id="rentEst"><div class="rent-est-top"><label for="rentEstBeds">Bedrooms</label><select id="rentEstBeds">'+
+    [["","Any"],["1","1"],["2","2"],["3","3"],["4","4+"]].map(function(o){ return '<option value="'+o[0]+'"'+(RENT_EST.beds===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select></div>';
+  var x = rentEstValue();
+  if(RENT_EST.loading) h += '<p class="rent-est-line">Looking up the area…</p>';
+  else if(x) h += '<p class="rent-est-line">Suggested rent: <b class="num">'+gbp(x.v)+'/month</b> <span class="rent-est-src">(ONS average, '+esc(x.a.name)+', '+x.label+', '+rentEstMonth(x.a.month)+')</span> <button type="button" class="btn ghost small" id="rentEstUse">Use</button></p>'+
+    '<p class="rent-est-note">Area average from the ONS Price Index of Private Rents, not a comparable for this property.</p>';
+  else h += '<p class="rent-est-line">'+esc(RENT_EST.msg||"")+'</p>';
+  return h + '</div>';
+}
+function renderRentEst(){
+  var inp = document.getElementById("in_rent"); if(!inp) return;
+  var f = inp.closest(".f"); if(!f) return;
+  var old = document.getElementById("rentEst");
+  var tmp = document.createElement("div"); tmp.innerHTML = rentEstHtml();
+  if(old) old.replaceWith(tmp.firstChild); else f.parentNode.insertBefore(tmp.firstChild, f.nextSibling);
+}
+(function(){
+  document.addEventListener("change", function(e){
+    if(e.target && e.target.id==="rentEstBeds"){ RENT_EST.beds = e.target.value; rentEstSave(); renderRentEst(); }
+    if(e.target && (e.target.id==="cmp_postcode" || e.target.id==="cmp_address")) setTimeout(rentEstLookup, 50);
+  }, true);
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("#rentEstUse"); if(!b) return;
+    var x = rentEstValue(); if(!x) return;
+    S.rent = Math.round(x.v); refresh();
+    var i = document.getElementById("in_rent"); if(i) i.value = fmtIn(S.rent);
+  });
+  var rf = refresh; refresh = function(){ var r = rf.apply(this, arguments); renderRentEst(); return r; };
+  renderRentEst(); rentEstLookup();
 })();
 
 })();
