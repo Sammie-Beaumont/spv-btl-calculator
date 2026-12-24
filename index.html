@@ -4374,7 +4374,7 @@ function areasAfterRender(){
     var tr = e.target.closest("tr[data-code]"); if(!tr) return;
     initAreaMap();
     selectArea(tr.dataset.code, true);
-    var w = document.getElementById("areasMapWrap"); if(w && w.getBoundingClientRect().bottom < 80) w.scrollIntoView({block:"nearest", behavior:"smooth"});
+    var w = document.getElementById("areasMapWrap"); if(w && w.getBoundingClientRect().top > window.innerHeight - 120) w.scrollIntoView({block:"nearest", behavior:"smooth"});
   });
   document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.addEventListener("click", function(){ if(b.dataset.tab==="areas") setTimeout(initAreaMap, 60); }); });
 })();
