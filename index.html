@@ -1295,6 +1295,10 @@ details.summary-more>summary{flex-wrap:wrap}
 @media (max-width:760px){ .summary-results .donut-wrap{grid-template-columns:1fr} }
 
 @media (max-width:639px){ .map-legend{bottom:auto;top:10px;left:auto;right:10px} }
+
+/* portfolio per-property returns */
+.pf-card .pf-ret{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#pfTable td{white-space:nowrap}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -1534,7 +1538,7 @@ var DEFAULTS = {
   prodFee:2, prodFeeUnit:"pct", prodFeePay:"upfront",
   fixedYears:5, ercPct:0,
   broker:500, valuation:450,
-  gdv:190000,
+  gdv:"",
   legalBuy:1800, legalRefi:1200, refiVal:350,
   refurb:0, contig:10, furnish:2500,
   holdOn:false, holdMonths:6, councilTaxMo:0, utilitiesMo:0, vacantInsMo:0,
@@ -2537,7 +2541,7 @@ function renderSaved(){
   if(!deals.length){ el("savedList").innerHTML = '<div class="empty">No saved deals yet. Set up a deal and choose “Save deal”.</div>'; el("compareWrap").hidden = true; return; }
   el("savedList").innerHTML = deals.map(function(d){
     var st = dealState(d), r = compute(st);
-    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(st.name)+'</span><span class="meta">'+esc(modeLabel(st))+' · '+gbp(r.price)+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
+    return '<div class="saved-row" data-id="'+esc(d.id)+'"><label><input type="checkbox" class="cmpChk" data-id="'+esc(d.id)+'"'+(compareIds.indexOf(d.id)>=0?" checked":"")+'><span class="nm">'+esc(st.name)+'</span><span class="meta">'+esc(modeLabel(st))+' · '+gbp(r.price)+' · GDV '+(r.gdvSet?gbp(r.value):'not set')+' · '+gbp(r.netMonthly)+'/mo</span></label>'+
       stageSelect(d)+(inPortfolio(d.id)?'<span class="inpf">In portfolio</span>':'')+'<span class="acts"><button class="btn ghost small" type="button" data-act="pf">Add to portfolio</button><button class="btn ghost small" type="button" data-act="load">Load</button><button class="btn ghost small" type="button" data-act="del">Delete</button></span></div>';
   }).join("");
 }
@@ -2545,6 +2549,7 @@ var CMP_ROWS = [
   ["Mode", function(s,r){ return modeLabel(s); }],
   ["Bridging", function(s,r){ return r.bridgeOn ? "Yes · "+gbp(r.G) : "No"; }],
   ["Purchase price", function(s,r){ return gbp(r.price); }],
+  ["GDV", function(s,r){ return r.gdvSet ? gbp(r.value) : "Not set"; }],
   ["SDLT", function(s,r){ return gbp(r.sdlt); }],
   ["Total project cost", function(s,r){ return gbp(r.grossCost); }],
   ["Cash put in", function(s,r){ return gbp(r.totalCashIn); }],
@@ -2753,24 +2758,34 @@ function renderPortfolio(){
     cell("Net cash flow / month", t.net, "before Corporation Tax") +
     cell("Gross yield", pct(t.grossYield), "annual rent ÷ value") +
     cell("Net yield", pct(t.netYield), "after running costs, on value") +
-    cell("Cash left in", t.cash, "") +
-    cell("ROI on cash left in", isFinite(t.roi)?pct(t.roi):"–", "annual net cash flow, pre-tax") +
-    (function(){ var pb = pfBlended(list); return '<div><div class="k">Blended return</div><div class="v'+(pb.pct<0?" neg":"")+'">'+(isFinite(pb.pct)?pct(pb.pct):"–")+'</div><div class="s">weighted: counted amounts &divide; cash left in, year 1'+(pb.skipped?' · '+pb.skipped+' without cash in left out':'')+'</div></div>'; })() +
+    (function(){ var pb = pfReturns(list); function pc2(k,v,sb){ return '<div><div class="k">'+k+'</div><div class="v'+(v<0?" neg":"")+'">'+(isFinite(v)?pct(v):"–")+'</div><div class="s">'+sb+'</div></div>'; }
+      return cell("Capital employed", pb.ce, "cash left in across properties") +
+      pc2("ROI", pb.roi, "income less OPEX &divide; total all-in cost") +
+      pc2("ROCE", pb.roce, "net cash flow after mortgage &divide; capital employed") +
+      '<div><div class="k">Blended return</div><div class="v'+(pb.pct<0?" neg":"")+'">'+(isFinite(pb.pct)?pct(pb.pct):"–")+'</div><div class="s">weighted: counted amounts &divide; cash left in, year 1'+(pb.skipped?' · '+pb.skipped+' without cash in left out':'')+'</div></div>'; })() +
     '</div>';
   el("pfCount").textContent = t.n ? t.n + (t.n===1?" property":" properties") : "";
   el("pfEmpty").hidden = t.n>0;
   el("pfTable").hidden = !t.n;
-  var h = "<thead><tr><th>Property</th><th>Strategy</th><th>Purchased</th><th>Price</th><th>Value</th><th>Loan</th><th>Rate</th><th>Rent / mo</th><th>Cash flow / mo</th><th></th></tr></thead>";
+  var h = "<thead><tr><th>Property</th><th>Strategy</th><th>Purchased</th><th>Price</th><th>Value</th><th>Loan</th><th>Rate</th><th>Rent / mo</th><th>Cash flow / mo</th><th>GDV</th><th>Capital employed</th><th>ROI</th><th>ROCE</th><th>Blended</th><th></th></tr></thead>";
+  function pfRetCells(p){
+    var x = pfReturnsOne(p), rr = pfReturns([p]);
+    var g = p.inputs ? (compute(Object.assign({}, DEFAULTS, p.inputs)).gdvSet ? gbp(num(p.inputs.gdv)) : "Not set") : "–";
+    function pc3(v){ return '<span'+(v<0?' class="neg"':'')+'>'+(isFinite(v)?pct(v):"–")+'</span>'; }
+    return {gdv:g, ce:gbp(x.ce), roi:pc3(rr.roi), roce:pc3(rr.roce), bl:pc3(rr.blended)};
+  }
   var acts = function(p){ return '<button class="btn ghost small" type="button" data-pf="open" title="Open in Deal tab">Open</button><button class="btn ghost small" type="button" data-pf="edit">Edit</button><button class="btn ghost small danger" type="button" data-pf="del">Remove</button>'; };
   el("pfTable").innerHTML = h + "<tbody>" + list.map(function(p){
     var net = pfNet(p);
-    return '<tr data-id="'+esc(p.id)+'"><td class="nm">'+esc(p.name||"Unnamed property")+'</td><td>'+esc(p.strategy||"–")+'</td><td>'+fmtDate(p.date)+'</td><td>'+gbp(num(p.price))+'</td><td>'+gbp(num(p.value))+'</td><td>'+gbp(num(p.loan))+'</td><td>'+pct(num(p.rate),2)+'</td><td>'+gbp(num(p.rent))+'</td><td'+(net<0?' class="neg"':'')+'>'+gbp(net)+'</td><td><div class="acts">'+acts(p)+'</div></td></tr>';
+    return '<tr data-id="'+esc(p.id)+'"><td class="nm">'+esc(p.name||"Unnamed property")+'</td><td>'+esc(p.strategy||"–")+'</td><td>'+fmtDate(p.date)+'</td><td>'+gbp(num(p.price))+'</td><td>'+gbp(num(p.value))+'</td><td>'+gbp(num(p.loan))+'</td><td>'+pct(num(p.rate),2)+'</td><td>'+gbp(num(p.rent))+'</td><td'+(net<0?' class="neg"':'')+'>'+gbp(net)+'</td>'+(function(){ var c=pfRetCells(p); return '<td>'+c.gdv+'</td><td>'+c.ce+'</td><td>'+c.roi+'</td><td>'+c.roce+'</td><td>'+c.bl+'</td>'; })()+'<td><div class="acts">'+acts(p)+'</div></td></tr>';
   }).join("") + "</tbody>";
   el("pfCards").innerHTML = list.map(function(p){
     var net = pfNet(p);
     function kv(k,v){ return '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>'; }
     return '<div class="pf-card" data-id="'+esc(p.id)+'"><div class="top-r"><span class="nm">'+esc(p.name||"Unnamed property")+'</span><span class="st">'+esc(p.strategy||"")+(p.date?' · '+fmtDate(p.date):'')+'</span></div>'+
       '<dl>'+kv("Price",gbp(num(p.price)))+kv("Value",gbp(num(p.value)))+kv("Loan",gbp(num(p.loan)))+kv("Rate",pct(num(p.rate),2))+kv("Rent / mo",gbp(num(p.rent)))+kv("Cash flow / mo",'<span'+(net<0?' class="neg"':'')+'>'+gbp(net)+'</span>')+'</dl>'+
+      (function(){ var c=pfRetCells(p); return '<dl class="pf-ret">'+kv("GDV",c.gdv)+kv("Capital employed",c.ce)+kv("ROI",c.roi)+kv("ROCE",c.roce)+kv("Blended",c.bl)+'</dl>'; })()+
+
       '<div class="acts">'+acts(p)+'</div></div>';
   }).join("");
 }
@@ -3244,7 +3259,7 @@ function pfReturns(list){
     if(x.ce>0){ ce+=x.ce; cf+=x.cf; gr+=x.gr; used++; if(x.approx) approx++; } else skipped++;
     if(x.cost>0){ cost+=x.cost; noi+=x.noi; }
   });
-  return {roi: cost>0?noi/cost*100:NaN, roce: ce>0?cf/ce*100:NaN, blended: ce>0?(cf+gr)/ce*100:NaN, used:used, skipped:skipped, approx:approx, pct: ce>0?(cf+gr)/ce*100:NaN};
+  return {ce:ce, roi: cost>0?noi/cost*100:NaN, roce: ce>0?cf/ce*100:NaN, blended: ce>0?(cf+gr)/ce*100:NaN, used:used, skipped:skipped, approx:approx, pct: ce>0?(cf+gr)/ce*100:NaN};
 }
 function pfBlended(list){ return pfReturns(list); }
 
@@ -3367,6 +3382,7 @@ function renderOverview(){
     cell("Capital employed", t.cash, "cash left in across properties") +
     cell("Gross yield", pct(t.grossYield), "annual rent ÷ value") +
     cell("Net yield", pct(t.netYield), "after running costs, on value") +
+    (function(){ function pc2(k,v,sb){ return '<div><div class="k">'+k+'</div><div class="v'+(v<0?" neg":"")+'">'+(isFinite(v)?pct(v):"–")+'</div><div class="s">'+sb+'</div></div>'; } return pc2("ROI", pb.roi, "income less OPEX &divide; total all-in cost") + pc2("ROCE", pb.roce, "net cash flow after mortgage &divide; capital employed"); })() +
     cell("Blended return", isFinite(pb.pct)?pct(pb.pct):"–", "weighted, year 1") +
     '</div></div>';
 
