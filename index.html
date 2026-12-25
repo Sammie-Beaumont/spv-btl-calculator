@@ -5986,7 +5986,13 @@ function renderInputsLive(){
     renderPanel();
     if(d && window.innerWidth < 980){
       var pnl = document.getElementById("assessPanel");
-      if(pnl) setTimeout(function(){ pnl.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 50);
+      if(pnl) setTimeout(function(){
+        var nav = document.querySelector(".tabs");
+        var navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+        var r = pnl.getBoundingClientRect();
+        if(r.bottom > navTop - 12) window.scrollBy({top: r.bottom - navTop + 16, behavior:"smooth"});
+        else if(r.top < 8) pnl.scrollIntoView({block:"start", behavior:"smooth"});
+      }, 60);
     }
   }
   function ragClass(v, g, a){ if(!isNum(v)) return ""; return v >= g ? "rag-g" : v >= a ? "rag-a" : "rag-r"; }
