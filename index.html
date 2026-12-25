@@ -1543,6 +1543,83 @@ table.pcd-table tbody tr.map-sel{background:var(--gold-soft)}
   #mapLegend .heat-ends{display:flex;justify-content:space-between}
   .pcd-dot{width:5px;height:5px;margin:4.5px}
 }
+
+/* ===== Areas v3: split layout, assessment panel, region pills ===== */
+.areas-split{display:grid;grid-template-columns:minmax(0,64fr) minmax(300px,36fr);gap:14px;align-items:stretch;margin:0 0 12px}
+.areas-map-col{min-width:0;display:flex;flex-direction:column}
+.region-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.region-pills button{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.region-pills button:hover{border-color:#B08D57}
+.region-pills button[aria-pressed="true"]{background:#1D2C33;border-color:#1D2C33;color:#F2F4F8;box-shadow:inset 0 -2px 0 #B08D57}
+.areas-split #areasMapWrap{margin:0;flex:1;display:flex;flex-direction:column}
+.areas-split #areasMap{height:560px}
+.areas-split #areasMapWrap .map-hint,.areas-split .hot-note{font-size:12px}
+.assess-panel{background:#1D2C33;color:#F2F4F8;border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid rgba(176,141,87,.35)}
+.ap-snap-h,.ap-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
+.ap-snap-h span,.ap-sec-h span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C9B48A}
+.ap-snap-h b{font-size:13px;font-weight:600;color:#F2F4F8}
+.ap-sec-h small{font-size:12px;color:#A9B6BB}
+.ap-snap-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-snap-g div{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.ap-snap-g span{font-size:11.5px;color:#A9B6BB}
+.ap-snap-g b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.ap-snap-n{margin-top:6px;font-size:11.5px;color:#A9B6BB}
+.ap-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid rgba(255,255,255,.08);background:transparent;color:#F2F4F8;font:inherit;padding:7px 4px;cursor:pointer;border-radius:6px}
+.ap-row:hover,.ap-row:focus-visible{background:rgba(176,141,87,.16)}
+.ap-rank{font-size:12px;color:#A9B6BB;font-variant-numeric:tabular-nums}
+.ap-name{font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-name b{font-weight:700}
+.ap-name small{display:block;font-size:11.5px;color:#A9B6BB;margin-top:1px}
+.ap-metric{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:#F2F4F8}
+.ap-watch .ap-metric{color:#E6B8B2}
+.ap-jump{align-self:flex-start;color:#C9B48A;font-size:13px;font-weight:600;text-decoration:none;margin-top:auto}
+.ap-jump:hover{text-decoration:underline}
+.ap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ap-title{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ap-sub{font-size:12.5px;color:#A9B6BB;margin-top:3px}
+.ap-preview{color:#C9B48A}
+.ap-back{border:1px solid rgba(176,141,87,.6);background:transparent;color:#E6D3AE;font:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+.ap-back:hover{background:rgba(176,141,87,.18)}
+.ap-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ap-kpi{background:rgba(255,255,255,.05);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.ap-kpi span{font-size:11.5px;color:#A9B6BB}
+.ap-kpi b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.ap-kpi small{font-size:11.5px;color:#A9B6BB}
+.ap-kpi b.rag-g{color:#5CC98A}
+.ap-kpi b.rag-a{color:#F0C45C}
+.ap-kpi b.rag-r{color:#F08A80}
+.ap-note{margin:12px 0 0;font-size:11.5px;line-height:1.45;color:#A9B6BB}
+.rag-details{margin:2px 0 0}
+.rag-details summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;list-style:none;background:#fff}
+.rag-details summary::-webkit-details-marker{display:none}
+.rag-details summary::after{content:"▾";font-size:11px}
+.rag-details[open] summary::after{content:"▴"}
+.rag-details .areas-controls{margin:10px 0 6px}
+.rag-details .legend{margin:0 0 4px}
+#areasControlsHost{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pcd-modes{margin:0}
+.pcd-modes .mini button{font-size:13.5px;padding:7px 13px}
+#areasMap .pcd-marker.pcd-out{opacity:.35}
+#areasMap .pcd-marker.pcd-hovering .pcd-dot{box-shadow:0 0 0 3px #B08D57}
+.leaflet-tooltip.pcd-hover{background:rgba(29,44,51,.94);color:#F2F4F8;border:1px solid rgba(176,141,87,.55);font-size:12.5px;font-weight:500;padding:5px 9px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.leaflet-tooltip.pcd-hover b{font-weight:700}
+@media (max-width:979px){
+  .areas-split{grid-template-columns:1fr}
+  .areas-split #areasMap{height:460px}
+  #pane_areas{padding-bottom:84px}
+}
+@media (max-width:639px){
+  .areas-split #areasMap{height:430px}
+  .region-pills button{font-size:12.5px;padding:6px 10px}
+  .ap-kpi b{font-size:22px}
+}
+
+#pane_areas{padding-bottom:0}
+@media (max-width:979px){ #pane_areas{padding-bottom:96px} body[data-tab="areas"] footer{padding-bottom:110px} }
+.leaflet-tooltip.area-tip{display:none}
+
+#areasMap .pcd-float-tip{position:absolute;z-index:1200;pointer-events:none;display:none;white-space:nowrap;background:rgba(20,32,38,.96);color:#F4F6F8;border:1px solid rgba(176,141,87,.7);font-size:13px;font-weight:500;line-height:1.3;padding:6px 10px;border-radius:7px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#areasMap .pcd-float-tip b{font-weight:700;color:#fff}
 </style>
 </head>
 <body class="mode-btl" data-tab="overview" data-sub="summary" data-dview="calc">
@@ -4345,7 +4422,7 @@ function initAreaMap(){
   if(typeof L==="undefined" || !document.getElementById("areasMap")) return;
   if(areaMap){ setTimeout(function(){ areaMap.invalidateSize(); }, 50); restyleAreas(); markTableSelection(); drawPortfolioPins(); return; }
   var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-  areaMap = L.map("areasMap", {scrollWheelZoom:false, dragging:!coarse, tap:true, zoomControl:true, attributionControl:true});
+  areaMap = L.map("areasMap", {zoomSnap:0, zoomDelta:0.5, scrollWheelZoom:false, dragging:!coarse, tap:true, zoomControl:true, attributionControl:true});
   L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {subdomains:"abcd", maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a> · Boundaries: Office for National Statistics, OGL v3.0'}).addTo(areaMap);
   areaMap.fitBounds([SPAN.york, SPAN.blyth], {padding:[36,36]});
   [["Blyth", SPAN.blyth], ["York", SPAN.york]].forEach(function(m){
@@ -5576,7 +5653,18 @@ function renderInputsLive(){
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   var mode = lsGet("spvBtlCalculator.pcdMode.v1", "yoy");
   if(!MODES.some(function(m){ return m[0]===mode; })) mode = "yoy";
-  var labelsOn = lsGet("spvBtlCalculator.pcdLabels.v1", "1") === "1";
+  var labelsPref = lsGet("spvBtlCalculator.pcdLabels.v2", "auto");
+  var region = "all", hoverPc = null, locked = false;
+  var REGIONS = [
+    ["all","All patch",null],
+    ["tyne","Tyneside & Blyth",["Newcastle upon Tyne","Gateshead","North Tyneside","South Tyneside","Northumberland"]],
+    ["durham","Durham & Wearside",["County Durham","Sunderland"]],
+    ["tees","Teesside & Darlington",["Darlington","Middlesbrough","Redcar and Cleveland","Stockton-on-Tees","Hartlepool"]],
+    ["york","York & North Yorks",["City of York","North Yorkshire"]]
+  ];
+  function inRegion(d){ var r = REGIONS.filter(function(x){ return x[0]===region; })[0]; return !r || !r[2] || r[2].indexOf(d.council) >= 0; }
+  function regionName(){ return REGIONS.filter(function(x){ return x[0]===region; })[0][1]; }
+  function labelsVisible(){ if(labelsPref==="on") return true; if(labelsPref==="off") return false; return !!areaMap && (areaMap.getZoom() >= 10 || region !== "all"); }
   var sortK = "yoy", sortDir = -1, filterCouncil = "";
 
   function gbp0(v){ return isNum(v) ? "£"+Math.round(v).toLocaleString("en-GB") : "–"; }
@@ -5698,6 +5786,7 @@ function renderInputsLive(){
       '</dl><p class="map-pop-note">Sold prices: HM Land Registry Price Paid Data, median of standard sales, '+esc(windowText(PCD.recent))+' vs '+esc(windowText(PCD.prior))+'. Rent: council-level ONS PIPR, Nov 2026 ('+esc(d.council)+'). Yield is indicative: council average rent &times; 12 &divide; district median price.</p></div>';
   }
   function showDetail(d){
+    return;
     var box = document.getElementById("townDetail");
     if(!box){ var note = document.getElementById("mapLegend"); if(!note) return; box = document.createElement("div"); box.id = "townDetail"; box.className = "town-detail"; note.parentNode.insertBefore(box, note.nextSibling); }
     if(!d){ box.hidden = true; return; }
@@ -5721,23 +5810,24 @@ function renderInputsLive(){
     if(!pcdLayer) pcdLayer = L.layerGroup().addTo(areaMap);
     pcdLayer.clearLayers();
     var z = areaMap.getZoom();
-    var showLabels = labelsOn;
+    var showLabels = labelsVisible();
     PCD.districts.forEach(function(d){
       var rgb = colourOf(d);
       var m = L.marker([d.lat, d.lng], {keyboard:true, title:d.pc+" "+d.town, riseOnHover:true,
         icon:L.divIcon({className:"pcd-marker"+(pcdSel===d.pc?" pcd-sel":""), html:'<span class="pcd-dot" style="background:rgb('+rgb.join(",")+')"></span>', iconSize:[14,14], iconAnchor:[7,7]})});
       m._pc = d.pc;
       if(showLabels) m.bindTooltip(esc(d.pc), {permanent:true, direction:"right", className:"hot-lbl pcd-lbl", offset:[6,0]});
-      else m.bindTooltip(esc(d.pc+" · "+d.town), {direction:"top", className:"hot-lbl", offset:[0,-6]});
-      m.bindPopup(detailHtml(d), {className:"area-popup", maxWidth:300});
-      m.on("click", function(){ select(d.pc, false); setTimeout(function(){ if(!m.isPopupOpen()) m.openPopup(); }, 0); });
+      else m.bindTooltip(hoverText(d), {direction:"top", className:"hot-lbl pcd-hover", offset:[0,-7]});
+      m.on("click", function(){ lockDistrict(d.pc, false); });
+      m.on("mouseover", function(){ showFloatTip(m, d); if(!locked){ hoverPc = d.pc; renderPanel(); } });
+      m.on("mouseout", function(){ hideFloatTip(); if(!locked && hoverPc===d.pc){ hoverPc = null; renderPanel(); } });
       m.on("add", function(){
         var e = m.getElement(); if(!e || e._tapBound) return; e._tapBound = true;
         var sx=0, sy=0, st=0;
         e.addEventListener("touchstart", function(ev){ if(ev.touches.length===1){ sx=ev.touches[0].clientX; sy=ev.touches[0].clientY; st=Date.now(); } else st=0; }, {passive:true});
         e.addEventListener("touchend", function(ev){
           if(!st) return; var t = ev.changedTouches[0];
-          if(Date.now()-st < 600 && Math.abs(t.clientX-sx)<10 && Math.abs(t.clientY-sy)<10){ select(d.pc, false); }
+          if(Date.now()-st < 600 && Math.abs(t.clientX-sx)<10 && Math.abs(t.clientY-sy)<10){ lockDistrict(d.pc, false); }
           st = 0;
         }, {passive:true});
       });
@@ -5782,7 +5872,9 @@ function renderInputsLive(){
     drawDistricts();
     var lg = document.getElementById("mapLegend"); if(lg) lg.innerHTML = legendHtml();
     document.querySelectorAll("[data-pcd-mode]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.pcdMode===mode)); });
-    var lb = document.getElementById("pcdLabelToggle"); if(lb) lb.setAttribute("aria-pressed", String(labelsOn));
+    var lb = document.getElementById("pcdLabelToggle"); if(lb) lb.setAttribute("aria-pressed", String(labelsVisible()));
+    renderPanel();
+    markRegion();
     if(pcdSel) showDetail(PCD.districts.filter(function(x){ return x.pc===pcdSel; })[0] || null);
     renderTable();
   }
@@ -5801,9 +5893,9 @@ function renderInputsLive(){
     var wrap = document.getElementById("areasMapWrap");
     if(wrap && !document.getElementById("pcdLabelToggle")){
       var box = document.createElement("div"); box.className = "map-toggles pcd-toggles";
-      box.innerHTML = '<button type="button" id="pcdLabelToggle" aria-pressed="'+labelsOn+'">Postcode labels</button>' + (document.getElementById("outlineToggle") ? '<button type="button" id="pcdOutlineToggle" aria-pressed="'+document.getElementById("outlineToggle").getAttribute("aria-pressed")+'">Council outlines</button>' : '');
+      box.innerHTML = '<button type="button" id="pcdLabelToggle" aria-pressed="'+labelsVisible()+'">Labels</button>' + (document.getElementById("outlineToggle") ? '<button type="button" id="pcdOutlineToggle" aria-pressed="'+document.getElementById("outlineToggle").getAttribute("aria-pressed")+'">Council outlines</button>' : '');
       wrap.appendChild(box);
-      box.querySelector("#pcdLabelToggle").addEventListener("click", function(){ labelsOn = !labelsOn; lsSet("spvBtlCalculator.pcdLabels.v1", labelsOn?"1":"0"); refresh(); });
+      box.querySelector("#pcdLabelToggle").addEventListener("click", function(){ labelsPref = labelsVisible() ? "off" : "on"; lsSet("spvBtlCalculator.pcdLabels.v2", labelsPref); refresh(); });
       var ob = box.querySelector("#pcdOutlineToggle");
       if(ob) ob.addEventListener("click", function(){ document.getElementById("outlineToggle").click(); ob.setAttribute("aria-pressed", document.getElementById("outlineToggle").getAttribute("aria-pressed")); });
     }
@@ -5845,18 +5937,166 @@ function renderInputsLive(){
     if(b){ var k = b.dataset.pcdSort; if(sortK===k) sortDir = -sortDir; else { sortK = k; sortDir = (k==="pc") ? 1 : -1; } renderTable(); return; }
     var tr = e.target.closest("#pcdTable tbody tr[data-pc]");
     if(tr && PCD){
-      select(tr.dataset.pc, false);
+      lockDistrict(tr.dataset.pc, false);
       var d = PCD.districts.filter(function(x){ return x.pc===tr.dataset.pc; })[0];
       if(d && areaMap && !areaMap.getBounds().pad(-0.08).contains([d.lat, d.lng])) areaMap.panTo([d.lat, d.lng]);
     }
   });
   document.addEventListener("change", function(e){ if(e.target.id==="pcdCouncil"){ filterCouncil = e.target.value; renderTable(); } });
 
+  function gbpK(v){ return isNum(v) ? (v >= 1000000 ? "£"+(v/1000000).toFixed(2)+"m" : "£"+Math.round(v/1000)+"k") : "–"; }
+  function hoverText(d){
+    return '<b>'+esc(d.pc)+' · '+esc(d.town)+'</b> — '+gbpK(d.median)+' · '+pc1(d.yoy)+' YoY · '+pcAbs(d.yield)+' yield';
+  }
+  function fitRegion(animate){
+    if(!areaMap || !PCD) return;
+    var rows = PCD.districts.filter(inRegion);
+    if(!rows.length) rows = PCD.districts;
+    var b = L.latLngBounds(rows.map(function(d){ return [d.lat, d.lng]; }));
+    areaMap.fitBounds(b, {padding:[22,22], animate: !!animate, duration: 0.6});
+  }
+  function markRegion(){
+    if(!pcdLayer) return;
+    pcdLayer.eachLayer(function(m){
+      var d = PCD.districts.filter(function(x){ return x.pc===m._pc; })[0];
+      var e = m.getElement();
+      if(e && d) e.classList.toggle("pcd-out", !inRegion(d));
+    });
+  }
+  function showFloatTip(m, d){
+    var mapEl = document.getElementById("areasMap"); if(!mapEl || !areaMap) return;
+    var tip = document.getElementById("pcdFloatTip");
+    if(!tip){ tip = document.createElement("div"); tip.id = "pcdFloatTip"; tip.className = "pcd-float-tip"; mapEl.appendChild(tip); }
+    tip.innerHTML = hoverText(d);
+    var pt = areaMap.latLngToContainerPoint([d.lat, d.lng]);
+    tip.style.display = "block";
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.max(6, Math.min(mapEl.clientWidth - w - 6, pt.x - w/2));
+    var top = pt.y - h - 12; if(top < 6) top = pt.y + 12;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideFloatTip(){ var tip = document.getElementById("pcdFloatTip"); if(tip) tip.style.display = "none"; }
+  function lockDistrict(pc, zoom){
+    locked = !!pc; hoverPc = null;
+    select(pc, false);
+    var d = pc && PCD ? PCD.districts.filter(function(x){ return x.pc===pc; })[0] : null;
+    if(d && zoom && areaMap){
+      areaMap.flyTo([d.lat, d.lng], Math.max(areaMap.getZoom(), 10), {duration: 0.6});
+    }
+    renderPanel();
+    if(d && window.innerWidth < 980){
+      var pnl = document.getElementById("assessPanel");
+      if(pnl) setTimeout(function(){ pnl.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 50);
+    }
+  }
+  function ragClass(v, g, a){ if(!isNum(v)) return ""; return v >= g ? "rag-g" : v >= a ? "rag-a" : "rag-r"; }
+  function metricText(d){
+    var v = valueOf(d);
+    if(mode==="median") return gbp0(v);
+    if(mode==="yield") return pcAbs(v);
+    return pc1(v);
+  }
+  function metricName(){ return {yoy:"Price growth (YoY)", yield:"Gross yield (est.)", median:"Median price", rent:"Rent growth (council)"}[mode]; }
+  function scorecardHtml(d, preview){
+    var gy = ragClass(d.yoy, num(areaCfg.gPrice), num(areaCfg.aPrice));
+    return '<div class="ap-score">'+
+      '<div class="ap-head"><div><div class="ap-title"><i class="pcd-sw" style="background:rgb('+colourOf(d).join(",")+')"></i>'+esc(d.pc)+' · '+esc(d.town)+'</div><div class="ap-sub">'+esc(d.council)+' council area'+(preview?' · <span class="ap-preview">hover preview</span>':'')+'</div></div>'+
+      (locked ? '<button type="button" class="ap-back" id="apBack">← Back to Top 5</button>' : '')+'</div>'+
+      '<div class="ap-kpis">'+
+        '<div class="ap-kpi"><span>Median sold price</span><b>'+gbp0(d.median)+'</b><small>Prior year '+gbp0(d.medianPrev)+'</small></div>'+
+        '<div class="ap-kpi"><span>Price growth (YoY)</span><b class="'+gy+'">'+pc1(d.yoy)+'</b><small>'+esc(windowText(PCD.recent))+' vs prior</small></div>'+
+        '<div class="ap-kpi"><span>Est. gross yield</span><b>'+pcAbs(d.yield)+'</b><small>Council rent '+gbp0(d.rent)+'/mo</small></div>'+
+        '<div class="ap-kpi"><span>Sales (12m)</span><b>'+d.n.toLocaleString("en-GB")+'</b><small>'+d.nPrev.toLocaleString("en-GB")+' in prior 12m</small></div>'+
+      '</div>'+
+      '<p class="ap-note">Sold prices: HM Land Registry Price Paid Data, '+esc(windowText(PCD.recent))+' vs '+esc(windowText(PCD.prior))+'. Rent: '+esc(d.council)+' council average, ONS PIPR Nov 2026. Yield is indicative.</p>'+
+      '</div>';
+  }
+  function medianOf(vs){ vs = vs.filter(isNum).slice().sort(function(a,b){ return a-b; }); if(!vs.length) return null; var m = Math.floor(vs.length/2); return vs.length%2 ? vs[m] : (vs[m-1]+vs[m])/2; }
+  function snapshotHtml(){
+    var rows = PCD.districts.filter(inRegion);
+    var meds = rows.map(function(d){ return d.median; });
+    var sales = rows.reduce(function(s,d){ return s + d.n; }, 0);
+    var yoys = rows.map(function(d){ return d.yoy; });
+    return '<div class="ap-snap"><div class="ap-snap-h"><span>Patch snapshot</span><b>'+esc(regionName())+'</b></div>'+
+      '<div class="ap-snap-g">'+
+      '<div><span>Median of districts</span><b>'+gbp0(medianOf(meds))+'</b></div>'+
+      '<div><span>Range</span><b>'+gbpK(Math.min.apply(null, meds))+' – '+gbpK(Math.max.apply(null, meds))+'</b></div>'+
+      '<div><span>Median YoY</span><b>'+pc1(medianOf(yoys))+'</b></div>'+
+      '<div><span>Sales (12m)</span><b>'+sales.toLocaleString("en-GB")+'</b></div>'+
+      '</div><div class="ap-snap-n">'+rows.length+' postcode districts</div></div>';
+  }
+  function rankRow(d, i){
+    return '<button type="button" class="ap-row" data-ap-pc="'+esc(d.pc)+'"><span class="ap-rank">'+(i+1)+'</span><span class="ap-name"><b>'+esc(d.pc)+'</b> · '+esc(d.town)+'<small>'+gbpK(d.median)+' · '+d.n.toLocaleString("en-GB")+' sales</small></span><span class="ap-metric">'+metricText(d)+'</span></button>';
+  }
+  function topHtml(){
+    var rows = PCD.districts.filter(inRegion).filter(function(d){ return isNum(valueOf(d)); });
+    rows.sort(function(a,b){ return valueOf(b)-valueOf(a); });
+    var top = rows.slice(0,5), bottom = rows.slice(-3).reverse();
+    var h = '<div class="ap-sec"><div class="ap-sec-h"><span>Top 5 hotspots</span><small>'+esc(metricName())+'</small></div>'+top.map(rankRow).join("")+'</div>';
+    if(rows.length > 8){
+      h += '<div class="ap-sec ap-watch"><div class="ap-sec-h"><span>Bottom 3 · watch-outs</span><small>'+esc(metricName())+'</small></div>'+bottom.map(function(d,i){ return rankRow(d, i).replace(/<span class="ap-rank">\d+<\/span>/, '<span class="ap-rank">'+(rows.length-2+i)+'</span>'); }).join("")+'</div>';
+    }
+    h += '<a class="ap-jump" href="#pcdSection">View all '+PCD.districts.length+' in table ↓</a>';
+    return h;
+  }
+  function renderPanel(){
+    var pnl = document.getElementById("assessPanel");
+    if(!pnl || !PCD) return;
+    var pc = locked ? pcdSel : hoverPc;
+    var d = pc ? PCD.districts.filter(function(x){ return x.pc===pc; })[0] : null;
+    pnl.innerHTML = d ? scorecardHtml(d, !locked) : snapshotHtml() + topHtml();
+    var back = document.getElementById("apBack");
+    if(back) back.addEventListener("click", function(){ locked = false; hoverPc = null; select(null, false); renderPanel(); });
+  }
+  function buildLayout(){
+    var wrap = document.getElementById("areasMapWrap");
+    if(!wrap || document.getElementById("areasSplit")) return;
+    var split = document.createElement("div"); split.id = "areasSplit"; split.className = "areas-split";
+    var col = document.createElement("div"); col.className = "areas-map-col";
+    wrap.parentNode.insertBefore(split, wrap);
+    var pills = document.createElement("div"); pills.className = "region-pills"; pills.id = "regionPills";
+    pills.setAttribute("role", "group"); pills.setAttribute("aria-label", "Zoom to region");
+    pills.innerHTML = REGIONS.map(function(r){ return '<button type="button" data-region="'+r[0]+'" aria-pressed="'+(region===r[0])+'">'+r[1]+'</button>'; }).join("");
+    col.appendChild(pills);
+    split.appendChild(col);
+    col.appendChild(wrap);
+    var pnl = document.createElement("aside"); pnl.id = "assessPanel"; pnl.className = "assess-panel"; pnl.setAttribute("aria-live", "polite");
+    split.appendChild(pnl);
+    pills.addEventListener("click", function(e){
+      var b = e.target.closest("[data-region]"); if(!b) return;
+      region = b.dataset.region;
+      pills.querySelectorAll("[data-region]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.region===region)); });
+      if(locked){ locked = false; select(null, false); }
+      hoverPc = null;
+      fitRegion(true);
+      refresh();
+    });
+    pnl.addEventListener("click", function(e){
+      var row = e.target.closest("[data-ap-pc]");
+      if(row){ lockDistrict(row.dataset.apPc, true); return; }
+      var j = e.target.closest(".ap-jump");
+      if(j){ e.preventDefault(); var t = document.getElementById("pcdSection"); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
+    });
+  }
+  function tidyControls(){
+    var host = document.getElementById("areasControlsHost"); if(!host) return;
+    var c = host.querySelector(".areas-controls");
+    if(c && !host.querySelector(".rag-details")){
+      var det = document.createElement("details"); det.className = "rag-details";
+      var sum = document.createElement("summary"); sum.textContent = "RAG thresholds";
+      det.appendChild(sum);
+      c.parentNode.insertBefore(det, c);
+      det.appendChild(c);
+      var lg = host.querySelector(".legend"); if(lg) det.appendChild(lg);
+    }
+    var modes = document.getElementById("pcdModes");
+    if(modes && host.firstChild !== modes) host.insertBefore(modes, host.firstChild);
+  }
+
   function fitDistricts(){
     if(!areaMap || !PCD || areaMap._pcdFitted) return;
     areaMap._pcdFitted = true;
-    var b = L.latLngBounds(PCD.districts.map(function(d){ return [d.lat, d.lng]; }));
-    areaMap.fitBounds(b, {padding:[24,24]});
+    fitRegion(false);
     areaMap._pcdLabelZoom = areaMap.getZoom() + 1;
   }
   function start(){
@@ -5865,10 +6105,15 @@ function renderInputsLive(){
     areaMap.eachLayer(function(l){});
     document.querySelectorAll("#areasMap .hotspot").forEach(function(e){ e.style.display = "none"; });
     if(!pcdHeat){ pcdHeat = new PcdHeat(); pcdHeat.addTo(areaMap); areaMap.on("zoomend moveend", function(){ drawDistricts(); }); }
+    // council polygons stay clickable-through so district dots receive the click
+    var disableCouncils = function(){ Object.keys(areaLayers).forEach(function(code){ var lyr = areaLayers[code]; if(lyr && lyr._path){ lyr._path.style.pointerEvents = "none"; lyr.closeTooltip(); lyr.unbindTooltip(); } }); if(areaMap) areaMap.closePopup(); };
+    disableCouncils(); [500, 1500, 3000].forEach(function(ms){ setTimeout(disableCouncils, ms); });
     addControls();
+    buildLayout();
+    tidyControls();
     fitDistricts();
     refresh();
-    setTimeout(function(){ if(areaMap){ areaMap.invalidateSize({pan:false}); pcdHeat.redraw(); drawDistricts(); } }, 200);
+    [200, 600].forEach(function(ms){ setTimeout(function(){ if(areaMap){ areaMap.invalidateSize({pan:false}); if(!locked) fitRegion(false); pcdHeat.redraw(); drawDistricts(); markRegion(); } }, ms); });
   }
   function load(){
     if(PCD) return Promise.resolve();
@@ -5878,6 +6123,12 @@ function renderInputsLive(){
   initAreaMap = function(){
     var r = init0.apply(this, arguments);
     load().then(function(){ try{ start(); }catch(e){ console.warn(e); } });
+    return r;
+  };
+  var moveControls0 = moveControls;
+  moveControls = function(){
+    var r = moveControls0.apply(this, arguments);
+    try{ if(PCD){ addControls(); tidyControls(); } }catch(e){}
     return r;
   };
   if(document.getElementById("pane_areas") && !document.getElementById("pane_areas").hidden) initAreaMap();
